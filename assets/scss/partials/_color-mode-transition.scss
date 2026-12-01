@@ -1,0 +1,75 @@
+// Color mode transition
+//
+// The effects aui_color_mode_transition() plays when a switcher changes data-bs-theme. The
+// attribute is only on <html> while a view transition runs, so none of this applies otherwise.
+// Fade is the browser's own crossfade, slowed down from its quick default.
+//
+// The rules sit at the root because the compatibility and editor builds nest every partial
+// inside a wrapper class, and html is never inside one.
+
+@at-root html[data-aui-mode-transition="fade"] {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: .4s;
+  }
+}
+
+// Circle and wipe uncover the new page over the old one, so the old snapshot holds still
+// and neither is blended with the other.
+@at-root html[data-aui-mode-transition="circle"],
+html[data-aui-mode-transition="wipe"] {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation-duration: .7s;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+    animation-fill-mode: both;
+  }
+}
+
+// Grows from the switcher. The script sets the center and the radius that reaches the far corner.
+@at-root html[data-aui-mode-transition="circle"]::view-transition-new(root) {
+  animation-name: aui-mode-circle;
+}
+
+@keyframes aui-mode-circle {
+  from {
+    clip-path: circle(0 at var(--aui-mode-x, 50%) var(--aui-mode-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--aui-mode-r, 150%) at var(--aui-mode-x, 50%) var(--aui-mode-y, 50%));
+  }
+}
+
+// Sweeps from the top corner on the reading side with the edge at 45 degrees. The triangle's legs
+// are in viewport units, not percentages, so the angle holds on any screen shape, and at the full
+// width plus height the edge has passed the far corner.
+@at-root html[data-aui-mode-transition="wipe"]::view-transition-new(root) {
+  animation-name: aui-mode-wipe;
+}
+
+@at-root html[dir="rtl"][data-aui-mode-transition="wipe"]::view-transition-new(root) {
+  animation-name: aui-mode-wipe-rtl;
+}
+
+@keyframes aui-mode-wipe {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, calc(100vw + 100vh) 0, 0 calc(100vw + 100vh));
+  }
+}
+
+@keyframes aui-mode-wipe-rtl {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 0);
+  }
+  to {
+    clip-path: polygon(100% 0, calc(100% - 100vw - 100vh) 0, 100% calc(100vw + 100vh));
+  }
+}

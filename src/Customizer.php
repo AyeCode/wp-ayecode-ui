@@ -89,15 +89,43 @@ class Customizer {
 	/**
 	 * Add the custom palette colors to the grouped Super Duper color options.
 	 *
+	 * The solid and outline versions go in a group of their own. The subtle and
+	 * emphasis versions join the group that already holds those of the main colors,
+	 * which is where someone looking for a soft background or a strong text color
+	 * looks first.
+	 *
 	 * @param array $options Color options, optgroup label => [ slug => label ].
 	 * @param array $types   Color types requested.
 	 * @return array Modified color options.
 	 */
 	public function add_palette_colors( array $options, array $types ): array {
 		$custom = $this->get_custom_palette_colors( $types );
+		$own    = $custom['core'] + $custom['outline'];
 
-		if ( $custom ) {
-			$options[ __( 'Custom Colors', 'ayecode-connect' ) ] = $custom;
+		foreach ( [ 'subtle', 'emphasis' ] as $variant ) {
+			if ( ! $custom[ $variant ] ) {
+				continue;
+			}
+
+			$after = 'dark-' . $variant;
+			$added = false;
+
+			foreach ( $options as $label => $group ) {
+				if ( is_array( $group ) && isset( $group[ $after ] ) ) {
+					$at                = array_search( $after, array_keys( $group ), true ) + 1;
+					$options[ $label ] = array_slice( $group, 0, $at, true ) + $custom[ $variant ] + array_slice( $group, $at, null, true );
+					$added             = true;
+					break;
+				}
+			}
+
+			if ( ! $added ) {
+				$own += $custom[ $variant ];
+			}
+		}
+
+		if ( $own ) {
+			$options[ __( 'Custom Colors', 'ayecode-connect' ) ] = $own;
 		}
 
 		return $options;
@@ -111,30 +139,46 @@ class Customizer {
 	 * @return array Modified color options.
 	 */
 	public function add_palette_colors_flat( array $options, array $types ): array {
-		return $options + $this->get_custom_palette_colors( $types );
+		return $options + array_merge( ...array_values( $this->get_custom_palette_colors( $types ) ) );
 	}
 
 	/**
 	 * Get the colors added to the palette by the user or a design kit.
 	 *
-	 * They have the solid and outline classes (see CSS_Generator::custom_color_css()),
-	 * so they are offered alongside the core colors and the outlines, and not with
-	 * the subtle or emphasis variants.
+	 * They have the same classes as a main color (see
+	 * CSS_Generator::custom_color_css()), so each is offered as a solid color, an
+	 * outline, a subtle background or border, and an emphasis text color.
 	 *
 	 * @param array $types Color types requested.
-	 * @return array<string, string> Color labels keyed by option value.
+	 * @return array<string, array<string, string>> Color labels keyed by option value,
+	 *                                              under core, outline, subtle and emphasis.
 	 */
 	private function get_custom_palette_colors( array $types ): array {
-		$colors = [];
+		$colors = [
+			'core'     => [],
+			'outline'  => [],
+			'subtle'   => [],
+			'emphasis' => [],
+		];
 
 		foreach ( SettingsOrchestrator::get_added_palette_colors() as $slug => $color ) {
 			if ( in_array( 'core', $types, true ) ) {
-				$colors[ $slug ] = $color['name'];
+				$colors['core'][ $slug ] = $color['name'];
 			}
 
 			if ( in_array( 'outline', $types, true ) ) {
 				/* translators: %s: color name */
-				$colors[ 'outline-' . $slug ] = sprintf( __( '%s outline', 'ayecode-connect' ), $color['name'] );
+				$colors['outline'][ 'outline-' . $slug ] = sprintf( __( '%s outline', 'ayecode-connect' ), $color['name'] );
+			}
+
+			if ( in_array( 'subtle', $types, true ) ) {
+				/* translators: %s: color name */
+				$colors['subtle'][ $slug . '-subtle' ] = sprintf( __( '%s Subtle', 'ayecode-connect' ), $color['name'] );
+			}
+
+			if ( in_array( 'emphasis', $types, true ) ) {
+				/* translators: %s: color name */
+				$colors['emphasis'][ $slug . '-emphasis' ] = sprintf( __( '%s Emphasis', 'ayecode-connect' ), $color['name'] );
 			}
 		}
 

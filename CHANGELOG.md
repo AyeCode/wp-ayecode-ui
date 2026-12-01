@@ -3,6 +3,10 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- A design kit color named after a color the BlockStrap theme used to ship (purple, orange, cyan and the rest) gets its `.bg-*`, `.text-*`, `.btn-*` and other classes, including when its value matches the old default - FIXED
+- Colors added in Global Styles or by a design kit get the subtle and emphasis classes (`.bg-*-subtle`, `.border-*-subtle`, `.text-*-emphasis`) and are offered with the subtle and emphasis colors in the block color pickers - ADDED
+- Palette slugs that would overwrite a Bootstrap class (`muted`, `link`, `transparent`, `body` and similar) get no color classes; `SettingsOrchestrator::is_reserved_palette_slug()` reports them - ADDED
+- Color Mode Transition setting (none, fade, circle from the switcher or diagonal wipe, circle by default) and `aui_color_mode_transition()` for light/dark switchers to animate the change with it, instant when reduced motion is asked for - ADDED
 - Enhanced selects keep their Choices instance on the element as `select.auiChoices`, so other scripts can change the selection and have the visible label follow - ADDED
 - Toast title and body are limited to the HTML Bootstrap allows in tooltips and popovers (`bootstrap.Tooltip.Default.allowList`) plus `data-*` attributes, with scripts, styles, event handlers and unsafe link targets removed - CHANGED
 - Select fields in wp-admin keep the theme text color on hover and focus, where wp-admin forced dark text that was unreadable in dark mode - FIXED

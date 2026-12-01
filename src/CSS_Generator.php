@@ -119,7 +119,9 @@ class CSS_Generator {
 			$d_colors = SettingsOrchestrator::get_colors( true );
 
 			foreach ( $colors as $key => $color ) {
-				if ( $is_fse || empty( $d_colors[ $key ] ) || strtolower( $d_colors[ $key ] ) !== strtolower( $color ) ) {
+				// Nothing is compiled for an added color, so it is written even when its
+				// value matches a default of the same name.
+				if ( $is_fse || isset( $custom_colors[ $key ] ) || empty( $d_colors[ $key ] ) || strtolower( $d_colors[ $key ] ) !== strtolower( $color ) ) {
 					$var   = $is_fse ? 'var(--wp--preset--color--' . sanitize_key( $key ) . ')' : $color;
 					$compat = $is_fse ? '.editor-styles-wrapper' : $compatibility;
 
@@ -450,14 +452,22 @@ class CSS_Generator {
 		$text   = sanitize_hex_color( $hex ) ? self::contrast_text_color( $hex ) : '#fff';
 		$focus  = 'var(--bs-' . $type . '-rgb)';
 
+		// The shades _color-runtime.scss mixes for a brand color, light then dark.
+		$shades = '--bs-' . $type . '-text-emphasis:color-mix(in srgb,' . $var . ',%1$s);--bs-' . $type . '-bg-subtle:color-mix(in srgb,' . $var . ' 10%%,%2$s);--bs-' . $type . '-border-subtle:color-mix(in srgb,' . $var . ' 20%%,%2$s)';
+
 		return ':root,[data-bs-theme]{--bs-' . $type . ':' . $color_code . ';--bs-' . $type . '-rgb:' . self::hex_to_rgb( $hex ) . '}'
+			. ':root,[data-bs-theme="light"]{' . sprintf( $shades, '#000 20%', '#fff' ) . '}'
+			. '[data-bs-theme="dark"]{' . sprintf( $shades, '#fff 30%', '#111827' ) . '}'
 			. $p . '.btn-' . $type . '{--bs-btn-color:' . $text . ';--bs-btn-bg:' . $var . ';--bs-btn-border-color:' . $var . ';--bs-btn-hover-color:' . $text . ';--bs-btn-hover-bg:' . $hover . ';--bs-btn-hover-border-color:' . $hover . ';--bs-btn-focus-shadow-rgb:' . $focus . ';--bs-btn-active-color:' . $text . ';--bs-btn-active-bg:' . $hover . ';--bs-btn-active-border-color:' . $hover . ';--bs-btn-disabled-color:' . $text . ';--bs-btn-disabled-bg:' . $var . ';--bs-btn-disabled-border-color:' . $var . '}'
 			. $p . '.btn-outline-' . $type . '{--bs-btn-color:' . $tinted . ';--bs-btn-border-color:' . $tinted . ';--bs-btn-hover-color:' . $text . ';--bs-btn-hover-bg:' . $var . ';--bs-btn-hover-border-color:' . $var . ';--bs-btn-focus-shadow-rgb:' . $focus . ';--bs-btn-active-color:' . $text . ';--bs-btn-active-bg:' . $var . ';--bs-btn-active-border-color:' . $var . ';--bs-btn-disabled-color:' . $tinted . ';--bs-btn-disabled-border-color:' . $tinted . '}'
 			. $p . '.text-' . $type . '{color:color-mix(in srgb,' . $tinted . ' calc(var(--bs-text-opacity,1)*100%),transparent)!important}'
 			. $p . '.link-' . $type . '{color:' . $tinted . '!important;text-decoration-color:' . $tinted . '!important}'
 			. $p . '.bg-' . $type . '{background-color:color-mix(in srgb,' . $var . ' calc(var(--bs-bg-opacity,1)*100%),transparent)!important;fill:' . $var . '}'
 			. $p . '.text-bg-' . $type . '{color:' . $text . '!important;background-color:color-mix(in srgb,' . $var . ' calc(var(--bs-bg-opacity,1)*100%),transparent)!important}'
-			. $p . '.border-' . $type . '{border-color:color-mix(in srgb,' . $var . ' calc(var(--bs-border-opacity,1)*100%),transparent)!important}';
+			. $p . '.border-' . $type . '{border-color:color-mix(in srgb,' . $var . ' calc(var(--bs-border-opacity,1)*100%),transparent)!important}'
+			. $p . '.text-' . $type . '-emphasis{color:var(--bs-' . $type . '-text-emphasis)!important}'
+			. $p . '.bg-' . $type . '-subtle{background-color:color-mix(in srgb,var(--bs-' . $type . '-bg-subtle) calc(var(--bs-bg-opacity,1)*100%),transparent)!important;fill:var(--bs-' . $type . '-bg-subtle)}'
+			. $p . '.border-' . $type . '-subtle{border-color:var(--bs-' . $type . '-border-subtle)!important}';
 	}
 
 	/**

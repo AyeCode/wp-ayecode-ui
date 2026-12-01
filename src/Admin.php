@@ -237,6 +237,19 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 									],
 									'default' => 'bottom-end',
 								],
+								[
+									'id'      => 'color_mode_transition',
+									'type'    => 'select',
+									'label'   => __( 'Color Mode Transition', 'ayecode-connect' ),
+									'desc'    => __( 'How the page changes when a visitor uses a light/dark switcher. Visitors who ask their device for reduced motion always get an instant change.', 'ayecode-connect' ),
+									'options' => [
+										'none'   => __( 'None - change instantly', 'ayecode-connect' ),
+										'fade'   => __( 'Fade', 'ayecode-connect' ),
+										'circle' => __( 'Circle - grows from the switcher (default)', 'ayecode-connect' ),
+										'wipe'   => __( 'Wipe - sweeps across from the top corner', 'ayecode-connect' ),
+									],
+									'default' => 'circle',
+								],
 							],
 						],
 
@@ -342,16 +355,17 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 	 */
 	protected function get_default_settings(): array {
 		return [
-			'bs_ver'         => '5dm',
-			'load_mode'      => 'auto',
-			'css'            => 'compatibility',
-			'js'             => 'core-popper',
-			'html_font_size' => 16,
-			'toast_style'    => 'default',
-			'toast_position' => 'bottom-end',
-			'css_backend'    => 'compatibility',
-			'js_backend'     => 'core-popper',
-			'disable_admin'  => '',
+			'bs_ver'                => '5dm',
+			'load_mode'             => 'auto',
+			'css'                   => 'compatibility',
+			'js'                    => 'core-popper',
+			'html_font_size'        => 16,
+			'toast_style'           => 'default',
+			'toast_position'        => 'bottom-end',
+			'color_mode_transition' => 'circle',
+			'css_backend'           => 'compatibility',
+			'js_backend'            => 'core-popper',
+			'disable_admin'         => '',
 		];
 	}
 

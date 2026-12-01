@@ -27,6 +27,12 @@ $aui_preview_settings = \AyeCode\UI\Settings::instance()->get_settings();
 				<button type="button" class="btn btn-outline-secondary" data-aui-preview-theme="auto" aria-pressed="false"><?php esc_html_e( 'Auto', 'ayecode-connect' ); ?></button>
 			</div>
 
+			<select class="form-select form-select-sm w-auto" data-aui-preview-transition aria-label="<?php esc_attr_e( 'Color mode transition', 'ayecode-connect' ); ?>">
+				<?php foreach ( \AyeCode\UI\Settings::COLOR_MODE_TRANSITIONS as $aui_preview_transition ) : ?>
+					<option value="<?php echo esc_attr( $aui_preview_transition ); ?>" <?php selected( $aui_preview_transition, $aui_preview_settings['color_mode_transition'] ?? 'circle' ); ?>><?php echo esc_html( $aui_preview_transition ); ?></option>
+				<?php endforeach; ?>
+			</select>
+
 			<div class="btn-group btn-group-sm" role="group" aria-label="<?php esc_attr_e( 'CSS mode', 'ayecode-connect' ); ?>">
 				<a class="btn btn-outline-secondary<?php echo 'core' !== $aui_preview_settings['css'] ? ' active' : ''; ?>" href="<?php echo esc_url( $aui_preview->url( [ 'aui-css' => 'compatibility' ] ) ); ?>"><?php esc_html_e( 'Compatibility', 'ayecode-connect' ); ?></a>
 				<a class="btn btn-outline-secondary<?php echo 'core' === $aui_preview_settings['css'] ? ' active' : ''; ?>" href="<?php echo esc_url( $aui_preview->url( [ 'aui-css' => 'core' ] ) ); ?>"><?php esc_html_e( 'Full', 'ayecode-connect' ); ?></a>

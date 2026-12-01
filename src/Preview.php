@@ -237,8 +237,8 @@ class Preview {
 	}
 
 	/**
-	 * The toolbar's color mode buttons and the indeterminate checkboxes, which have no
-	 * HTML attribute.
+	 * The toolbar's color mode buttons, animated with the transition picked in its select,
+	 * and the indeterminate checkboxes, which have no HTML attribute.
 	 *
 	 * @return string
 	 */
@@ -247,8 +247,9 @@ class Preview {
 
 		return 'document.addEventListener("DOMContentLoaded",function(){
 			var root=document.documentElement,dark=window.matchMedia("(prefers-color-scheme: dark)");
-			function set(mode){
-				root.setAttribute("data-bs-theme",mode==="auto"?(dark.matches?"dark":"light"):mode);
+			function set(mode,e){
+				var apply=function(){root.setAttribute("data-bs-theme",mode==="auto"?(dark.matches?"dark":"light"):mode);};
+				typeof aui_color_mode_transition==="function"&&e?aui_color_mode_transition(apply,e):apply();
 				document.querySelectorAll("[data-aui-preview-theme]").forEach(function(b){
 					var on=b.getAttribute("data-aui-preview-theme")===mode;
 					b.classList.toggle("active",on);
@@ -256,7 +257,10 @@ class Preview {
 				});
 			}
 			document.querySelectorAll("[data-aui-preview-theme]").forEach(function(b){
-				b.addEventListener("click",function(){set(b.getAttribute("data-aui-preview-theme"));});
+				b.addEventListener("click",function(e){set(b.getAttribute("data-aui-preview-theme"),e);});
+			});
+			document.querySelectorAll("[data-aui-preview-transition]").forEach(function(s){
+				s.addEventListener("change",function(){aui_color_mode_transition_style=s.value;});
 			});
 			' . ( $start ? 'set(' . wp_json_encode( $start ) . ');' : '' ) . '
 			document.querySelectorAll("[data-aui-preview-indeterminate]").forEach(function(el){el.indeterminate=true;});

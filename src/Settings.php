@@ -48,6 +48,14 @@ class Settings {
 	];
 
 	/**
+	 * Effects a color mode switcher can animate the change with, through aui_color_mode_transition().
+	 * Circle grows from the switcher that was used, wipe sweeps across from the top corner.
+	 *
+	 * @var string[]
+	 */
+	public const COLOR_MODE_TRANSITIONS = [ 'none', 'fade', 'circle', 'wipe' ];
+
+	/**
 	 * Singleton instance.
 	 *
 	 * @var Settings|null
@@ -137,6 +145,10 @@ class Settings {
 					$clean[ $key ] = in_array( $value, self::TOAST_POSITIONS, true ) ? $value : 'bottom-end';
 					break;
 
+				case 'color_mode_transition':
+					$clean[ $key ] = in_array( $value, self::COLOR_MODE_TRANSITIONS, true ) ? $value : 'circle';
+					break;
+
 				case 'disable_admin':
 					$clean[ $key ] = is_scalar( $value ) ? Helper::sanitize_textarea_field( (string) $value ) : '';
 					break;
@@ -206,6 +218,8 @@ class Settings {
 				// Front end look and placement of aui_toast() notifications.
 				'toast_style'             => 'default',
 				'toast_position'          => 'bottom-end',
+				// How a color mode switcher animates the change, see aui_color_mode_transition().
+				'color_mode_transition'   => 'circle',
 				// Front end performance switches (BlockStrap setup only), see Performance.
 				'frontend_widgets'        => 'off',
 				'frontend_blocks'         => 'off',

@@ -38,6 +38,58 @@ class SettingsOrchestrator {
 	public const THEME_COLORS = [ 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark' ];
 
 	/**
+	 * Palette slugs that cannot be given color classes.
+	 *
+	 * A color's classes are built from its slug (.bg-{slug}, .text-{slug}, .btn-{slug},
+	 * .border-{slug}, .link-{slug}), so each of these would overwrite a Bootstrap class
+	 * of the same name, such as .text-muted, .bg-transparent or .btn-link.
+	 *
+	 * @var string[]
+	 */
+	private const RESERVED_PALETTE_SLUGS = [
+		'white',
+		'black',
+		'body',
+		'body-secondary',
+		'body-tertiary',
+		'muted',
+		'reset',
+		'transparent',
+		'gradient',
+		'link',
+		'close',
+		'group',
+		'group-vertical',
+		'toolbar',
+		'check',
+		'sm',
+		'lg',
+		'start',
+		'end',
+		'center',
+		'top',
+		'bottom',
+		'wrap',
+		'nowrap',
+		'break',
+		'lowercase',
+		'uppercase',
+		'capitalize',
+		'truncate',
+		'underline',
+	];
+
+	/**
+	 * Slug shapes that land on a family of Bootstrap classes or variables, such as
+	 * .border-2, .bg-opacity-50, .btn-outline-primary, .text-body-emphasis,
+	 * .bg-primary-subtle or --bs-primary-rgb. A color added in Global Styles has a
+	 * custom- slug, so it only ever matches by ending in -rgb.
+	 *
+	 * @var string
+	 */
+	private const RESERVED_PALETTE_PATTERN = '/^(\d+|(opacity|decoration|offset|outline|underline|bg|body|link)-.+|(primary|secondary|success|danger|warning|info|light|dark)-(subtle|emphasis)|.+-rgb)$/';
+
+	/**
 	 * Palette slugs the BlockStrap theme's own theme.json defines, once read.
 	 *
 	 * @var string[]|null
@@ -265,8 +317,9 @@ class SettingsOrchestrator {
 	 * That is the colors the user added in Global Styles, and the colors a design kit
 	 * adds, which reach WordPress as theme palette colors because the kit's theme.json
 	 * is layered over the theme's. They are offered in the block color pickers and get
-	 * classes written for them; the theme's own extra colors, such as purple or gray,
-	 * are left to WordPress's has-*-color classes.
+	 * classes written for them; the theme's own extra colors, white and black, are
+	 * left to the classes Bootstrap already has for them. A slug that would overwrite
+	 * a Bootstrap class is skipped, see is_reserved_palette_slug().
 	 *
 	 * @return array<string, array{name: string, color: string}> Colors keyed by slug.
 	 */
@@ -287,7 +340,7 @@ class SettingsOrchestrator {
 
 				$slug = sanitize_key( $color['slug'] );
 
-				if ( in_array( $slug, self::THEME_COLORS, true ) || ( 'theme' === $origin && in_array( $slug, $base, true ) ) ) {
+				if ( in_array( $slug, self::THEME_COLORS, true ) || self::is_reserved_palette_slug( $slug ) || ( 'theme' === $origin && in_array( $slug, $base, true ) ) ) {
 					continue;
 				}
 
@@ -299,6 +352,21 @@ class SettingsOrchestrator {
 		}
 
 		return $added;
+	}
+
+	/**
+	 * Whether a palette slug is one no color classes can be written for.
+	 *
+	 * Design kit tooling checks a kit's palette against this, so a kit never ships a
+	 * color the block color pickers cannot offer.
+	 *
+	 * @param string $slug Palette color slug.
+	 * @return bool
+	 */
+	public static function is_reserved_palette_slug( string $slug ): bool {
+		$slug = sanitize_key( $slug );
+
+		return '' === $slug || in_array( $slug, self::RESERVED_PALETTE_SLUGS, true ) || 1 === preg_match( self::RESERVED_PALETTE_PATTERN, $slug );
 	}
 
 	/**

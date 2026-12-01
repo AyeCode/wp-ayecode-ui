@@ -1085,6 +1085,66 @@
 	?>
 	var aui_toast_defaults = <?php echo wp_json_encode( $aui_toast_defaults ); ?>;
 
+	var aui_color_mode_transition_style = <?php echo wp_json_encode( \AyeCode\UI\Settings::instance()->get( 'color_mode_transition', 'circle' ) ); ?>;
+	var aui_color_mode_transition_count = 0;
+
+	/**
+	 * Animate a color mode change with the effect picked in the AyeCode UI settings.
+	 *
+	 * The switcher keeps its own logic and storage and hands the change over as a callback, which
+	 * runs inside a view transition so the browser animates from a snapshot of the old page. With
+	 * the setting on none, reduced motion asked for, or no view transition support, the change
+	 * just happens.
+	 *
+	 * @param {Function}    apply  Makes the change, normally by setting data-bs-theme.
+	 * @param {Event|Element} origin The click or the switcher, where the circle grows from. Without
+	 *                               one the circle falls back to a fade, as for a system change.
+	 */
+	function aui_color_mode_transition(apply, origin) {
+		var root = document.documentElement,
+			style = aui_color_mode_transition_style,
+			x, y, el, rect, transition, count;
+
+		if ('none' === style || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			apply();
+			return;
+		}
+
+		if ('circle' === style) {
+			// A pointer click has a position; a keyboard one reports detail 0 and its coordinates mean nothing.
+			if (origin && origin.detail && undefined !== origin.clientX) {
+				x = origin.clientX;
+				y = origin.clientY;
+			} else {
+				el = origin && origin.target ? origin.target : origin;
+
+				if (el && el.getBoundingClientRect) {
+					rect = el.getBoundingClientRect();
+					x = rect.left + rect.width / 2;
+					y = rect.top + rect.height / 2;
+				}
+			}
+
+			if (undefined === x) {
+				style = 'fade';
+			} else {
+				root.style.setProperty('--aui-mode-x', x + 'px');
+				root.style.setProperty('--aui-mode-y', y + 'px');
+				root.style.setProperty('--aui-mode-r', Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 'px');
+			}
+		}
+
+		// A second switch before the first ends skips the first, so only the latest one clears up.
+		count = ++aui_color_mode_transition_count;
+		root.setAttribute('data-aui-mode-transition', style);
+		transition = document.startViewTransition(apply);
+		transition.finished.finally(function () {
+			if (count === aui_color_mode_transition_count) {
+				root.removeAttribute('data-aui-mode-transition');
+			}
+		});
+	}
+
 	/**
 	 * Reduce toast text to the markup Bootstrap allows in tooltips and popovers.
 	 *
