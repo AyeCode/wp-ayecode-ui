@@ -377,7 +377,7 @@ class Carousel {
 		// On hover the chevron slides out the way it points and back in from the other side.
 		$side .= $points_left ? ' animate-slide-start' : ' animate-slide-end';
 
-		return '<button type="button" class="aui-carousel-' . esc_attr( $direction ) . ' btn btn-icon btn-outline-secondary bg-body border-secondary-subtle rounded-circle ' . esc_attr( trim( $side ) ) . '" aria-label="' . esc_attr( $label ) . '">' . $icon . '</button>';
+		return '<button type="button" class="aui-carousel-' . esc_attr( $direction ) . ' btn btn-icon btn-outline-secondary bg-body text-body border-secondary-subtle rounded-circle ' . esc_attr( trim( $side ) ) . '" aria-label="' . esc_attr( $label ) . '">' . $icon . '</button>';
 	}
 
 	/**

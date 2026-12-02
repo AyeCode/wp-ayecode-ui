@@ -3,6 +3,7 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- Carousel arrows: the icon turned white on the white button when hovered, so it vanished; it now keeps the body text colour - FIXED
 - `row-cols-7` and `row-cols-8` classes at every breakpoint (`$grid-row-columns` is 8), and the carousel takes up to 8 slides per view, where it stopped at 6 - ADDED
 - A design kit color named after a color the BlockStrap theme used to ship (purple, orange, cyan and the rest) gets its `.bg-*`, `.text-*`, `.btn-*` and other classes, including when its value matches the old default - FIXED
 - Colors added in Global Styles or by a design kit get the subtle and emphasis classes (`.bg-*-subtle`, `.border-*-subtle`, `.text-*-emphasis`) and are offered with the subtle and emphasis colors in the block color pickers - ADDED
