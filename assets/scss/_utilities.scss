@@ -340,13 +340,6 @@ $utilities: map-merge(
 }
 
 
-// To make IntersectionObserver work with ".sticky-top" class correctly
-
-[data-sticky-element] {
-  top: -1px !important;
-}
-
-
 // Dark mode
 
 @if $enable-dark-mode {

@@ -1,0 +1,71 @@
+// Reduced motion
+//
+// Visitors who ask for reduced motion get no looping animations, no hover animations
+// on icons and no hover zoom or movement. Colour, shadow, opacity and darken changes
+// still happen, as they do not move anything. Loaded last so it beats the rules it
+// switches off at equal specificity. Entrance reveals, toasts, the carousel, the
+// counter and progress check reduced motion themselves.
+
+@media (prefers-reduced-motion: reduce) {
+
+  // Looping animations (_animations.scss): the element rests in its normal state.
+  .animate-blinking,
+  .animate-blink,
+  .animate-up-down,
+  .animate-down-up,
+  .animate-spin {
+    animation: none;
+  }
+
+  // Hover icon animations (_animations.scss).
+  .animate-shake,
+  .animate-pulse,
+  .animate-rotate,
+  .animate-scale,
+  .animate-slide-end,
+  .animate-slide-start,
+  .animate-slide-up,
+  .animate-slide-down {
+    &:hover,
+    &:focus-visible {
+      .animate-target {
+        animation: none;
+      }
+    }
+  }
+
+  // Hover zoom (_animations.scss), used by the image and gallery zoom effects.
+  .hover-effect-scale {
+    &:hover .hover-effect-target,
+    &:focus-visible .hover-effect-target,
+    &:focus-within .hover-effect-target {
+      transform: none;
+    }
+  }
+
+  // Hover zoom and movement (_hover_effects.scss).
+  .hover-zoom:hover {
+    transform: none;
+  }
+  .hover-move-up:hover {
+    top: 0 !important;
+  }
+  .hover-move-down:hover {
+    bottom: 0 !important;
+  }
+  .hover-move-left:hover {
+    left: 0 !important;
+  }
+  .hover-move-right:hover {
+    right: 0 !important;
+  }
+
+  // Image hover icon (_embed.scss): it fades in at full size instead of growing.
+  .embed-has-action {
+    i,
+    svg.svg-inline--fa,
+    svg.aui-icon {
+      transform: translate(-50%, -50%);
+    }
+  }
+}

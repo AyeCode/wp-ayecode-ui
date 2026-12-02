@@ -1415,10 +1415,14 @@
 
 			const end      = parseFloat(EL.dataset.auiend);
 			const start    = parseFloat(EL.dataset.auistart);
-			const duration = EL.dataset.auiduration
-				? Math.abs(parseInt(EL.dataset.auiduration, 10))
-				: 2000;
+			// Reduced motion shows the final number straight away.
+			const reduce   = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const duration = reduce
+				? 0
+				: (EL.dataset.auiduration ? Math.abs(parseInt(EL.dataset.auiduration, 10)) : 2000);
 			const seperator= EL.dataset.auisep || '';
+			// The separator goes into innerHTML, so escape it.
+			const sepHtml  = seperator.replace(/[&<>\x22\x27]/g, c => '&#' + c.charCodeAt(0) + ';');
 
 			// “swing” easing ≈ easeInOut
 			const easeSwing = p => 0.5 - Math.cos(p * Math.PI) / 2;
@@ -1427,19 +1431,17 @@
 			function step(timestamp) {
 				if (!startTime) startTime = timestamp;
 				const elapsed = timestamp - startTime;
-				const progress= Math.min(elapsed / duration, 1);
+				const progress= duration ? Math.min(elapsed / duration, 1) : 1;
 				const eased   = easeSwing(progress);
 				const nowVal  = start + (end - start) * eased;
 				// build text + HTML
 				const text    = seperator
 					? Math.ceil(nowVal).toLocaleString('en-US')
 					: Math.ceil(nowVal);
-				let html      = seperator
-					? text.split(',').map(n => `<span class="count">${n}</span>`).join(',')
+				// en-US groups with commas, swapped here for the chosen separator.
+				const html    = seperator
+					? text.split(',').map(n => `<span class="count">${n}</span>`).join(sepHtml)
 					: text;
-				if (seperator && seperator !== ',') {
-					html.replace(',', seperator);
-				}
 				EL.innerHTML = html;
 
 				if (progress < 1) {

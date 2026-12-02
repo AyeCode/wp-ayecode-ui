@@ -3,6 +3,9 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- Counter thousand separator: a dot, space, underline or apostrophe was ignored and the number always showed commas; the chosen separator is used - FIXED
+- Reduced motion: the looping `animate-*` classes (blink, blinking, up-down, down-up, spin) stop, the hover icon animations (`animate-shake`, `animate-pulse` and the rest) and the hover zoom and move classes (`hover-zoom`, `hover-move-*`, `hover-effect-scale`, so the image and gallery zoom) do nothing, the image hover icon fades in without growing, and counters show their final number at once - FIXED
+- `[data-sticky-element]` rule, which nothing sets any more - REMOVED
 - Carousel arrows: the icon turned white on the white button when hovered, so it vanished; it now keeps the body text colour - FIXED
 - `row-cols-7` and `row-cols-8` classes at every breakpoint (`$grid-row-columns` is 8), and the carousel takes up to 8 slides per view, where it stopped at 6 - ADDED
 - A design kit color named after a color the BlockStrap theme used to ship (purple, orange, cyan and the rest) gets its `.bg-*`, `.text-*`, `.btn-*` and other classes, including when its value matches the old default - FIXED
