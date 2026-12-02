@@ -45,3 +45,7 @@ $headings-font-weight: 500;
 
 // spacers: Bootstrap's 0 to 5. Steps 6 to 12 exist only as single-side
 // margins and paddings, see "Spacing steps 6 to 12" in _utilities.scss.
+
+// grid: row-cols-* classes up to 8, Bootstrap stops at 6. Eight across is a full
+// width logo strip in the carousel, whose slides are sized by these classes.
+$grid-row-columns: 8;

@@ -265,7 +265,8 @@ class Carousel {
 	 * Convert a per_view value into Bootstrap row-cols classes.
 	 *
 	 * Accepts an int for every screen size, or an array keyed by breakpoint,
-	 * e.g. array( 'xs' => 1, 'md' => 2, 'lg' => 3 ).
+	 * e.g. array( 'xs' => 1, 'md' => 2, 'lg' => 3 ). Up to 8 per view, the
+	 * row-cols classes the stylesheet has ($grid-row-columns).
 	 *
 	 * @param int|array $per_view Slides per view.
 	 * @return string
@@ -281,7 +282,7 @@ class Carousel {
 				continue;
 			}
 
-			$cols      = max( 1, min( 6, absint( $per_view[ $breakpoint ] ) ) );
+			$cols      = max( 1, min( 8, absint( $per_view[ $breakpoint ] ) ) );
 			$classes[] = 'xs' === $breakpoint ? 'row-cols-' . $cols : 'row-cols-' . $breakpoint . '-' . $cols;
 		}
 
