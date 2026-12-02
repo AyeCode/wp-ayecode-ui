@@ -1,4 +1,4 @@
-= 0.2.60 - TBD =
+= 0.2.60 - 2026-12-02 =
 * Conditional fields "contains" condition not working with checkbox display type - FIXED
 
 = 0.2.59 - 2026-11-02 =
