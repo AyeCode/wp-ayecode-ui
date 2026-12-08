@@ -22,6 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	return;
 }
 
+// Plugin guard: stops version 2 addons from running beside a version 3 core. It is
+// loaded here, outside the negotiation below, because it has its own (the newest
+// guard on the site runs, whichever AyeCode UI wins) and must be in place before
+// plugins_loaded. See plugin-guard.php.
+require_once __DIR__ . '/plugin-guard.php';
+
 // AyeCode Package Loader (v1.0.1)
 ( function () {
 	// -------------------------------------------------------------------------
