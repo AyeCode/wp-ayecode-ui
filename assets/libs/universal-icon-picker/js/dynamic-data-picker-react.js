@@ -307,7 +307,7 @@
             setPreview((prev) => Object.assign({}, prev, { state: 'loading' }));
 
             const timer = setTimeout(() => {
-                wp.apiFetch({ path: '/ayecode/v3/dynamic-data/preview', method: 'POST', data: { text, post_id: previewPostId() } })
+                wp.apiFetch({ path: '/ayecode/v3/render/dynamic-data-preview', method: 'POST', data: { text, post_id: previewPostId() } })
                     .then((res) => { if (live) setPreview({ state: 'ready', html: res && typeof res.html === 'string' ? res.html : '' }); })
                     .catch(() => { if (live) setPreview({ state: 'error', html: '' }); });
             }, 350);
