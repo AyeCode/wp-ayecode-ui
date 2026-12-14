@@ -13,3 +13,26 @@
     transform: translateY(3rem);
   }
 }
+
+// Backdrop in dark mode
+//
+// The light mode backdrop has almost nothing to darken on a page that is already
+// dark, which leaves the dialog sitting on a ground of its own color. Black at a
+// higher opacity lets the page sink so the dialog is the lightest surface. The
+// offcanvas backdrop takes the same values, as it does in light mode, but sets them
+// as properties where the modal backdrop reads variables.
+
+[data-bs-theme="dark"] {
+  .modal-backdrop {
+    --#{$prefix}backdrop-bg: #{$black};
+    --#{$prefix}backdrop-opacity: .6;
+  }
+
+  .offcanvas-backdrop {
+    background-color: $black;
+
+    &.show {
+      opacity: .6;
+    }
+  }
+}

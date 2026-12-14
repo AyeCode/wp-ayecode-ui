@@ -412,9 +412,16 @@ class CSS_Generator {
 		$op_25       = $color_code . '40';
 
 		$output .= $is_var ? $prefix . " .btn-{$type}{{$transition }} " : '';
-		$output .= $prefix . " .btn-{$type}:hover, $prefix .btn-{$type}:focus, $prefix .btn-{$type}.focus{background-color: " . $darker_075 . ';    border-color: ' . $darker_10 . ';} ';
+
+		// The hover and active shades are set as the button's own variables, not as fixed colors, so a
+		// rule that recolors the button (the dark button turning light in dark mode) recolors these too.
+		if ( $is_var ) {
+			$output .= $prefix . " .btn-{$type}:hover, $prefix .btn-{$type}:focus-visible{filter:brightness(0.925);} ";
+			$output .= $prefix . " .btn-{$type}:not(:disabled):not(.disabled):active, $prefix .btn-{$type}:not(:disabled):not(.disabled).active, .show>$prefix .btn-{$type}.dropdown-toggle{filter:brightness(0.9);} ";
+		} else {
+			$output .= $prefix . " .btn-{$type}{--bs-btn-hover-bg: " . $darker_075 . ';--bs-btn-hover-border-color: ' . $darker_10 . ';--bs-btn-active-bg: ' . $darker_10 . ';--bs-btn-active-border-color: ' . $darker_125 . ';} ';
+		}
 		$output .= $prefix . " .btn-outline-{$type}:not(:disabled):not(.disabled):active:focus, $prefix .btn-outline-{$type}:not(:disabled):not(.disabled).active:focus, .show>$prefix .btn-outline-{$type}.dropdown-toggle:focus{box-shadow: 0 0 0 0.2rem $op_25;} ";
-		$output .= $prefix . " .btn-{$type}:not(:disabled):not(.disabled):active, $prefix .btn-{$type}:not(:disabled):not(.disabled).active, .show>$prefix .btn-{$type}.dropdown-toggle{background-color: " . $darker_10 . ';    border-color: ' . $darker_125 . ';} ';
 		$output .= $prefix . " .btn-{$type}:not(:disabled):not(.disabled):active:focus, $prefix .btn-{$type}:not(:disabled):not(.disabled).active:focus, .show>$prefix .btn-{$type}.dropdown-toggle:focus {box-shadow: 0 0 0 0.2rem $op_25;} ";
 		$output .= $prefix . " .btn-{$type}:not(:disabled):not(.disabled):active:focus, $prefix .btn-{$type}:not(:disabled):not(.disabled):focus {box-shadow: 0 0.25rem 0.25rem 0.125rem rgba(var(--bs-{$type}-rgb), 0.1), 0 0.375rem 0.75rem -0.125rem rgba(var(--bs-{$type}-rgb), 0.4);} ";
 		$output .= $prefix . " .alert-{$type} {--bs-alert-bg: rgba(var(--bs-{$type}-rgb), .1 ) !important;--bs-alert-border-color: rgba(var(--bs-{$type}-rgb), .25 ) !important;--bs-alert-color: rgba(var(--bs-{$type}-rgb), 1 ) !important;} ";

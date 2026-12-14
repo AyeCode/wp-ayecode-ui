@@ -49,3 +49,13 @@ $headings-font-weight: 500;
 // grid: row-cols-* classes up to 8, Bootstrap stops at 6. Eight across is a full
 // width logo strip in the carousel, whose slides are sized by these classes.
 $grid-row-columns: 8;
+
+// z-index: dropdowns sit above sticky (1020) and fixed (1030) elements, Bootstrap's
+// default of 1000 left open menus hidden behind them. Still below the offcanvas
+// backdrop (1040) and modals (1055).
+$zindex-dropdown: 1035;
+
+// modal and offcanvas backdrop: Finder's .75 left so little of the page showing
+// that the blur behind an open modal went unseen. Dark mode has its own, in
+// partials/_modal.scss.
+$modal-backdrop-opacity: .45;

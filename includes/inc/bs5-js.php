@@ -1103,7 +1103,7 @@
 	function aui_color_mode_transition(apply, origin) {
 		var root = document.documentElement,
 			style = aui_color_mode_transition_style,
-			x, y, el, rect, transition, count;
+			x, y, el, rect, transition, count, probe, height, bar;
 
 		if ('none' === style || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			apply();
@@ -1130,7 +1130,17 @@
 			} else {
 				root.style.setProperty('--aui-mode-x', x + 'px');
 				root.style.setProperty('--aui-mode-y', y + 'px');
-				root.style.setProperty('--aui-mode-r', Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 'px');
+				// On a phone the snapshot the circle clips also covers the strip under the address bar, so it
+				// is taller than innerHeight while the bar shows, and the page may start below its top. The
+				// large viewport height is the snapshot's height; the bar's height is added for the offset.
+				probe = document.createElement('div');
+				probe.style.cssText = 'position:fixed;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+				root.appendChild(probe);
+				height = Math.max(window.innerHeight, probe.offsetHeight);
+				probe.remove();
+				bar = height - window.innerHeight;
+
+				root.style.setProperty('--aui-mode-r', Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, height - y) + bar) + 'px');
 			}
 		}
 

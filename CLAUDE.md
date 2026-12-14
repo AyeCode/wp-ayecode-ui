@@ -59,14 +59,14 @@ Controlled by the `AUI_ASSETS_MODE` constant or the `aui_assets_mode` option:
 
 ### SCSS
 
-Source files are in `assets/scss/`. The compiled output is `assets/css/ayecode-ui.css`. There is no automated build step checked into this repo — compile manually with your preferred Sass tool targeting `assets/scss/ayecode-ui.scss`.
+Source files are in `assets/scss/`. Each entry file there (the ones without a leading underscore) compiles to the file of the same name in `assets/css/`, for example `ayecode-ui.scss` to `assets/css/ayecode-ui.css`. The build is not checked into this repo: the developer's IDE runs a file watcher (Ruby Sass at `/usr/bin/sass`, compressed output) that rebuilds the CSS on save. Do not compile by hand while it is running. Edit the SCSS and report which file changed. Dart Sass produces different output, so do not use it to rebuild the committed CSS.
 
-**Which SCSS files may be edited:**
+**Where SCSS changes go.** The folder is stock Bootstrap, the Finder skin, and our own files layered over both. Bootstrap and Finder are kept close to the originals so they can be re-imported. The full guide, the file ownership list, the re-import steps and the log of changes are in `assets/scss/bootstrap-changes.txt`. Read it before editing SCSS.
 
-- `assets/scss/1-frameworks/` (Bootstrap) and `assets/scss/components/` (the skin) are upstream code. Never edit them.
-- Changes go in `assets/scss/partials/`, which load after the skin and override it. Add a new partial and import it in `partials/_index.scss` when no existing one fits.
-- The top-level files in `assets/scss/` (`_variables.scss`, `_root.scss`, `_reboot.scss`, `_utilities.scss` and the rest) are ours and can be edited.
-- Anything else, including any edit inside `1-frameworks/` or `components/`, needs the developer's approval first. Once approved, record it in `assets/scss/bootstrap-changes.txt` with the file, the change and the reason.
+- A variable value (any Bootstrap or Finder `$variable`) goes in `assets/scss/_user-variables.scss`. It is imported first and everything below it uses `!default`, so a value set there wins. Never set it in `_variables.scss`, which is Finder's file.
+- A CSS rule goes in `assets/scss/partials/`, which load after the skin and override it. Add a new partial and import it in `partials/_index.scss` when no existing one fits.
+- Ours, edit freely: `_user-variables.scss`, `partials/`, `_color-runtime.scss`, `_skin-config.scss`, the entry files (`ayecode-ui*.scss`, `choices.scss`, `flatpickr.scss`, `universal-icon-picker.scss`), `components/_overlay.scss`, and `_index.scss`, `_bootstrap-stack.scss` and `_utilities-api.scss` in `1-frameworks/`.
+- Not ours: `1-frameworks/bootstrap/`, `1-frameworks/flatpickr/`, the rest of `components/`, and the top-level `_variables.scss`, `_variables-dark.scss`, `_root.scss`, `_reboot.scss`, `_utilities.scss`, `_components.scss`, `_animations.scss` and `_fonts.scss`. Editing any of these, including adding a utility to `_utilities.scss`, needs the developer's approval first. Once approved, record it in `assets/scss/bootstrap-changes.txt` with the file, the change and the reason.
 
 ### Constants Defined by the Package Loader
 

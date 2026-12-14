@@ -3,3 +3,5 @@
 # Composer
 composer.phar
 composer.lock
+# Sass
+.sass-cache/

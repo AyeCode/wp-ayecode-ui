@@ -55,7 +55,9 @@ class Carousel {
 			'aria_label'   => '',
 			'arrows'       => true,
 			'arrow_offset' => '',
+			'arrow_style'  => '',
 			'dots'         => true,
+			'dots_offset'  => 3,
 			'autoplay'     => false,
 			'fade'         => false,
 			'auto_height'  => false,
@@ -170,6 +172,14 @@ class Carousel {
 		// an older n6 to n12 falls back to the default). Two is the default.
 		$arrow_offset = preg_match( '/^(1[0-2]|[0-9]|n[1-5])$/', (string) $args['arrow_offset'] ) ? (string) $args['arrow_offset'] : '2';
 
+		// Arrow look: a solid disc, a see-through disc or the chevron alone. Empty picks by placement:
+		// arrows over the slides get the see-through disc, so less of the slide is covered, and arrows
+		// in a row of their own, on the page, keep the solid one, which is the only one that reads there.
+		$arrow_style = in_array( $args['arrow_style'], [ 'solid', 'translucent', 'plain' ], true ) ? $args['arrow_style'] : '';
+		if ( '' === $arrow_style ) {
+			$arrow_style = 'edge' === $arrows || 'hover' === $arrows ? 'translucent' : 'solid';
+		}
+
 		$aria_label = $args['aria_label'] ? $args['aria_label'] : __( 'Carousel', 'ayecode-connect' );
 
 		// A single slide needs no script, so it is printed as static markup and nothing is enqueued.
@@ -185,7 +195,7 @@ class Carousel {
 		$output .= " data-aui-carousel='" . esc_attr( wp_json_encode( self::config( $args ) ) ) . "'>";
 
 		if ( 'end' === $arrows ) {
-			$output .= '<div class="aui-carousel-arrows d-flex justify-content-end gap-2 mb-3">' . self::arrow( 'prev', $arrows ) . self::arrow( 'next', $arrows ) . '</div>';
+			$output .= '<div class="aui-carousel-arrows d-flex justify-content-end gap-2 mb-3">' . self::arrow( 'prev', $arrows, '2', $arrow_style ) . self::arrow( 'next', $arrows, '2', $arrow_style ) . '</div>';
 		}
 
 		$output .= '<div class="aui-carousel-main position-relative' . ( 'hover' === $arrows ? ' hover-effect-opacity' : '' ) . '">';
@@ -194,16 +204,18 @@ class Carousel {
 		$output .= $track_open . '<div class="' . esc_attr( $row_class ) . '"' . $peek . '>' . $slides_html . '</div>' . $track_close . '</div>';
 
 		if ( 'edge' === $arrows || 'hover' === $arrows ) {
-			$output .= self::arrow( 'prev', $arrows, $arrow_offset ) . self::arrow( 'next', $arrows, $arrow_offset );
+			$output .= self::arrow( 'prev', $arrows, $arrow_offset, $arrow_style ) . self::arrow( 'next', $arrows, $arrow_offset, $arrow_style );
 		}
 
 		$output .= '</div>';
 
-		$dots = $args['dots'] && empty( $args['thumbnails'] ) ? self::dots( $count, 'bottom' !== $arrows ) : '';
+		// 'over' puts the dots on the slides, in a pill at the bottom, where a row of arrows does not hold them.
+		$dots_over = 'over' === $args['dots'] && 'bottom' !== $arrows;
+		$dots      = $args['dots'] && empty( $args['thumbnails'] ) ? self::dots( $count, 'bottom' !== $arrows, $dots_over, (int) $args['dots_offset'] ) : '';
 
 		if ( 'bottom' === $arrows ) {
 			// The dots sit between the arrows, so the row reads as one control.
-			$output .= '<div class="aui-carousel-arrows d-flex justify-content-center align-items-center gap-2 mt-2">' . self::arrow( 'prev', $arrows ) . $dots . self::arrow( 'next', $arrows ) . '</div>';
+			$output .= '<div class="aui-carousel-arrows d-flex justify-content-center align-items-center gap-2 mt-2">' . self::arrow( 'prev', $arrows, '2', $arrow_style ) . $dots . self::arrow( 'next', $arrows, '2', $arrow_style ) . '</div>';
 		} else {
 			$output .= $dots;
 		}
@@ -338,14 +350,15 @@ class Carousel {
 	 * buttons by the id, so they can sit anywhere on the page.
 	 *
 	 * @param string $carousel_id The carousel's id.
+	 * @param string $style       'solid', 'translucent' or 'plain'. Solid when empty.
 	 * @return string
 	 */
-	public static function arrows( string $carousel_id ): string {
+	public static function arrows( string $carousel_id, string $style = 'solid' ): string {
 		if ( '' === $carousel_id ) {
 			return '';
 		}
 
-		return '<div class="aui-carousel-arrows d-flex gap-2" data-aui-carousel-for="' . esc_attr( sanitize_html_class( $carousel_id ) ) . '">' . self::arrow( 'prev', 'end' ) . self::arrow( 'next', 'end' ) . '</div>';
+		return '<div class="aui-carousel-arrows d-flex gap-2" data-aui-carousel-for="' . esc_attr( sanitize_html_class( $carousel_id ) ) . '">' . self::arrow( 'prev', 'end', '2', $style ) . self::arrow( 'next', 'end', '2', $style ) . '</div>';
 	}
 
 	/**
@@ -354,9 +367,10 @@ class Carousel {
 	 * @param string $direction 'prev' or 'next'.
 	 * @param string $placement 'edge', 'hover', 'end' or 'bottom'.
 	 * @param string $offset    Spacer step between an edge arrow and the slide edge, n1 to n5 for outside.
+	 * @param string $style     'solid', 'translucent' or 'plain'. Anything else is solid.
 	 * @return string
 	 */
-	private static function arrow( string $direction, string $placement = 'edge', string $offset = '2' ): string {
+	private static function arrow( string $direction, string $placement = 'edge', string $offset = '2', string $style = 'solid' ): string {
 		$is_prev = 'prev' === $direction;
 		$label   = $is_prev ? __( 'Previous slide', 'ayecode-connect' ) : __( 'Next slide', 'ayecode-connect' );
 
@@ -373,11 +387,23 @@ class Carousel {
 		$points_left = is_rtl() ? ! $is_prev : $is_prev;
 		$icon        = Helper::icon( $points_left ? 'fas fa-chevron-left fs-lg animate-target' : 'fas fa-chevron-right fs-lg animate-target', false, array( 'aria-hidden' => 'true' ) );
 
-		// Round icon button on a body coloured disc with a light border, which reads on both light and dark slides.
 		// On hover the chevron slides out the way it points and back in from the other side.
 		$side .= $points_left ? ' animate-slide-start' : ' animate-slide-end';
 
-		return '<button type="button" class="aui-carousel-' . esc_attr( $direction ) . ' btn btn-icon btn-outline-secondary bg-body text-body border-secondary-subtle rounded-circle ' . esc_attr( trim( $side ) ) . '" aria-label="' . esc_attr( $label ) . '">' . $icon . '</button>';
+		// The look. Every style keeps the round icon button, so the tap area is the same size.
+		$attr = '';
+		if ( 'plain' === $style ) {
+			// The chevron alone, white with a soft dark shadow so it reads on light and dark slides.
+			$look = 'bg-transparent text-white border-0';
+			$attr = ' style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))"';
+		} elseif ( 'translucent' === $style ) {
+			// A see-through body coloured disc, the same ground as the dots over the slides.
+			$look = 'bg-body bg-opacity-75 text-body border-0';
+		} else {
+			$look = 'btn-outline-secondary bg-body text-body border-secondary-subtle';
+		}
+
+		return '<button type="button" class="aui-carousel-' . esc_attr( $direction ) . ' btn btn-icon ' . $look . ' rounded-circle ' . esc_attr( trim( $side ) ) . '" aria-label="' . esc_attr( $label ) . '"' . $attr . '>' . $icon . '</button>';
 	}
 
 	/**
@@ -386,10 +412,16 @@ class Carousel {
 	 *
 	 * @param int  $count  Number of slides.
 	 * @param bool $spaced Whether the row carries its own top margin; false when it sits inside the bottom arrow row.
+	 * @param bool $over   Whether the dots sit on the slides, in a pill at the bottom, instead of in a row below them.
+	 * @param int  $offset How far the pill sits from the bottom of the slides, as a spacing step from 0 to 7.
 	 * @return string
 	 */
-	private static function dots( int $count, bool $spaced = true ): string {
-		$output = '<div class="aui-carousel-dots d-flex flex-wrap justify-content-center' . ( $spaced ? ' mt-2' : '' ) . '">';
+	private static function dots( int $count, bool $spaced = true, bool $over = false, int $offset = 3 ): string {
+		// On the slides the dots keep their own colours and get a ground that reads on any picture.
+		$place  = $over
+			? ' flex-nowrap position-absolute bottom-0 start-50 translate-middle-x z-1 px-2 py-1 rounded-pill bg-body bg-opacity-75 mb-' . max( 0, min( 7, $offset ) )
+			: ' flex-wrap' . ( $spaced ? ' mt-2' : '' );
+		$output = '<div class="aui-carousel-dots d-flex justify-content-center' . $place . '">';
 
 		for ( $i = 0; $i < $count; $i++ ) {
 			$dot_class = 0 === $i ? 'bg-primary' : 'bg-secondary bg-opacity-25';

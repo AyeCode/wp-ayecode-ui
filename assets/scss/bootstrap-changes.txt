@@ -1,35 +1,141 @@
-Changes to files that are not our own
-=====================================
+Where to edit the SCSS, and what we changed in files that are not ours
+=======================================================================
 
-1-frameworks/ (Bootstrap) and components/ (the skin) are upstream code and are not edited.
-Make changes in partials/, which load after the skin and override it.
-The top-level files in this folder (_variables.scss, _root.scss, _utilities.scss ...) are ours.
+This folder is three things layered on top of each other:
 
-Any change inside 1-frameworks/ or components/ needs approval first and is listed below
-with the file, the change and the reason.
+1. Bootstrap, stock, in 1-frameworks/bootstrap/.
+2. The Finder skin (Createx Studio), copied from the Finder package's src/scss/ folder.
+3. Our own files, which load around those two and override them.
+
+Bootstrap and Finder are kept as close to the originals as possible so either can be
+re-imported. Read the next section before changing anything.
 
 
-1-frameworks/
--------------
+Where a change goes
+-------------------
+- A variable value (a color, a size, a z-index, any Bootstrap or Finder $variable)
+    -> _user-variables.scss
+       It is imported first, and Bootstrap and Finder declare every variable with
+       !default, so a value set here wins without touching their files.
+
+- A CSS rule (new styles, or an override of a Bootstrap or Finder rule)
+    -> partials/
+       Partials load after the skin and override it. Use the partial that matches, or
+       add a new one and import it in partials/_index.scss.
+
+- A utility class (an entry in the $utilities map)
+    -> _utilities.scss
+       This is a Finder file that already carries our additions. Adding to it is an
+       edit to a Finder file: get approval and log it below.
+
+- Anything that can only be done inside a Bootstrap or Finder file
+    -> get the developer's approval first, then log it below with the file, the
+       change and the reason.
+
+
+Which file belongs to whom
+--------------------------
+Stock Bootstrap, never edit:
+    1-frameworks/bootstrap/
+    1-frameworks/flatpickr/         (the flatpickr vendor styles)
+
+Finder's, avoid editing:
+    _animations.scss                unchanged
+    _fonts.scss                     unchanged, not imported
+    _variables-dark.scss            unchanged
+    _variables.scss                 edited, see the log
+    _root.scss                      edited, see the log
+    _reboot.scss                    edited, see the log
+    _utilities.scss                 edited, see the log
+    _components.scss                edited, see the log
+    components/                     unchanged except _buttons, _forms and _pagination,
+                                    see the log. components/_overlay.scss is ours.
+
+Ours, edit freely:
+    _user-variables.scss            Finder ships this file with comments only, as the
+                                    place for the buyer's overrides. Everything in it
+                                    is ours.
+    partials/                       our CSS. It stands in for Finder's blank _user.scss.
+    _color-runtime.scss
+    _skin-config.scss
+    ayecode-ui.scss                 the entry files. ayecode-ui.scss stands in for
+    ayecode-ui-compatibility.scss   Finder's theme.scss.
+    ayecode-ui-fse.scss
+    choices.scss
+    flatpickr.scss
+    universal-icon-picker.scss
+    components/_overlay.scss        ours, kept in Finder's folder
+    1-frameworks/_index.scss
+    1-frameworks/_bootstrap-stack.scss    stands in for Finder's _bootstrap.scss
+    1-frameworks/_utilities-api.scss      our copy of Bootstrap's utilities API
+
+
+Re-importing Finder
+-------------------
+1. Copy Finder's src/scss/ files over ours, EXCEPT:
+     _user-variables.scss   theirs is blank and would wipe every override we have
+     _user.scss             not used, partials/ does that job
+     _bootstrap.scss        not used, see 1-frameworks/_bootstrap-stack.scss
+     theme.scss             not used, see ayecode-ui.scss
+2. Re-apply every change listed under "Changes to Finder files" below.
+3. Check Finder's _bootstrap.scss and theme.scss for imports they have added or
+   removed, and mirror them in 1-frameworks/_bootstrap-stack.scss and the entry files.
+4. Rebuild and compare the CSS.
+
+
+Re-importing Bootstrap
+----------------------
+1. Replace 1-frameworks/bootstrap/ with the scss/ folder of the new Bootstrap release.
+2. Compare its bootstrap.scss with 1-frameworks/_bootstrap-stack.scss, and its
+   utilities/_api.scss with 1-frameworks/_utilities-api.scss, and carry over anything
+   new. Those two are our copies, the only difference is described at the top of each.
+3. Rebuild and compare the CSS.
+
+
+Changes to Bootstrap files (1-frameworks/bootstrap/)
+----------------------------------------------------
 No changes.
 
 
-components/
------------
-Changed before this log was kept (found from git history, 52d3806 onwards):
-- components/_buttons.scss - brand button colors mixed at runtime so they follow a palette change (17a5581, e24be79)
-- components/_forms.scss - range slider (noUiSlider) rules removed, vendor script not used (18caa2d)
-- components/_overlay.scss - image overlay, content overlay and edge fade classes added (b14b5d4)
-- components/_pagination.scss - Finder icon alignment rule removed (e24be79)
+Changes to Finder files
+-----------------------
+_variables.scss
+- Bootstrap functions import path changed from "bootstrap/scss/functions" to
+  "1-frameworks/bootstrap/functions", our Bootstrap copy lives there
+- $icon-prefix removed with the Finder icon rules, we do not use the Finder icon font
+- "#3993d5" added to the "Theme colors" comment (no effect)
 
-Imports switched off in _components.scss (the files are untouched):
-- components/_carousel.scss - Swiper skin, not used: the slider is Embla (aui-carousel)
-- components/_lightbox.scss - GLightbox skin, not used: the lightbox is a Bootstrap modal with Embla
-- components/_select-box.scss - Choices skin, compiled into choices.css instead
-- components/_scrollbar.scss - SimpleBar skin, not used
-- components/_date-picker.scss - flatpickr skin, compiled into flatpickr.css instead
+_root.scss
+- "[data-bs-theme="light"]" removed from the first selector, otherwise these may never
+  be set
+- Link color variables removed from the light and dark blocks, Finder pointed links at
+  the info color
 
+_reboot.scss
+- "Base font icons styles" block removed, Finder icon font rules (e24be79)
 
-Our own top-level files, noted for upgrades
--------------------------------------------
-- _root.scss - removed "[data-bs-theme="light"] " from the selector, otherwise these may never be set
+_utilities.scss
+- Bootstrap import paths changed to 1-frameworks/bootstrap/
+- Opacity utility: steps 10, 15, 35, 65, 70, 80 and 90 added
+- bg-opacity utility added, in the steps the block background settings offer
+- Spacing steps 6 to 12 added as single-side margin and padding utilities
+- .text-shadow class added
+- [data-sticky-element] rule removed (2e00123)
+
+_components.scss
+- components/overlay import added (our file)
+- Imports switched off, the files themselves are untouched:
+  - components/_carousel.scss - Swiper skin, not used: the slider is Embla (aui-carousel)
+  - components/_lightbox.scss - GLightbox skin, not used: the lightbox is a Bootstrap modal with Embla
+  - components/_select-box.scss - Choices skin, compiled into choices.css instead
+  - components/_scrollbar.scss - SimpleBar skin, not used
+  - components/_date-picker.scss - flatpickr skin, compiled into flatpickr.css instead
+
+components/_buttons.scss
+- Brand button colors mixed at runtime so they follow a palette change (17a5581, e24be79)
+
+components/_forms.scss
+- Range slider (noUiSlider) rules removed, vendor script not used (18caa2d)
+
+components/_pagination.scss
+- Finder icon alignment rule removed (e24be79)

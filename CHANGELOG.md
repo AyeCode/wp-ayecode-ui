@@ -3,9 +3,16 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- Plugin guard: a version 2 addon of GeoDirectory, UsersWP, GetPaid or BlockStrap is deactivated when its core is on version 3, with a notice listing what was stopped and why, its activation is refused until its version 3 build is installed, and it is activated again once that build arrives. Runs from `plugin-guard.php` with its own version negotiation; `ayecode_plugin_guard_*` filters and the `AYECODE_PLUGIN_GUARD_DISABLED` constant exempt a plugin or switch it off - ADDED
+- A button in a custom color kept that color's fixed dark shade when hovered or focused, so a dark button that turns light in dark mode showed dark text on a dark ground after a tap; the hover and active shades are now the button's own variables and follow the recolor - FIXED
+- Color mode circle transition reaches the far corner on phones; its radius was measured from the visible page, which is shorter than the area the transition covers while the address bar shows, so the last strip changed at once - FIXED
+- Carousel component: `dots` takes `over`, which puts the dots on the slides in a pill at the bottom instead of in a row below them, and `dots_offset` (0 to 7, default 3) sets how far the pill sits from the bottom - ADDED
 - Counter thousand separator: a dot, space, underline or apostrophe was ignored and the number always showed commas; the chosen separator is used - FIXED
 - Reduced motion: the looping `animate-*` classes (blink, blinking, up-down, down-up, spin) stop, the hover icon animations (`animate-shake`, `animate-pulse` and the rest) and the hover zoom and move classes (`hover-zoom`, `hover-move-*`, `hover-effect-scale`, so the image and gallery zoom) do nothing, the image hover icon fades in without growing, and counters show their final number at once - FIXED
+- Modal and offcanvas backdrop is lighter, 45% in place of 75%, and the blur behind an open modal is 3px in place of 10px; in dark mode the backdrop is black at 60% so the dialog still stands out from a dark page - CHANGED
+- Open dropdown menus sit above sticky and fixed elements (`$zindex-dropdown` is 1035, was 1000), where they were hidden behind a sticky header or bar - FIXED
 - `[data-sticky-element]` rule, which nothing sets any more - REMOVED
+- Carousel component: `arrow_style` sets the look of the arrows: `solid` disc, `translucent` see-through disc or `plain` chevron with a soft shadow. Arrows over the slides (`edge`, `hover`) are now see-through by default; arrows above or below keep the solid disc - ADDED
 - Carousel arrows: the icon turned white on the white button when hovered, so it vanished; it now keeps the body text colour - FIXED
 - `row-cols-7` and `row-cols-8` classes at every breakpoint (`$grid-row-columns` is 8), and the carousel takes up to 8 slides per view, where it stopped at 6 - ADDED
 - A design kit color named after a color the BlockStrap theme used to ship (purple, orange, cyan and the rest) gets its `.bg-*`, `.text-*`, `.btn-*` and other classes, including when its value matches the old default - FIXED
