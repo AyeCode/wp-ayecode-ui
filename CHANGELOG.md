@@ -137,6 +137,7 @@ All notable changes to the AyeCode UI will be documented in this file.
 - Dynamic data picker shows a live preview of the tag rendered against the post being edited - ADDED
 - Dynamic data button takes a getInitialTag prop so a field can open the tag at its caret, and no longer steals focus from that field - ADDED
 - Sticky offset per screen size: the `--aui-sticky-top`, `--aui-sticky-top-md`, `--aui-sticky-top-lg`, `--aui-sticky-bottom-md` and `--aui-sticky-bottom-lg` properties Super Duper prints on a sticky block are applied from 601px, 768px and 992px, with the admin toolbar height added to the top offset - ADDED
+- Plugin guard asks before it acts on a site that came from the previous version: while the core's stored version (`version_option` in the product map) is older than 3 and old addons are active, nothing is deactivated and every admin page shows a notice with two choices, continue with version 3 (the old addons are deactivated as before) or go back (the latest previous release of the core is installed from WordPress.org and anything the guard had deactivated is activated again). Cores read `ayecode_plugin_guard_choice_pending` to hold their own upgrade until the choice is made. With no stored previous version, and after a fatal error, old addons are still deactivated at once - ADDED
 
 ## [3.0.2-beta] - 2026-05-18
 - .text-justify class was removed in BS5.3, we added it back in - ADDED
