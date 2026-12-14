@@ -378,8 +378,10 @@
 
 		// The class comes from a field value and the result is set as HTML, so it
 		// must not be able to close the attribute it is written into.
+		// The quotes are written as \x22 and \x27: this file goes through the inline
+		// script minifier, which reads a quote inside a regex as the start of a string.
 		var escAttr = function(value) {
-			return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+			return String(value).replace(/&/g, '&amp;').replace(/\x22/g, '&quot;').replace(/\x27/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 		};
 
 		// Check if this is a custom icon (starts with aui-icon-)
