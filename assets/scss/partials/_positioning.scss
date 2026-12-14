@@ -107,6 +107,46 @@
   top: 0;
 }
 
+// Sticky offsets per screen size. Super Duper prints the mobile value as an inline top
+// or bottom and the tablet and desktop values as custom properties on the same element,
+// since an inline style cannot hold a media query. The names are a contract with
+// Utils::sticky_offset_styles() and sd_sticky_offset_styles() in Super Duper.
+//
+// - !important is needed to beat the inline mobile value.
+// - The selectors end in a colon so --aui-sticky-top does not also match --aui-sticky-top-md.
+// - md comes before lg so the desktop value wins from 992px, and a screen with no value
+//   of its own falls through to the next smaller one.
+// - The admin toolbar is fixed from 601px (WordPress's breakpoint, not Bootstrap's) and
+//   scrolls away below that, so its height is only added to top from there. The 601px
+//   rule has no upper limit: it is what adds the toolbar to the mobile value on screens
+//   with no tablet or desktop value.
+// - No sticky class is required: the block decides the position.
+@media (min-width: 601px) {
+  [style*="--aui-sticky-top:"] {
+    top: calc(var(--aui-sticky-top) + var(--wp-admin--admin-bar--height, 0px)) !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
+@include media-breakpoint-up(md) {
+  [style*="--aui-sticky-top-md:"] {
+    top: calc(var(--aui-sticky-top-md) + var(--wp-admin--admin-bar--height, 0px)) !important; // stylelint-disable-line declaration-no-important
+  }
+
+  [style*="--aui-sticky-bottom-md:"] {
+    bottom: var(--aui-sticky-bottom-md) !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  [style*="--aui-sticky-top-lg:"] {
+    top: calc(var(--aui-sticky-top-lg) + var(--wp-admin--admin-bar--height, 0px)) !important; // stylelint-disable-line declaration-no-important
+  }
+
+  [style*="--aui-sticky-bottom-lg:"] {
+    bottom: var(--aui-sticky-bottom-lg) !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
 .clear-both{
   clear: both;
 }
