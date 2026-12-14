@@ -800,14 +800,19 @@ class AssetManager {
 			'suffix_from_now' => ' ' . _x( 'from now', 'time from now', 'ayecode-connect' ),
 			'seconds'         => _x( 'less than a minute', 'time ago', 'ayecode-connect' ),
 			'minute'          => _x( 'about a minute', 'time ago', 'ayecode-connect' ),
+			/* translators: %d: number of minutes. */
 			'minutes'         => _x( '%d minutes', 'time ago', 'ayecode-connect' ),
 			'hour'            => _x( 'about an hour', 'time ago', 'ayecode-connect' ),
+			/* translators: %d: number of hours. */
 			'hours'           => _x( 'about %d hours', 'time ago', 'ayecode-connect' ),
 			'day'             => _x( 'a day', 'time ago', 'ayecode-connect' ),
+			/* translators: %d: number of days. */
 			'days'            => _x( '%d days', 'time ago', 'ayecode-connect' ),
 			'month'           => _x( 'about a month', 'time ago', 'ayecode-connect' ),
+			/* translators: %d: number of months. */
 			'months'          => _x( '%d months', 'time ago', 'ayecode-connect' ),
 			'year'            => _x( 'about a year', 'time ago', 'ayecode-connect' ),
+			/* translators: %d: number of years. */
 			'years'           => _x( '%d years', 'time ago', 'ayecode-connect' ),
 			'numbers'         => [],
 		];

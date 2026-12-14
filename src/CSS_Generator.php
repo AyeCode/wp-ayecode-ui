@@ -628,30 +628,30 @@ class CSS_Generator {
 	/**
 	 * Lighten or darken a hex color by a percentage.
 	 *
-	 * @param string $hexCode       Hex color code (with or without #).
-	 * @param float  $adjustPercent Adjustment percentage (-1 to 1). Positive = lighter, negative = darker.
+	 * @param string $hex_code       Hex color code (with or without #).
+	 * @param float  $adjust_percent Adjustment percentage (-1 to 1). Positive = lighter, negative = darker.
 	 * @return string Modified hex color.
 	 */
-	public static function css_hex_lighten_darken( string $hexCode, $adjustPercent ): string {
-		$hexCode = ltrim( $hexCode, '#' );
+	public static function css_hex_lighten_darken( string $hex_code, $adjust_percent ): string {
+		$hex_code = ltrim( $hex_code, '#' );
 
-		if ( strpos( $hexCode, 'rgba(' ) !== false || strpos( $hexCode, 'rgb(' ) !== false ) {
-			return $hexCode;
+		if ( strpos( $hex_code, 'rgba(' ) !== false || strpos( $hex_code, 'rgb(' ) !== false ) {
+			return $hex_code;
 		}
 
-		if ( strlen( $hexCode ) === 3 ) {
-			$hexCode = $hexCode[0] . $hexCode[0] . $hexCode[1] . $hexCode[1] . $hexCode[2] . $hexCode[2];
+		if ( strlen( $hex_code ) === 3 ) {
+			$hex_code = $hex_code[0] . $hex_code[0] . $hex_code[1] . $hex_code[1] . $hex_code[2] . $hex_code[2];
 		}
 
-		$hexCode = array_map( 'hexdec', str_split( $hexCode, 2 ) );
+		$hex_code = array_map( 'hexdec', str_split( $hex_code, 2 ) );
 
-		foreach ( $hexCode as &$color ) {
-			$adjustableLimit = $adjustPercent < 0 ? $color : 255 - $color;
-			$adjustAmount    = ceil( $adjustableLimit * $adjustPercent );
-			$color           = str_pad( dechex( $color + $adjustAmount ), 2, '0', STR_PAD_LEFT );
+		foreach ( $hex_code as &$color ) {
+			$adjustable_limit = $adjust_percent < 0 ? $color : 255 - $color;
+			$adjust_amount    = ceil( $adjustable_limit * $adjust_percent );
+			$color            = str_pad( dechex( $color + $adjust_amount ), 2, '0', STR_PAD_LEFT );
 		}
 
-		return '#' . implode( $hexCode );
+		return '#' . implode( $hex_code );
 	}
 
 	/**
