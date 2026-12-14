@@ -167,7 +167,7 @@ class AssetManager {
 		$settings    = $this->settings->get_settings();
 		$css_setting = is_admin() ? 'css_backend' : 'css';
 
-		$url = $settings[ $css_setting ] === 'core'
+		$url = 'core' === $settings[ $css_setting ]
 			? $this->url . 'assets/css/ayecode-ui.css'
 			: $this->url . 'assets/css/ayecode-ui-compatibility.css';
 
@@ -285,7 +285,7 @@ class AssetManager {
 			return;
 		}
 
-		$compatibility = $settings[ $css_setting ] === 'core' ? false : true;
+		$compatibility = 'core' === $settings[ $css_setting ] ? false : true;
 		wp_enqueue_style( 'ayecode-ui' );
 
 		// After the main stylesheet, so the choices skin prints after Bootstrap's form styles.
@@ -365,7 +365,7 @@ class AssetManager {
 		$js_setting  = is_admin() ? 'js_backend' : 'js';
 		$load_inline = false;
 
-		if ( $settings[ $js_setting ] === 'core-popper' ) {
+		if ( 'core-popper' === $settings[ $js_setting ] ) {
 			is_admin() ? wp_enqueue_script( 'bootstrap-js-bundle', '', null, null, true ) : wp_enqueue_script( 'bootstrap-js-bundle' );
 
 			// Defer the bundle on the front end so it leaves the critical path. WordPress only
@@ -380,7 +380,7 @@ class AssetManager {
 
 			$script = $this->inline_script();
 			wp_add_inline_script( 'bootstrap-js-bundle', $script, 'before' );
-		} elseif ( $settings[ $js_setting ] === 'popper' ) {
+		} elseif ( 'popper' === $settings[ $js_setting ] ) {
 			wp_enqueue_script( 'bootstrap-js-popper' );
 			$load_inline = true;
 		} else {
@@ -462,7 +462,7 @@ class AssetManager {
 	private function force_load_select2(): bool {
 		$conditional_select2 = apply_filters( 'aui_is_conditional_select2', true );
 
-		if ( $conditional_select2 !== true ) {
+		if ( true !== $conditional_select2 ) {
 			return true;
 		}
 

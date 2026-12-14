@@ -74,9 +74,9 @@ class AUI {
 		$result = isset( self::$options[ $option ] ) ? esc_attr( self::$options[ $option ] ) : '';
 
 		if ( ! $result && $option ) {
-			if ( $option === 'color_primary' && defined( 'AUI_PRIMARY_COLOR' ) ) {
+			if ( 'color_primary' === $option && defined( 'AUI_PRIMARY_COLOR' ) ) {
 				$result = AUI_PRIMARY_COLOR;
-			} elseif ( $option === 'color_secondary' && defined( 'AUI_SECONDARY_COLOR' ) ) {
+			} elseif ( 'color_secondary' === $option && defined( 'AUI_SECONDARY_COLOR' ) ) {
 				$result = AUI_SECONDARY_COLOR;
 			}
 		}

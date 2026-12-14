@@ -77,7 +77,7 @@ class Input {
 		$output = '';
 
 		if ( ! empty( $args['type'] ) ) {
-			$args['label_type'] = $args['label_type'] === 'hidden' ? '' : $args['label_type'];
+			$args['label_type'] = 'hidden' === $args['label_type'] ? '' : $args['label_type'];
 
 			$type        = sanitize_html_class( $args['type'] );
 			$help_text   = '';
@@ -91,24 +91,24 @@ class Input {
 				'label_col'  => $args['label_col'],
 			];
 
-			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' ) {
+			if ( 'floating' === $args['label_type'] && 'checkbox' !== $type ) {
 				$label_after         = true;
 				$args['placeholder'] = ' ';
 			}
 
 			$size = '';
-			if ( $args['size'] === 'lg' || $args['size'] === 'large' ) {
+			if ( 'lg' === $args['size'] || 'large' === $args['size'] ) {
 				$size           = 'lg';
 				$args['class'] .= ' form-control-lg';
-			} elseif ( $args['size'] === 'sm' || $args['size'] === 'small' ) {
+			} elseif ( 'sm' === $args['size'] || 'small' === $args['size'] ) {
 				$size           = 'sm';
 				$args['class'] .= ' form-control-sm';
 			}
 
 			// A password gets a show/hide button inside the field, unless something else is on its right.
-			$password_toggle = $type === 'password' && $args['password_toggle'] && ! $args['input_group_right'];
+			$password_toggle = 'password' === $type && $args['password_toggle'] && ! $args['input_group_right'];
 			// Floating labels keep the button in the .form-floating wrap, as the label must follow the input there.
-			$toggle_in_wrap = $password_toggle && $args['label_type'] === 'floating' && ! $args['no_wrap'];
+			$toggle_in_wrap = $password_toggle && 'floating' === $args['label_type'] && ! $args['no_wrap'];
 			// Beside an input group addon the .input-group is the toggle wrap, as an extra div would break its flex sizing.
 			// The input is then no longer the group's last child, so its end corners are rounded back.
 			$toggle_in_group = $password_toggle && $args['input_group_left'] && ! $args['input_group_left_inside'];
@@ -118,13 +118,13 @@ class Input {
 
 			$clear_function = 'jQuery(this).parent().parent().find(\'input\').val(\'\');';
 
-			if ( $type === 'file' ) {
+			if ( 'file' === $type ) {
 				$label_after    = true;
 				$args['class'] .= ' custom-file-input ';
-			} elseif ( $type === 'checkbox' ) {
+			} elseif ( 'checkbox' === $type ) {
 				$label_after    = true;
 				$args['class'] .= ' form-check-input c-pointer ';
-			} elseif ( $type === 'datepicker' || $type === 'timepicker' ) {
+			} elseif ( 'datepicker' === $type || 'timepicker' === $type ) {
 				$type            = 'text';
 				$args['class']  .= ' bg-initial ';
 				$clear_function .= "jQuery(this).parent().parent().find('input[name=\'" . esc_js( $args['name'] ) . "\']').trigger('change');";
@@ -135,13 +135,13 @@ class Input {
 				$disable_mobile_attr                             = apply_filters( 'aui_flatpickr_disable_disable_mobile_attr', $disable_mobile_attr, $args );
 				$args['extra_attributes']['data-disable-mobile'] = $disable_mobile_attr;
 
-				if ( $args['input_group_right'] === '' && $args['clear_icon'] !== false ) {
+				if ( '' === $args['input_group_right'] && false !== $args['clear_icon'] ) {
 					$args['input_group_right_inside'] = true;
 					$args['clear_icon']               = true;
 				}
 
 				SettingsOrchestrator::instance()->enqueue_flatpickr();
-			} elseif ( $type === 'iconpicker' ) {
+			} elseif ( 'iconpicker' === $type ) {
 				$type = 'text';
 
 				$args['extra_attributes']['data-aui-init']  = 'iconpicker';
@@ -151,12 +151,12 @@ class Input {
 				SettingsOrchestrator::instance()->enqueue_iconpicker();
 			}
 
-			if ( $type === 'checkbox' && ( ( ! empty( $args['name'] ) && strpos( $args['name'], '[' ) === false ) || ! empty( $args['with_hidden'] ) ) ) {
+			if ( 'checkbox' === $type && ( ( ! empty( $args['name'] ) && strpos( $args['name'], '[' ) === false ) || ! empty( $args['with_hidden'] ) ) ) {
 				$output .= '<input type="hidden" name="' . esc_attr( $args['name'] ) . '" value="0" />';
 			}
 
-			if ( $args['input_group_right'] === '' && $args['clear_icon'] ) {
-				$font_size                        = $size === 'sm' ? '1.3' : ( $size === 'lg' ? '1.65' : '1.5' );
+			if ( '' === $args['input_group_right'] && $args['clear_icon'] ) {
+				$font_size                        = 'sm' === $size ? '1.3' : ( 'lg' === $size ? '1.65' : '1.5' );
 				$args['input_group_right_inside'] = true;
 				$args['input_group_right']        = '<span class="input-group-text aui-clear-input c-pointer bg-initial border-0 px-2 d-none h-100 py-0" onclick="' . $clear_function . '"><span style="font-size: ' . $font_size . 'rem" aria-hidden="true" class="btn-close"></span></span>';
 			}
@@ -178,7 +178,7 @@ class Input {
 			if ( ! empty( $args['value'] ) ) {
 				$output .= Helper::value( $args['value'] );
 			}
-			if ( ( $type === 'checkbox' || $type === 'radio' ) && $args['checked'] ) {
+			if ( ( 'checkbox' === $type || 'radio' === $type ) && $args['checked'] ) {
 				$output .= ' checked ';
 			}
 			if ( ! empty( $args['validation_text'] ) ) {
@@ -196,7 +196,7 @@ class Input {
 			}
 
 			$class   = ! empty( $args['class'] ) ? Helper::esc_classes( $args['class'] ) : '';
-			$output .= $type === 'checkbox' ? ' class="' . $class . '" ' : ' class="form-control ' . $class . '" ';
+			$output .= 'checkbox' === $type ? ' class="' . $class . '" ' : ' class="form-control ' . $class . '" ';
 
 			$output .= Helper::data_attributes( $args );
 
@@ -219,9 +219,9 @@ class Input {
 
 			if ( ! empty( $args['label'] ) ) {
 				$label_base_class = '';
-				if ( $type === 'file' ) {
+				if ( 'file' === $type ) {
 					$label_base_class = ' custom-file-label';
-				} elseif ( $type === 'checkbox' ) {
+				} elseif ( 'checkbox' === $type ) {
 					if ( ! empty( $args['label_force_left'] ) ) {
 						$label_args['title'] = wp_kses_post( $args['help_text'] );
 						$help_text           = '';
@@ -241,14 +241,14 @@ class Input {
 				$output .= $label . $help_text;
 			}
 
-			if ( $type === 'file' ) {
+			if ( 'file' === $type ) {
 				$output = self::wrap(
 					[
 						'content' => $output,
 						'class'   => 'mb-3 custom-file',
 					]
 				);
-			} elseif ( $type === 'checkbox' ) {
+			} elseif ( 'checkbox' === $type ) {
 				$label_args['title'] = $args['label'];
 				$label_col           = Helper::get_column_class( $args['label_col'], 'label' );
 				$label               = ! empty( $args['label_force_left'] ) ? self::label( $label_args, 'cb' ) : '<div class="' . $label_col . ' col-form-label"></div>';
@@ -265,7 +265,7 @@ class Input {
 					]
 				);
 
-				if ( $args['label_type'] === 'horizontal' ) {
+				if ( 'horizontal' === $args['label_type'] ) {
 					$input_col = Helper::get_column_class( $args['label_col'], 'input' );
 					$output    = $label . '<div class="' . $input_col . '">' . $output . '</div>';
 				}
@@ -273,8 +273,8 @@ class Input {
 
 			if ( $args['input_group_left'] || $args['input_group_right'] ) {
 				$w100       = strpos( $args['class'], 'w-100' ) !== false ? ' w-100' : '';
-				$group_size = $size === 'lg' ? ' input-group-lg' : '';
-				$group_size = ! $group_size && $size === 'sm' ? ' input-group-sm' : $group_size;
+				$group_size = 'lg' === $size ? ' input-group-lg' : '';
+				$group_size = ! $group_size && 'sm' === $size ? ' input-group-sm' : $group_size;
 
 				$output = self::input_group( $output, $args, $w100, $group_size, $toggle_in_group ? ' password-toggle' : '' );
 			}
@@ -283,7 +283,7 @@ class Input {
 				$output .= $help_text;
 			}
 
-			if ( $args['label_type'] === 'horizontal' && $type !== 'checkbox' ) {
+			if ( 'horizontal' === $args['label_type'] && 'checkbox' !== $type ) {
 				$output = self::wrap(
 					[
 						'content' => $output,
@@ -298,8 +298,8 @@ class Input {
 
 			if ( ! $args['no_wrap'] ) {
 				$fg_class         = ! empty( $args['form_group_class'] ) ? esc_attr( $args['form_group_class'] ) : 'mb-3';
-				$form_group_class = $args['label_type'] === 'floating' && $type !== 'checkbox' ? 'form-floating' : $fg_class;
-				$wrap_class       = $args['label_type'] === 'horizontal' ? $form_group_class . ' row' : $form_group_class;
+				$form_group_class = 'floating' === $args['label_type'] && 'checkbox' !== $type ? 'form-floating' : $fg_class;
+				$wrap_class       = 'horizontal' === $args['label_type'] ? $form_group_class . ' row' : $form_group_class;
 				$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 				$wrap_class      .= $toggle_in_wrap ? ' password-toggle' : '';
 				$output           = self::wrap(
@@ -350,13 +350,13 @@ class Input {
 		$output = '';
 
 		if ( $args['title'] ) {
-			if ( $type === 'file' || $type === 'checkbox' || $type === 'radio' || ! empty( $args['label_type'] ) ) {
+			if ( 'file' === $type || 'checkbox' === $type || 'radio' === $type || ! empty( $args['label_type'] ) ) {
 				$class = $args['class'];
 			} else {
 				$class = 'visually-hidden ' . $args['class'];
 			}
 
-			if ( $args['label_type'] === 'horizontal' && $type !== 'checkbox' ) {
+			if ( 'horizontal' === $args['label_type'] && 'checkbox' !== $type ) {
 				$class .= ' ' . Helper::get_column_class( $args['label_col'], 'label' ) . ' col-form-label ' . $type;
 			}
 
@@ -483,15 +483,15 @@ class Input {
 		$output = '';
 		$label  = '';
 
-		$args['label_type'] = $args['label_type'] === 'hidden' ? '' : $args['label_type'];
+		$args['label_type'] = 'hidden' === $args['label_type'] ? '' : $args['label_type'];
 
-		if ( $args['label_type'] === 'floating' && ! empty( $args['wysiwyg'] ) ) {
+		if ( 'floating' === $args['label_type'] && ! empty( $args['wysiwyg'] ) ) {
 			$args['label_type'] = 'top';
 		}
 
 		$label_after = $args['label_after'];
 
-		if ( $args['label_type'] === 'floating' && empty( $args['wysiwyg'] ) ) {
+		if ( 'floating' === $args['label_type'] && empty( $args['wysiwyg'] ) ) {
 			$label_after         = true;
 			$args['placeholder'] = ' ';
 		}
@@ -509,7 +509,7 @@ class Input {
 			$label     .= self::label( $label_args );
 		}
 
-		if ( $args['label_type'] === 'horizontal' ) {
+		if ( 'horizontal' === $args['label_type'] ) {
 			$input_col = Helper::get_column_class( $args['label_col'], 'input' );
 			$label    .= '<div class="' . $input_col . '">';
 		}
@@ -604,14 +604,14 @@ class Input {
 			$output = $label . $output;
 		}
 
-		if ( $args['label_type'] === 'horizontal' ) {
+		if ( 'horizontal' === $args['label_type'] ) {
 			$output .= '</div>';
 		}
 
 		if ( ! $args['no_wrap'] ) {
 			$fg_class         = ! empty( $args['form_group_class'] ) ? esc_attr( $args['form_group_class'] ) : 'mb-3';
-			$form_group_class = $args['label_type'] === 'floating' ? 'form-floating' : $fg_class;
-			$wrap_class       = $args['label_type'] === 'horizontal' ? $form_group_class . ' row' : $form_group_class;
+			$form_group_class = 'floating' === $args['label_type'] ? 'form-floating' : $fg_class;
+			$wrap_class       = 'horizontal' === $args['label_type'] ? $form_group_class . ' row' : $form_group_class;
 			$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 			$output           = self::wrap(
 				[
@@ -665,14 +665,14 @@ class Input {
 
 		$args = wp_parse_args( $args, $defaults );
 
-		if ( $args['label_type'] === 'floating' ) {
+		if ( 'floating' === $args['label_type'] ) {
 			$args['label_type'] = 'hidden';
 		}
-		$args['label_type'] = $args['label_type'] === 'hidden' ? '' : $args['label_type'];
+		$args['label_type'] = 'hidden' === $args['label_type'] ? '' : $args['label_type'];
 
 		$label_after = $args['label_after'];
 
-		if ( $args['label_type'] === 'floating' ) {
+		if ( 'floating' === $args['label_type'] ) {
 			$label_after         = true;
 			$args['placeholder'] = ' ';
 		}
@@ -689,13 +689,13 @@ class Input {
 			self::$has_select2   = true;
 			$conditional_select2 = apply_filters( 'aui_is_conditional_select2', true );
 
-			if ( ! \AyeCode\UI\AssetManager::is_select2_enqueued() && $conditional_select2 === true ) {
+			if ( ! \AyeCode\UI\AssetManager::is_select2_enqueued() && true === $conditional_select2 ) {
 				\AyeCode\UI\AssetManager::mark_select2_enqueued();
 				SettingsOrchestrator::instance()->enqueue_select2();
 			}
 		}
 
-		if ( ! empty( $args['select2'] ) && $args['select2'] === 'tags' ) {
+		if ( ! empty( $args['select2'] ) && 'tags' === $args['select2'] ) {
 			$args['data-tags']             = 'true';
 			$args['data-token-separators'] = "[',']";
 			$args['multiple']              = true;
@@ -764,9 +764,9 @@ class Input {
 				foreach ( $args['options'] as $val => $name ) {
 					$selected = '';
 					if ( is_array( $name ) ) {
-						if ( isset( $name['optgroup'] ) && ( $name['optgroup'] === 'start' || $name['optgroup'] === 'end' ) ) {
+						if ( isset( $name['optgroup'] ) && ( 'start' === $name['optgroup'] || 'end' === $name['optgroup'] ) ) {
 							$option_label = $name['label'] ?? '';
-							$output      .= $name['optgroup'] === 'start' ? '<optgroup label="' . esc_attr( $option_label ) . '">' : '</optgroup>';
+							$output      .= 'start' === $name['optgroup'] ? '<optgroup label="' . esc_attr( $option_label ) . '">' : '</optgroup>';
 						} else {
 							$option_label     = $name['label'] ?? '';
 							$option_value     = $name['value'] ?? '';
@@ -829,7 +829,7 @@ class Input {
 			$output .= $help_text;
 		}
 
-		if ( $args['label_type'] === 'horizontal' ) {
+		if ( 'horizontal' === $args['label_type'] ) {
 			$output = self::wrap(
 				[
 					'content' => $output,
@@ -844,7 +844,7 @@ class Input {
 
 		if ( ! $args['no_wrap'] ) {
 			$fg_class   = ! empty( $args['form_group_class'] ) ? esc_attr( $args['form_group_class'] ) : 'mb-3';
-			$wrap_class = $args['label_type'] === 'horizontal' ? $fg_class . ' row' : $fg_class;
+			$wrap_class = 'horizontal' === $args['label_type'] ? $fg_class . ' row' : $fg_class;
 			$wrap_class = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 			$output     = self::wrap(
 				[
@@ -891,7 +891,7 @@ class Input {
 
 		$args = wp_parse_args( $args, $defaults );
 
-		if ( $args['label_type'] === 'floating' ) {
+		if ( 'floating' === $args['label_type'] ) {
 			$args['label_type'] = 'horizontal';
 		}
 
@@ -902,9 +902,9 @@ class Input {
 			'label_col'  => $args['label_col'],
 		];
 
-		if ( $args['label_type'] === 'top' || $args['label_type'] === 'hidden' ) {
+		if ( 'top' === $args['label_type'] || 'hidden' === $args['label_type'] ) {
 			$label_args['class'] .= 'd-block ';
-			if ( $args['label_type'] === 'hidden' ) {
+			if ( 'hidden' === $args['label_type'] ) {
 				$label_args['class'] .= 'visually-hidden ';
 			}
 		}
@@ -915,7 +915,7 @@ class Input {
 			$output .= self::label( $label_args, 'radio' );
 		}
 
-		if ( $args['label_type'] === 'horizontal' ) {
+		if ( 'horizontal' === $args['label_type'] ) {
 			$input_col = Helper::get_column_class( $args['label_col'], 'input' );
 			$output   .= '<div class="' . $input_col . '">';
 		}
@@ -935,12 +935,12 @@ class Input {
 		$help_text = ! empty( $args['help_text'] ) ? Helper::help_text( $args['help_text'] ) : '';
 		$output   .= $help_text;
 
-		if ( $args['label_type'] === 'horizontal' ) {
+		if ( 'horizontal' === $args['label_type'] ) {
 			$output .= '</div>';
 		}
 
 		$fg_class   = 'mb-3';
-		$wrap_class = $args['label_type'] === 'horizontal' ? $fg_class . ' row' : $fg_class;
+		$wrap_class = 'horizontal' === $args['label_type'] ? $fg_class . ' row' : $fg_class;
 		$wrap_class = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 		$output     = self::wrap(
 			[
@@ -1034,7 +1034,7 @@ class Input {
 				$uniq_class .= '-' . $args['id'];
 			}
 
-			if ( isset( $args['value'] ) || $args['value'] !== '' ) {
+			if ( isset( $args['value'] ) || '' !== $args['value'] ) {
 				$uniq_class .= '-' . $args['value'];
 			} else {
 				$uniq_class .= '-' . $count;

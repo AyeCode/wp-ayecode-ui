@@ -498,7 +498,7 @@ class SettingsOrchestrator {
 	public static function is_block_content_call(): bool {
 		return wp_doing_ajax()
 			&& isset( $_REQUEST['action'] )
-			&& $_REQUEST['action'] === 'super_duper_output_shortcode';
+			&& 'super_duper_output_shortcode' === $_REQUEST['action'];
 	}
 
 	/**
@@ -509,7 +509,7 @@ class SettingsOrchestrator {
 	public static function is_divi_preview(): bool {
 		return isset( $_REQUEST['et_fb'] )
 			|| isset( $_REQUEST['et_pb_preview'] )
-			|| ( is_admin() && isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'elementor' );
+			|| ( is_admin() && isset( $_REQUEST['action'] ) && 'elementor' === $_REQUEST['action'] );
 	}
 
 	/**
@@ -519,8 +519,8 @@ class SettingsOrchestrator {
 	 */
 	public static function is_elementor_preview(): bool {
 		return isset( $_REQUEST['elementor-preview'] )
-			|| ( is_admin() && isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'elementor' )
-			|| ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'elementor_ajax' );
+			|| ( is_admin() && isset( $_REQUEST['action'] ) && 'elementor' === $_REQUEST['action'] )
+			|| ( isset( $_REQUEST['action'] ) && 'elementor_ajax' === $_REQUEST['action'] );
 	}
 
 	/**
