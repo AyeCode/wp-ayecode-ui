@@ -32,7 +32,7 @@ wp-ayecode-ui.php
               └── src/Customizer.php            (WordPress Customizer integration)
 ```
 
-`package-loader.php` implements the **Double Negotiation** pattern: when multiple AyeCode plugins each bundle this package, only the highest version wins. Do not modify the negotiation logic — only edit the configuration block at the top of the closure.
+`package-loader.php` implements the **Double Negotiation** pattern: when multiple AyeCode plugins each bundle this package, only the highest version wins. Do not modify the negotiation logic. Only edit the configuration block at the top of the closure.
 
 ### Public API
 
@@ -53,7 +53,7 @@ Controlled by the `AUI_ASSETS_MODE` constant or the `aui_assets_mode` option:
 
 | Mode | Behavior |
 |------|----------|
-| `auto` (default) | Lazy — enqueues only when AyeCode blocks are detected via `render_block` filter |
+| `auto` (default) | Lazy: enqueues only when AyeCode blocks are detected via `render_block` filter |
 | `always` | Always enqueued (for themes) |
 | `manual` | Never auto-enqueued; developer calls `wp_enqueue_style('ayecode-ui')` manually |
 
@@ -70,6 +70,6 @@ Source files are in `assets/scss/`. Each entry file there (the ones without a le
 
 ### Constants Defined by the Package Loader
 
-- `AYECODE_UI_VERSION` — current loaded version string
-- `AYECODE_UI_PLUGIN_DIR` — absolute path to the package root (trailing slash)
-- `AYECODE_UI_PLUGIN_FILE` — absolute path to `wp-ayecode-ui.php`
+- `AYECODE_UI_VERSION`: current loaded version string
+- `AYECODE_UI_PLUGIN_DIR`: absolute path to the package root (trailing slash)
+- `AYECODE_UI_PLUGIN_FILE`: absolute path to `wp-ayecode-ui.php`

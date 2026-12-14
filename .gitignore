@@ -1,7 +1,64 @@
-.idea/
+# ---------------------------------------------------------------------------
+# What never enters git.
+#
+# For things that ARE committed but must not reach the customer's zip, see
+# .gitattributes (export-ignore) instead. The two files do different jobs:
+#   .gitignore     never tracked at all
+#   .gitattributes tracked, but stripped from the release archive
+# ---------------------------------------------------------------------------
+
+# AI build scaffolding: the spec, plan, open questions and test checklist.
+# Local working notes; regenerate rather than commit.
+/.build/
+/.ai-build-context/
+
+# PhpStorm: everything here is per-developer or per-machine EXCEPT the shared
+# inspection profile, which ayecode-standards distributes and which PhpStorm only
+# picks up automatically from this exact path.
+.idea/*
+!.idea/inspectionProfiles/
+.idea/inspectionProfiles/*
+!.idea/inspectionProfiles/Project_Default.xml
+
+# Other editors
+.vscode/
+*.sublime-*
+*.code-workspace
+
+# AI assistant config is TRACKED: .claude/ and .aiassistant/rules/ are
+# distributed by ayecode-standards and belong in the repo. The only exception is
+# Claude Code's per-developer settings file (local permissions, machine paths),
+# the counterpart to the shared settings.json.
+.claude/settings.local.json
+
+# Editor + OS junk
+*.orig
+*.rej
+*~
+.DS_Store
+Thumbs.db
+
+# Dependencies. Anchored to the root: Bootstrap keeps its own vendor/ folder
+# under assets/scss/, and that one is tracked.
+/vendor/
+/node_modules/
 
 # Composer
 composer.phar
 composer.lock
+
+# Logs and build output
+*.log
+debug.log
+*.zip
+*.tar.gz
+
+# Secrets: never commit any of these
+.env
+.env.*
+**/.auth/
+*.pem
+*.key
+
 # Sass
 .sass-cache/

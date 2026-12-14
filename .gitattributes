@@ -13,3 +13,11 @@ README.md export-ignore
 /vendor/ export-ignore
 /.idea/ export-ignore
 *.map export-ignore
+.editorconfig export-ignore
+CLAUDE.md export-ignore
+MIGRATION.md export-ignore
+/.claude export-ignore
+/.aiassistant export-ignore
+/.github export-ignore
+/docs export-ignore
+/assets/scss export-ignore

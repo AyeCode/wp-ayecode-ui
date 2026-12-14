@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <script>
 	/**
 	 * An AUI bootstrap adaptation of GreedyNav.js ( by Luke Jackson ).
@@ -308,11 +309,11 @@
 			new bootstrap.Popover(el);
 		});
 
-		// initialize all HTML‐enabled popovers
+		// HTML popovers go through the Bootstrap sanitizer (bootstrap.Tooltip.Default.allowList),
+		// so basic markup shows and inline styles, SVG, scripts and event handlers are removed.
 		document.querySelectorAll('[data-bs-toggle="popover-html"]').forEach(function(el) {
 			new bootstrap.Popover(el, {
-				html: true,
-				sanitize: false
+				html: true
 			});
 		});
 
@@ -375,6 +376,12 @@
 			return;
 		}
 
+		// The class comes from a field value and the result is set as HTML, so it
+		// must not be able to close the attribute it is written into.
+		var escAttr = function(value) {
+			return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+		};
+
 		// Check if this is a custom icon (starts with aui-icon-)
 		if (iconClass.startsWith('aui-icon-')) {
 			// Extract the slug from the class
@@ -404,7 +411,7 @@
 					_aui_iconLibrariesCache = allIcons;
 				} catch (error) {
 					console.error('Error loading icon libraries:', error);
-					callback('<i class="' + iconClass + '"></i>');
+					callback('<i class="' + escAttr(iconClass) + '"></i>');
 					return;
 				}
 			}
@@ -421,7 +428,7 @@
 							var uploadsUrl = window.ayecodeFASettings?.uploadsUrl || '';
 							if (library['base-path'] && icon.file) {
 								var iconUrl = uploadsUrl + '/' + library['base-path'] + '/' + icon.file;
-								iconHtml = '<img src="' + iconUrl + '" alt="' + slug + '" style="width: 24px; height: 24px; object-fit: contain;">';
+								iconHtml = '<img src="' + escAttr(iconUrl) + '" alt="' + escAttr(slug) + '" style="width: 24px; height: 24px; object-fit: contain;">';
 								break;
 							}
 						}
@@ -431,10 +438,10 @@
 			}
 
 			// If we found the icon, use it, otherwise fallback to font icon
-			callback(iconHtml || '<i class="' + iconClass + '"></i>');
+			callback(iconHtml || '<i class="' + escAttr(iconClass) + '"></i>');
 		} else {
 			// Font icon (Font Awesome) - render as <i> tag
-			callback('<i class="' + iconClass + '"></i>');
+			callback('<i class="' + escAttr(iconClass) + '"></i>');
 		}
 	}
 
@@ -986,7 +993,13 @@
 			// The scripts did not arrive, so show the clicked image on its own.
 			const href = link.getAttribute('href');
 			if (modalEl.isConnected && href && !link.classList.contains('aui-lightbox-iframe')) {
-				modalEl.querySelector('.modal-body').innerHTML = `<img src="${href}" alt="" class="mw-100 rounded" style="max-height:90vh">`;
+				// Built as an element so the URL can never be read as markup.
+				const img = document.createElement('img');
+				img.src = href;
+				img.alt = '';
+				img.className = 'mw-100 rounded';
+				img.style.maxHeight = '90vh';
+				modalEl.querySelector('.modal-body').replaceChildren(img);
 			}
 		});
 	}
@@ -1759,7 +1772,6 @@
 	if ( ! empty( $_REQUEST['postType'] ) || ! empty( $_REQUEST['canvas'] ) ) {
 		?>
 	function aui_fse_set_data_scroll() {
-		console.log('init scroll');
 		let Iframe = document.getElementsByClassName("edit-site-visual-editor__editor-canvas");
 		if( Iframe[0] === undefined ){ return; }
 		let iframe_doc = Iframe[0].contentWindow ? Iframe[0].contentWindow.document : Iframe[0].contentDocument;
@@ -1881,8 +1893,6 @@
 				aui_updateCssRule('body.editor-styles-wrapper h5', 'font-family', aui_parseCSS(newStyles, 'h5{', 'font-family'));
 				aui_updateCssRule('body.editor-styles-wrapper h6', 'font-family', aui_parseCSS(newStyles, 'h6{', 'font-family'));
 
-				// console.log(aui_parseCSS(newStyles, 'h2{', 'font-family'));
-
 				// color
 				aui_updateCssRule('body.editor-styles-wrapper h1, body.editor-styles-wrapper h2, body.editor-styles-wrapper h3, body.editor-styles-wrapper h4, body.editor-styles-wrapper h5, body.editor-styles-wrapper h6', 'color', aui_parseCSS(newStyles, 'h1, h2, h3, h4, h5, h6', 'color'));
 
@@ -1905,9 +1915,6 @@
 				aui_updateCssRule('body.editor-styles-wrapper h5', 'background', aui_parseCSS(newStyles, 'h5{', 'background'));
 				aui_updateCssRule('body.editor-styles-wrapper h6', 'background', aui_parseCSS(newStyles, 'h6{', 'background'));
 
-
-
-				//                console.log('Font size of h2 is:', fontSize);
 			}
 
 			// update the newStyles variable.

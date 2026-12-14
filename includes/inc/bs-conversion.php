@@ -3,6 +3,8 @@
  * Functionality to convert BS4 to BS5.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Convert BS4 HTML to BS5 HTML from Super Duper output.
  *

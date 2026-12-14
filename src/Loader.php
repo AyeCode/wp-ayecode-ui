@@ -31,7 +31,7 @@ class Loader {
 		// anything reads the settings, as they are cached on the first read.
 		add_filter( 'ayecode-ui-settings', [ Preview::instance(), 'filter_settings' ], 20 );
 
-		// Core initialization — reads settings, defines constants, adds body classes.
+		// Core initialization: reads settings, defines constants, adds body classes.
 		add_action( 'init', array( SettingsOrchestrator::instance(), 'init' ) );
 
 		// Front end performance switches for the BlockStrap setup; hooks before init.

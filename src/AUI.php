@@ -1,6 +1,6 @@
 <?php
 /**
- * AyeCode UI — Main API Singleton
+ * AyeCode UI: Main API Singleton
  *
  * Provides a unified interface for rendering all AyeCode UI / Bootstrap 5 components.
  *
@@ -56,7 +56,7 @@ class AUI {
 	}
 
 	/**
-	 * Constructor — loads options only; no hook registrations.
+	 * Constructor. Loads options only; no hook registrations.
 	 */
 	private function __construct() {
 		self::$options = get_option( 'aui_options' );

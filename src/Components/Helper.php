@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Helper {
 
 	/**
-	 * Singleton instance — used when accessed via aui()->helpers().
+	 * Singleton instance, used when accessed via aui()->helpers().
 	 *
 	 * @var Helper|null
 	 */
@@ -41,7 +41,7 @@ class Helper {
 	}
 
 	/**
-	 * Private constructor — use instance() or call methods statically.
+	 * Private constructor: use instance() or call methods statically.
 	 */
 	private function __construct() {}
 
@@ -395,7 +395,7 @@ class Helper {
 	/**
 	 * Get a Bootstrap column class for a label or input.
 	 *
-	 * @param int|string $label_number Label column width (1–11).
+	 * @param int|string $label_number Label column width (1-11).
 	 * @param string     $type         'label' or 'input'.
 	 * @return string
 	 */

@@ -146,7 +146,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * Constructor — initialises sub-class instances; no hook registrations.
+	 * Constructor. Initializes sub-class instances; no hook registrations.
 	 */
 	private function __construct() {
 		$this->settings      = Settings::instance();
@@ -417,7 +417,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * Delegate to Settings::register_settings() — called on `admin_init`.
+	 * Delegate to Settings::register_settings(), called on `admin_init`.
 	 *
 	 * @return void
 	 */
@@ -596,7 +596,7 @@ class SettingsOrchestrator {
 	}
 
 	/**
-	 * General preview detection — returns true if any supported page-builder is active.
+	 * General preview detection: returns true if any supported page-builder is active.
 	 *
 	 * @return bool
 	 */

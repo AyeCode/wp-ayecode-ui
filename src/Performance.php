@@ -308,10 +308,29 @@ final class Performance {
 		$name = isset( $parsed_block['blockName'] ) ? (string) $parsed_block['blockName'] : '';
 
 		if ( 0 === strpos( $name, 'core/' ) && ! \WP_Block_Type_Registry::get_instance()->is_registered( $name ) ) {
-			$this->seen[ substr( $name, 5 ) ] = true;
+			$name = substr( $name, 5 );
+
+			if ( self::is_core_block( $name ) ) {
+				$this->seen[ $name ] = true;
+			}
 		}
 
 		return $parsed_block;
+	}
+
+	/**
+	 * Whether WordPress ships a core block of this name.
+	 *
+	 * Block names come from post content, so a name is only recorded when its
+	 * folder exists in wp-includes/blocks. That keeps the record to real blocks.
+	 *
+	 * @param string $name Block name without the `core/` prefix.
+	 * @return bool
+	 */
+	private static function is_core_block( string $name ): bool {
+		return defined( 'BLOCKS_PATH' )
+			&& 1 === preg_match( '/^[a-z0-9-]+$/', $name )
+			&& file_exists( BLOCKS_PATH . $name . '/block.json' );
 	}
 
 	/**
@@ -339,7 +358,9 @@ final class Performance {
 	 * @return string[]
 	 */
 	public static function seen_blocks(): array {
-		return array_values( array_filter( array_map( 'sanitize_key', (array) get_option( self::SEEN_OPTION, [] ) ) ) );
+		$seen = array_filter( array_map( 'sanitize_key', (array) get_option( self::SEEN_OPTION, [] ) ) );
+
+		return array_values( array_filter( $seen, [ self::class, 'is_core_block' ] ) );
 	}
 
 	/**
