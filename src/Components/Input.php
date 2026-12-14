@@ -35,8 +35,8 @@ class Input {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function input( array $args = array() ): string {
-		$defaults = array(
+	public static function input( array $args = [] ): string {
+		$defaults = [
 			'type'                     => 'text',
 			'name'                     => '',
 			'class'                    => '',
@@ -69,9 +69,9 @@ class Input {
 			'checked'                  => false,
 			'password_toggle'          => true,
 			'element_require'          => '',
-			'extra_attributes'         => array(),
-			'wrap_attributes'          => array(),
-		);
+			'extra_attributes'         => [],
+			'wrap_attributes'          => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -83,13 +83,13 @@ class Input {
 			$help_text   = '';
 			$label       = '';
 			$label_after = $args['label_after'];
-			$label_args  = array(
+			$label_args  = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
 				'class'      => $args['label_class'] . ' ',
 				'label_type' => $args['label_type'],
 				'label_col'  => $args['label_col'],
-			);
+			];
 
 			if ( $args['label_type'] === 'floating' && $type !== 'checkbox' ) {
 				$label_after         = true;
@@ -243,10 +243,10 @@ class Input {
 
 			if ( $type === 'file' ) {
 				$output = self::wrap(
-					array(
+					[
 						'content' => $output,
 						'class'   => 'mb-3 custom-file',
-					)
+					]
 				);
 			} elseif ( $type === 'checkbox' ) {
 				$label_args['title'] = $args['label'];
@@ -259,10 +259,10 @@ class Input {
 					$label = str_replace( 'form-check-label', '', self::label( $label_args, 'cb' ) );
 				}
 				$output = self::wrap(
-					array(
+					[
 						'content' => $output,
 						'class'   => $wrap_class,
-					)
+					]
 				);
 
 				if ( $args['label_type'] === 'horizontal' ) {
@@ -285,10 +285,10 @@ class Input {
 
 			if ( $args['label_type'] === 'horizontal' && $type !== 'checkbox' ) {
 				$output = self::wrap(
-					array(
+					[
 						'content' => $output,
 						'class'   => Helper::get_column_class( $args['label_col'], 'input' ),
-					)
+					]
 				);
 			}
 
@@ -303,13 +303,13 @@ class Input {
 				$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 				$wrap_class      .= $toggle_in_wrap ? ' password-toggle' : '';
 				$output           = self::wrap(
-					array(
+					[
 						'content'         => $output,
 						'class'           => $wrap_class,
 						'element_require' => $args['element_require'],
 						'argument_id'     => $args['id'],
 						'wrap_attributes' => $args['wrap_attributes'],
-					)
+					]
 				);
 			}
 		}
@@ -337,14 +337,14 @@ class Input {
 	 * @param string $type Field type context.
 	 * @return string
 	 */
-	public static function label( array $args = array(), string $type = '' ): string {
-		$defaults = array(
+	public static function label( array $args = [], string $type = '' ): string {
+		$defaults = [
 			'title'      => '',
 			'for'        => '',
 			'class'      => '',
 			'label_type' => '',
 			'label_col'  => '',
-		);
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -385,8 +385,8 @@ class Input {
 	 * @param array $args Wrapper arguments.
 	 * @return string
 	 */
-	public static function wrap( array $args = array() ): string {
-		$defaults = array(
+	public static function wrap( array $args = [] ): string {
+		$defaults = [
 			'type'                     => 'div',
 			'class'                    => 'mb-3',
 			'content'                  => '',
@@ -396,8 +396,8 @@ class Input {
 			'input_group_right_inside' => false,
 			'element_require'          => '',
 			'argument_id'              => '',
-			'wrap_attributes'          => array(),
-		);
+			'wrap_attributes'          => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -448,8 +448,8 @@ class Input {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function textarea( array $args = array() ): string {
-		$defaults = array(
+	public static function textarea( array $args = [] ): string {
+		$defaults = [
 			'name'                     => '',
 			'class'                    => '',
 			'wrap_class'               => '',
@@ -475,9 +475,9 @@ class Input {
 			'wysiwyg'                  => false,
 			'allow_tags'               => false,
 			'element_require'          => '',
-			'extra_attributes'         => array(),
-			'wrap_attributes'          => array(),
-		);
+			'extra_attributes'         => [],
+			'wrap_attributes'          => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -499,13 +499,13 @@ class Input {
 		if ( ! empty( $args['label'] ) && is_array( $args['label'] ) ) {
 			// No-op: complex label handled elsewhere.
 		} elseif ( ! empty( $args['label'] ) && ! $label_after ) {
-			$label_args = array(
+			$label_args = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
 				'class'      => $args['label_class'] . ' ',
 				'label_type' => $args['label_type'],
 				'label_col'  => $args['label_col'],
-			);
+			];
 			$label     .= self::label( $label_args );
 		}
 
@@ -518,14 +518,14 @@ class Input {
 			ob_start();
 			$content   = $args['value'];
 			$editor_id = ! empty( $args['id'] ) ? sanitize_html_class( $args['id'] ) : 'wp_editor';
-			$settings  = array(
+			$settings  = [
 				'textarea_rows' => ! empty( absint( $args['rows'] ) ) ? absint( $args['rows'] ) : 4,
 				'quicktags'     => false,
 				'media_buttons' => false,
 				'editor_class'  => 'form-control',
 				'textarea_name' => ! empty( $args['name'] ) ? sanitize_html_class( $args['name'] ) : sanitize_html_class( $args['id'] ),
 				'teeny'         => true,
-			);
+			];
 			if ( is_array( $args['wysiwyg'] ) ) {
 				$settings = wp_parse_args( $args['wysiwyg'], $settings );
 			}
@@ -580,19 +580,19 @@ class Input {
 			$output .= '</textarea>';
 
 			if ( $args['input_group_left'] || $args['input_group_right'] ) {
-				$w100 = strpos( $args['class'], 'w-100' ) !== false ? ' w-100' : '';
+				$w100   = strpos( $args['class'], 'w-100' ) !== false ? ' w-100' : '';
 				$output = self::input_group( $output, $args, $w100 );
 			}
 		}
 
 		if ( ! empty( $args['label'] ) && $label_after ) {
-			$label_args = array(
+			$label_args = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
 				'class'      => $args['label_class'] . ' ',
 				'label_type' => $args['label_type'],
 				'label_col'  => $args['label_col'],
-			);
+			];
 			$output    .= self::label( $label_args );
 		}
 
@@ -614,13 +614,13 @@ class Input {
 			$wrap_class       = $args['label_type'] === 'horizontal' ? $form_group_class . ' row' : $form_group_class;
 			$wrap_class       = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 			$output           = self::wrap(
-				array(
+				[
 					'content'         => $output,
 					'class'           => $wrap_class,
 					'element_require' => $args['element_require'],
 					'argument_id'     => $args['id'],
 					'wrap_attributes' => $args['wrap_attributes'],
-				)
+				]
 			);
 		}
 
@@ -633,8 +633,8 @@ class Input {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function select( array $args = array() ): string {
-		$defaults = array(
+	public static function select( array $args = [] ): string {
+		$defaults = [
 			'class'                    => '',
 			'wrap_class'               => '',
 			'id'                       => '',
@@ -648,7 +648,7 @@ class Input {
 			'label_class'              => '',
 			'help_text'                => '',
 			'placeholder'              => '',
-			'options'                  => array(),
+			'options'                  => [],
 			'icon'                     => '',
 			'multiple'                 => false,
 			'select2'                  => false,
@@ -659,9 +659,9 @@ class Input {
 			'input_group_left_inside'  => false,
 			'form_group_class'         => '',
 			'element_require'          => '',
-			'extra_attributes'         => array(),
-			'wrap_attributes'          => array(),
-		);
+			'extra_attributes'         => [],
+			'wrap_attributes'          => [],
+		];
 
 		$args = wp_parse_args( $args, $defaults );
 
@@ -806,13 +806,13 @@ class Input {
 		if ( ! empty( $args['label'] ) && is_array( $args['label'] ) ) {
 			// No-op.
 		} elseif ( ! empty( $args['label'] ) && ! $label_after ) {
-			$label_args = array(
+			$label_args = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
 				'class'      => $args['label_class'] . ' ',
 				'label_type' => $args['label_type'],
 				'label_col'  => $args['label_col'],
-			);
+			];
 			$label      = self::label( $label_args );
 		}
 
@@ -821,7 +821,7 @@ class Input {
 		}
 
 		if ( $args['input_group_left'] || $args['input_group_right'] ) {
-			$w100 = strpos( $args['class'], 'w-100' ) !== false ? ' w-100' : '';
+			$w100   = strpos( $args['class'], 'w-100' ) !== false ? ' w-100' : '';
 			$output = self::input_group( $output, $args, $w100 );
 		}
 
@@ -831,10 +831,10 @@ class Input {
 
 		if ( $args['label_type'] === 'horizontal' ) {
 			$output = self::wrap(
-				array(
+				[
 					'content' => $output,
 					'class'   => Helper::get_column_class( $args['label_col'], 'input' ),
-				)
+				]
 			);
 		}
 
@@ -847,13 +847,13 @@ class Input {
 			$wrap_class = $args['label_type'] === 'horizontal' ? $fg_class . ' row' : $fg_class;
 			$wrap_class = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 			$output     = self::wrap(
-				array(
+				[
 					'content'         => $output,
 					'class'           => $wrap_class,
 					'element_require' => $args['element_require'],
 					'argument_id'     => $args['id'],
 					'wrap_attributes' => $args['wrap_attributes'],
-				)
+				]
 			);
 		}
 
@@ -866,8 +866,8 @@ class Input {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function radio( array $args = array() ): string {
-		$defaults = array(
+	public static function radio( array $args = [] ): string {
+		$defaults = [
 			'class'            => '',
 			'wrap_class'       => '',
 			'id'               => '',
@@ -881,13 +881,13 @@ class Input {
 			'help_text'        => '',
 			'inline'           => true,
 			'required'         => false,
-			'options'          => array(),
+			'options'          => [],
 			'icon'             => '',
 			'no_wrap'          => false,
 			'element_require'  => '',
-			'extra_attributes' => array(),
-			'wrap_attributes'  => array(),
-		);
+			'extra_attributes' => [],
+			'wrap_attributes'  => [],
+		];
 
 		$args = wp_parse_args( $args, $defaults );
 
@@ -895,12 +895,12 @@ class Input {
 			$args['label_type'] = 'horizontal';
 		}
 
-		$label_args = array(
+		$label_args = [
 			'title'      => $args['label'],
 			'class'      => $args['label_class'] . ' pt-0 ',
 			'label_type' => $args['label_type'],
 			'label_col'  => $args['label_col'],
-		);
+		];
 
 		if ( $args['label_type'] === 'top' || $args['label_type'] === 'hidden' ) {
 			$label_args['class'] .= 'd-block ';
@@ -943,13 +943,13 @@ class Input {
 		$wrap_class = $args['label_type'] === 'horizontal' ? $fg_class . ' row' : $fg_class;
 		$wrap_class = ! empty( $args['wrap_class'] ) ? $wrap_class . ' ' . $args['wrap_class'] : $wrap_class;
 		$output     = self::wrap(
-			array(
+			[
 				'content'         => $output,
 				'class'           => $wrap_class,
 				'element_require' => $args['element_require'],
 				'argument_id'     => $args['id'],
 				'wrap_attributes' => $args['wrap_attributes'],
-			)
+			]
 		);
 
 		return $output;
@@ -962,8 +962,8 @@ class Input {
 	 * @param string|int $count Option index for unique IDs.
 	 * @return string
 	 */
-	public static function radio_option( array $args = array(), $count = '' ): string {
-		$defaults = array(
+	public static function radio_option( array $args = [], $count = '' ): string {
+		$defaults = [
 			'class'            => '',
 			'id'               => '',
 			'title'            => '',
@@ -971,11 +971,11 @@ class Input {
 			'required'         => false,
 			'inline'           => true,
 			'label'            => '',
-			'options'          => array(),
+			'options'          => [],
 			'icon'             => '',
 			'no_wrap'          => false,
-			'extra_attributes' => array(),
-		);
+			'extra_attributes' => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -1015,11 +1015,11 @@ class Input {
 			// No-op.
 		} elseif ( ! empty( $args['label'] ) ) {
 			$output .= self::label(
-				array(
+				[
 					'title' => $args['label'],
 					'for'   => $args['id'] . $count,
 					'class' => 'form-check-label',
-				),
+				],
 				'radio'
 			);
 		}
@@ -1042,10 +1042,10 @@ class Input {
 			$wrap_class .= ' ' . sanitize_html_class( $uniq_class );
 
 			$output = self::wrap(
-				array(
+				[
 					'content' => $output,
 					'class'   => $wrap_class,
-				)
+				]
 			);
 		}
 
@@ -1073,36 +1073,36 @@ class Input {
 
 		if ( $left && $right && (bool) $args['input_group_left_inside'] === (bool) $args['input_group_right_inside'] ) {
 			return self::wrap(
-				array(
+				[
 					'content'                  => $output,
 					'class'                    => $left_class,
 					'input_group_left'         => $left,
 					'input_group_left_inside'  => $args['input_group_left_inside'],
 					'input_group_right'        => $right,
 					'input_group_right_inside' => $args['input_group_right_inside'],
-				)
+				]
 			);
 		}
 
 		if ( $left ) {
 			$output = self::wrap(
-				array(
+				[
 					'content'                 => $output,
 					'class'                   => $left_class,
 					'input_group_left'        => $left,
 					'input_group_left_inside' => $args['input_group_left_inside'],
-				)
+				]
 			);
 		}
 
 		if ( $right ) {
 			$output = self::wrap(
-				array(
+				[
 					'content'                  => $output,
 					'class'                    => $right_class,
 					'input_group_right'        => $right,
 					'input_group_right_inside' => $args['input_group_right_inside'],
-				)
+				]
 			);
 		}
 

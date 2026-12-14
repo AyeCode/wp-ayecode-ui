@@ -30,7 +30,7 @@ class Carousel {
 	 *
 	 * @var string[]
 	 */
-	private const BREAKPOINTS = array( 'xs', 'sm', 'md', 'lg', 'xl', 'xxl' );
+	private const BREAKPOINTS = [ 'xs', 'sm', 'md', 'lg', 'xl', 'xxl' ];
 
 	/**
 	 * Transparent 1x1 GIF that holds the place of a lazy slide image until the script loads it.
@@ -45,10 +45,10 @@ class Carousel {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function get( array $args = array() ): string {
-		$defaults = array(
-			'slides'       => array(),
-			'thumbnails'   => array(),
+	public static function get( array $args = [] ): string {
+		$defaults = [
+			'slides'       => [],
+			'thumbnails'   => [],
 			'id'           => '',
 			'class'        => '',
 			'slide_class'  => '',
@@ -71,8 +71,8 @@ class Carousel {
 			'peek'         => '',
 			'edge_fade'    => false,
 			'auto_scroll'  => 0,
-			'options'      => array(),
-		);
+			'options'      => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$slides = array_values( array_filter( (array) $args['slides'], 'strlen' ) );
@@ -105,10 +105,10 @@ class Carousel {
 		$peek       = '';
 		$track_open = '';
 		if ( ! $args['fade'] && $args['peek'] ) {
-			$aliases  = array(
+			$aliases  = [
 				'small' => 12,
 				'large' => 25,
-			);
+			];
 			$peek_pct = isset( $aliases[ $args['peek'] ] ) ? $aliases[ $args['peek'] ] : min( 50, absint( $args['peek'] ) );
 
 			if ( $peek_pct ) {
@@ -126,10 +126,10 @@ class Carousel {
 		$viewport_class = 'aui-carousel-viewport overflow-hidden';
 		$viewport_style = '';
 		if ( $args['edge_fade'] && ! $args['fade'] ) {
-			$sides           = array(
+			$sides           = [
 				'center' => 'x',
 				'end'    => 'start',
-			);
+			];
 			$viewport_class .= ' mask-fade-' . ( $peek && isset( $sides[ $args['align'] ] ) ? $sides[ $args['align'] ] : ( $peek ? 'end' : 'x' ) );
 
 			if ( true !== $args['edge_fade'] ) {
@@ -163,7 +163,7 @@ class Carousel {
 		// end side, in a row below around the dots, or 'external' for buttons the caller prints
 		// elsewhere with self::arrows().
 		$arrows = true === $args['arrows'] ? 'edge' : $args['arrows'];
-		if ( ! in_array( $arrows, array( 'edge', 'hover', 'end', 'bottom', 'external' ), true ) ) {
+		if ( ! in_array( $arrows, [ 'edge', 'hover', 'end', 'bottom', 'external' ], true ) ) {
 			$arrows = '';
 		}
 
@@ -237,10 +237,10 @@ class Carousel {
 	 * @return array
 	 */
 	private static function config( array $args ): array {
-		$config = array(
+		$config = [
 			'loop'  => (bool) $args['loop'],
-			'align' => in_array( $args['align'], array( 'start', 'center', 'end' ), true ) ? $args['align'] : 'start',
-		);
+			'align' => in_array( $args['align'], [ 'start', 'center', 'end' ], true ) ? $args['align'] : 'start',
+		];
 
 		// Embla moves one slide at a time unless told otherwise; 'auto' groups the slides in view into a page.
 		if ( 'page' === $args['scroll'] ) {
@@ -285,10 +285,10 @@ class Carousel {
 	 */
 	public static function per_view_classes( $per_view ): string {
 		if ( ! is_array( $per_view ) ) {
-			$per_view = array( 'xs' => $per_view );
+			$per_view = [ 'xs' => $per_view ];
 		}
 
-		$classes = array();
+		$classes = [];
 		foreach ( self::BREAKPOINTS as $breakpoint ) {
 			if ( ! isset( $per_view[ $breakpoint ] ) ) {
 				continue;
@@ -308,7 +308,7 @@ class Carousel {
 	 * @return int
 	 */
 	private static function max_per_view( $per_view ): int {
-		$values = is_array( $per_view ) ? array_map( 'absint', $per_view ) : array( absint( $per_view ) );
+		$values = is_array( $per_view ) ? array_map( 'absint', $per_view ) : [ absint( $per_view ) ];
 
 		return $values ? max( 1, max( $values ) ) : 1;
 	}
@@ -385,7 +385,7 @@ class Carousel {
 
 		// Point the chevrons the other way in RTL, where the previous arrow sits on the right.
 		$points_left = is_rtl() ? ! $is_prev : $is_prev;
-		$icon        = Helper::icon( $points_left ? 'fas fa-chevron-left fs-lg animate-target' : 'fas fa-chevron-right fs-lg animate-target', false, array( 'aria-hidden' => 'true' ) );
+		$icon        = Helper::icon( $points_left ? 'fas fa-chevron-left fs-lg animate-target' : 'fas fa-chevron-right fs-lg animate-target', false, [ 'aria-hidden' => 'true' ] );
 
 		// On hover the chevron slides out the way it points and back in from the other side.
 		$side .= $points_left ? ' animate-slide-start' : ' animate-slide-end';

@@ -375,12 +375,12 @@ class Preview {
 		];
 
 		return [
-			__( 'AyeCode UI', 'ayecode-connect' ) => AYECODE_UI_VERSION,
-			__( 'CSS mode', 'ayecode-connect' )   => $css_labels[ $settings['css'] ] ?? $settings['css'],
+			__( 'AyeCode UI', 'ayecode-connect' )    => AYECODE_UI_VERSION,
+			__( 'CSS mode', 'ayecode-connect' )      => $css_labels[ $settings['css'] ] ?? $settings['css'],
 			__( 'Site CSS mode', 'ayecode-connect' ) => $css_labels[ $this->site_css ] ?? $this->site_css,
-			__( 'JS', 'ayecode-connect' )         => (string) $settings['js'],
-			__( 'Theme', 'ayecode-connect' )      => $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) . ( wp_is_block_theme() ? ' (' . __( 'block', 'ayecode-connect' ) . ')' : ' (' . __( 'classic', 'ayecode-connect' ) . ')' ),
-			__( 'WordPress', 'ayecode-connect' )  => get_bloginfo( 'version' ),
+			__( 'JS', 'ayecode-connect' )            => (string) $settings['js'],
+			__( 'Theme', 'ayecode-connect' )         => $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) . ( wp_is_block_theme() ? ' (' . __( 'block', 'ayecode-connect' ) . ')' : ' (' . __( 'classic', 'ayecode-connect' ) . ')' ),
+			__( 'WordPress', 'ayecode-connect' )     => get_bloginfo( 'version' ),
 		];
 	}
 

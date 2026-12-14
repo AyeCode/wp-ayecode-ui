@@ -26,10 +26,10 @@ class Pagination {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function get( array $args = array() ): string {
+	public static function get( array $args = [] ): string {
 		global $wp_query;
 
-		$defaults = array(
+		$defaults = [
 			'class'              => '',
 			'mid_size'           => 2,
 			'prev_text'          => '',
@@ -39,11 +39,11 @@ class Pagination {
 			'after_paging'       => '',
 			'type'               => 'array',
 			'total'              => isset( $wp_query->max_num_pages ) ? $wp_query->max_num_pages : 1,
-			'links'              => array(),
+			'links'              => [],
 			'rounded_style'      => false,
 			'custom_next_text'   => '',
 			'custom_prev_text'   => '',
-		);
+		];
 
 		$args = wp_parse_args( $args, $defaults );
 
@@ -75,15 +75,15 @@ class Pagination {
 					$link_active = $args['rounded_style'] ? ' current active fw-bold badge rounded-pill' : ' current active';
 
 					$links_html .= "<li class='page-item mx-0'>";
-					$link        = str_replace( array( 'page-numbers', ' current' ), array( $link_class, $link_active ), $link );
+					$link        = str_replace( [ 'page-numbers', ' current' ], [ $link_class, $link_active ], $link );
 					$link        = str_replace( 'text-dark-emphasis current', 'current', $link );
 					$links_html .= $link;
 					$links_html .= '</li>';
 
 					if ( strpos( $_link, 'next page-numbers' ) || strpos( $_link, 'prev page-numbers' ) ) {
 						$btn_link = str_replace(
-							array( 'page-numbers', ' current' ),
-							array( 'btn btn-outline-primary rounded' . ( $args['rounded_style'] ? '-pill' : '' ) . ' mx-1 fs-base text-dark-emphasis', ' current active fw-bold badge rounded-pill' ),
+							[ 'page-numbers', ' current' ],
+							[ 'btn btn-outline-primary rounded' . ( $args['rounded_style'] ? '-pill' : '' ) . ' mx-1 fs-base text-dark-emphasis', ' current active fw-bold badge rounded-pill' ],
 							$_link
 						);
 						$btn_link = str_replace( 'text-dark-emphasis current', 'current', $btn_link );

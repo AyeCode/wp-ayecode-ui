@@ -32,13 +32,13 @@ class Loader {
 		add_filter( 'ayecode-ui-settings', [ Preview::instance(), 'filter_settings' ], 20 );
 
 		// Core initialization: reads settings, defines constants, adds body classes.
-		add_action( 'init', array( SettingsOrchestrator::instance(), 'init' ) );
+		add_action( 'init', [ SettingsOrchestrator::instance(), 'init' ] );
 
 		// Front end performance switches for the BlockStrap setup; hooks before init.
 		Performance::instance()->register_hooks();
 
 		// Register settings with WordPress.
-		add_action( 'admin_init', array( SettingsOrchestrator::instance(), 'register_settings' ) );
+		add_action( 'admin_init', [ SettingsOrchestrator::instance(), 'register_settings' ] );
 
 		// Test page, admins only.
 		add_action( 'template_redirect', [ Preview::instance(), 'send_headers' ] );
@@ -49,28 +49,28 @@ class Loader {
 		add_action( 'wp_enqueue_scripts', [ Preview::instance(), 'enqueue' ], 20 );
 
 		// Register all assets early so they can be conditionally enqueued.
-		add_action( 'wp_enqueue_scripts', array( AssetManager::instance(), 'register_assets' ), 1 );
-		add_action( 'admin_enqueue_scripts', array( AssetManager::instance(), 'register_assets' ), 1 );
+		add_action( 'wp_enqueue_scripts', [ AssetManager::instance(), 'register_assets' ], 1 );
+		add_action( 'admin_enqueue_scripts', [ AssetManager::instance(), 'register_assets' ], 1 );
 
 		// Lazy-loading: detect AyeCode blocks during render and enqueue if found.
-		add_filter( 'render_block', array( AssetManager::instance(), 'detect_ayecode_blocks' ), 10, 2 );
-		add_action( 'wp_super_duper_rendered', array( AssetManager::instance(), 'detect_super_duper_output' ) );
-		add_action( 'wp_head', array( AssetManager::instance(), 'enqueue_if_detected' ), 7 );
+		add_filter( 'render_block', [ AssetManager::instance(), 'detect_ayecode_blocks' ], 10, 2 );
+		add_action( 'wp_super_duper_rendered', [ AssetManager::instance(), 'detect_super_duper_output' ] );
+		add_action( 'wp_head', [ AssetManager::instance(), 'enqueue_if_detected' ], 7 );
 
 		// render_block only fires once the loop is rendering, which is after wp_head has
 		// been sent, so the head pass can never see a block. Ask again in the footer, where
 		// WordPress still prints a late-enqueued stylesheet.
-		add_action( 'wp_footer', array( AssetManager::instance(), 'enqueue_if_detected' ), 7 );
+		add_action( 'wp_footer', [ AssetManager::instance(), 'enqueue_if_detected' ], 7 );
 
 		// Hooks that depend on the active theme; BLOCKSTRAP_VERSION is defined by the
 		// theme's functions.php, which loads after plugins_loaded.
 		add_action( 'after_setup_theme', [ $this, 'register_theme_hooks' ], 20 );
 
 		// Admin notices and fix handler.
-		add_action( 'admin_notices', array( Admin::instance(), 'show_admin_style_notice' ) );
-		add_action( 'admin_init', array( Admin::instance(), 'maybe_fix_admin_settings' ) );
-		add_action( 'admin_init', array( Admin::instance(), 'maybe_enable_seen_blocks' ) );
-		add_action( 'admin_notices', array( Admin::instance(), 'show_seen_blocks_notice' ) );
+		add_action( 'admin_notices', [ Admin::instance(), 'show_admin_style_notice' ] );
+		add_action( 'admin_init', [ Admin::instance(), 'maybe_fix_admin_settings' ] );
+		add_action( 'admin_init', [ Admin::instance(), 'maybe_enable_seen_blocks' ] );
+		add_action( 'admin_notices', [ Admin::instance(), 'show_seen_blocks_notice' ] );
 	}
 
 	/**

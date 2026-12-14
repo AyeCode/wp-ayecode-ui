@@ -52,38 +52,59 @@ class Customizer {
 	 * @return void
 	 */
 	public function register_customizer_settings( $wp_customize ): void {
-		$wp_customize->add_section( 'aui_settings', [
-			'title'    => __( 'AyeCode UI', 'ayecode-connect' ),
-			'priority' => 120,
-		] );
+		$wp_customize->add_section(
+			'aui_settings',
+			[
+				'title'    => __( 'AyeCode UI', 'ayecode-connect' ),
+				'priority' => 120,
+			]
+		);
 
-		$wp_customize->add_setting( 'aui_options[color_primary]', [
-			'default'           => AUI_PRIMARY_COLOR,
-			'sanitize_callback' => 'sanitize_hex_color',
-			'capability'        => 'edit_theme_options',
-			'type'              => 'option',
-			'transport'         => 'refresh',
-		] );
+		$wp_customize->add_setting(
+			'aui_options[color_primary]',
+			[
+				'default'           => AUI_PRIMARY_COLOR,
+				'sanitize_callback' => 'sanitize_hex_color',
+				'capability'        => 'edit_theme_options',
+				'type'              => 'option',
+				'transport'         => 'refresh',
+			]
+		);
 
-		$wp_customize->add_control( new \WP_Customize_Color_Control( $wp_customize, 'color_primary', [
-			'label'    => __( 'Primary Color', 'ayecode-connect' ),
-			'section'  => 'aui_settings',
-			'settings' => 'aui_options[color_primary]',
-		] ) );
+		$wp_customize->add_control(
+			new \WP_Customize_Color_Control(
+				$wp_customize,
+				'color_primary',
+				[
+					'label'    => __( 'Primary Color', 'ayecode-connect' ),
+					'section'  => 'aui_settings',
+					'settings' => 'aui_options[color_primary]',
+				]
+			)
+		);
 
-		$wp_customize->add_setting( 'aui_options[color_secondary]', [
-			'default'           => AUI_SECONDARY_COLOR,
-			'sanitize_callback' => 'sanitize_hex_color',
-			'capability'        => 'edit_theme_options',
-			'type'              => 'option',
-			'transport'         => 'refresh',
-		] );
+		$wp_customize->add_setting(
+			'aui_options[color_secondary]',
+			[
+				'default'           => AUI_SECONDARY_COLOR,
+				'sanitize_callback' => 'sanitize_hex_color',
+				'capability'        => 'edit_theme_options',
+				'type'              => 'option',
+				'transport'         => 'refresh',
+			]
+		);
 
-		$wp_customize->add_control( new \WP_Customize_Color_Control( $wp_customize, 'color_secondary', [
-			'label'    => __( 'Secondary Color', 'ayecode-connect' ),
-			'section'  => 'aui_settings',
-			'settings' => 'aui_options[color_secondary]',
-		] ) );
+		$wp_customize->add_control(
+			new \WP_Customize_Color_Control(
+				$wp_customize,
+				'color_secondary',
+				[
+					'label'    => __( 'Secondary Color', 'ayecode-connect' ),
+					'section'  => 'aui_settings',
+					'settings' => 'aui_options[color_secondary]',
+				]
+			)
+		);
 	}
 
 	/**

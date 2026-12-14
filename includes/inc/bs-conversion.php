@@ -24,7 +24,7 @@ function aui_bs_convert_sd_output( $output, $instance = '', $args = '', $sd = ''
 	}
 
 	// Always convert to BS5 in v2.0+
-	$convert = array(
+	$convert = [
 		'"ml-'                                    => '"ms-',
 		'"mr-'                                    => '"me-',
 		'"pl-'                                    => '"ps-',
@@ -80,7 +80,7 @@ function aui_bs_convert_sd_output( $output, $instance = '', $args = '', $sd = ''
 		'data-dismiss="modal"'                    => 'data-bs-dismiss="modal"',
 		'class="close"'                           => 'class="btn-close"',
 		'<span aria-hidden="true">&times;</span>' => '',
-	);
+	];
 	$output  = str_replace(
 		array_keys( $convert ),
 		array_values( $convert ),

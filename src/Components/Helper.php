@@ -203,14 +203,14 @@ class Helper {
 	 * @param array  $extra_attributes Extra HTML attributes keyed by attribute name.
 	 * @return string
 	 */
-	public static function icon( $class, $space_after = false, $extra_attributes = array() ): string {
+	public static function icon( $class, $space_after = false, $extra_attributes = [] ): string {
 		$output = '';
 
 		if ( $class ) {
 			$identifier = self::esc_classes( $class );
 			if ( ! empty( $identifier ) ) {
 				if ( function_exists( 'ayecode_get_icon' ) ) {
-					$options = array();
+					$options = [];
 					if ( $space_after ) {
 						$options['class'] = 'me-2';
 					}
@@ -292,12 +292,12 @@ class Helper {
 
 		$output = esc_attr(
 			str_replace(
-				array( '[%', '%]', '%:checked]' ),
-				array(
+				[ '[%', '%]', '%:checked]' ],
+				[
 					'jQuery(form).find(\'[data-argument="',
 					'\"]\').find(\'input,select,textarea\').val()',
 					'\"]\').find(\'input:checked\').val()',
-				),
+				],
 				$input
 			)
 		);
@@ -316,7 +316,7 @@ class Helper {
 	 * @param array $input Input field definition.
 	 * @return mixed
 	 */
-	public static function sanitize_html_field( $value, $input = array() ) {
+	public static function sanitize_html_field( $value, $input = [] ) {
 		$original = $value;
 
 		if ( is_array( $value ) ) {
@@ -342,7 +342,7 @@ class Helper {
 	 * @param array        $input Input field definition.
 	 * @return string
 	 */
-	public static function _sanitize_html_field( $value, $input = array() ): string {
+	public static function _sanitize_html_field( $value, $input = [] ): string {
 		if ( '' === $value ) {
 			return $value;
 		}
@@ -367,11 +367,11 @@ class Helper {
 	 * @param array        $input   Input field definition.
 	 * @return array
 	 */
-	public static function kses_allowed_html( $context = 'post', $input = array() ): array {
+	public static function kses_allowed_html( $context = 'post', $input = [] ): array {
 		$allowed_html = wp_kses_allowed_html( $context );
 
 		if ( is_array( $allowed_html ) && ! isset( $allowed_html['iframe'] ) && 'post' === $context ) {
-			$allowed_html['iframe'] = array(
+			$allowed_html['iframe'] = [
 				'class'           => true,
 				'id'              => true,
 				'src'             => true,
@@ -386,7 +386,7 @@ class Helper {
 				'allow'           => true,
 				'allowfullscreen' => true,
 				'data-*'          => true,
-			);
+			];
 		}
 
 		return apply_filters( 'ayecode_ui_kses_allowed_html', $allowed_html, $context, $input );

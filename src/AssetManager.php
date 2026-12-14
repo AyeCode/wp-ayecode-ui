@@ -250,9 +250,9 @@ class AssetManager {
 	 * @return string Asset URL with trailing slash.
 	 */
 	private function get_url(): string {
-		$plugin_dir   = wp_normalize_path( AYECODE_UI_PLUGIN_DIR );
-		$content_dir  = wp_normalize_path( untrailingslashit( WP_CONTENT_DIR ) );
-		$content_url  = untrailingslashit( WP_CONTENT_URL );
+		$plugin_dir  = wp_normalize_path( AYECODE_UI_PLUGIN_DIR );
+		$content_dir = wp_normalize_path( untrailingslashit( WP_CONTENT_DIR ) );
+		$content_url = untrailingslashit( WP_CONTENT_URL );
 
 		if ( strpos( $content_url, 'http://' ) === 0 && strpos( plugins_url(), 'https://' ) === 0 ) {
 			$content_url = str_replace( 'http://', 'https://', $content_url );
@@ -299,10 +299,10 @@ class AssetManager {
 		}
 
 		if ( is_admin() ) {
-			$custom_css = "
+			$custom_css = '
 			body:not(.editor-styles-wrapper){
 				background-color: #f1f1f1;
-				font-family: -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Oxygen-Sans,Ubuntu,Cantarell,\"Helvetica Neue\",sans-serif;
+				font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
 				font-size:13px;
 			}
 			a {
@@ -340,7 +340,7 @@ class AssetManager {
 			.edit-post-sidebar input[type=color].components-text-control__input{
 				padding: 0;
 			}
-			";
+			';
 			wp_add_inline_style( 'ayecode-ui', $custom_css );
 		}
 
@@ -542,12 +542,12 @@ class AssetManager {
 		wp_register_script(
 			'aui-carousel',
 			$this->url . 'assets/js/aui-carousel.min.js',
-			array(),
+			[],
 			$this->version . '-' . self::EMBLA_VERSION,
-			array(
+			[
 				'in_footer' => true,
 				'strategy'  => 'defer',
-			)
+			]
 		);
 		wp_add_inline_script( 'aui-carousel', 'var aui_carousel_i18n = ' . wp_json_encode( self::carousel_i18n() ) . ';', 'before' );
 	}
@@ -575,16 +575,16 @@ class AssetManager {
 	 * @return array
 	 */
 	public function lightbox_params(): array {
-		return array(
+		return [
 			'carousel' => add_query_arg( 'ver', $this->version . '-' . self::EMBLA_VERSION, $this->url . 'assets/js/aui-carousel.min.js' ),
 			'i18n'     => array_merge(
 				self::carousel_i18n(),
-				array(
+				[
 					'lightbox' => __( 'Image gallery', 'ayecode-connect' ),
 					'close'    => __( 'Close', 'ayecode-connect' ),
-				)
+				]
 			),
-		);
+		];
 	}
 
 	/**
@@ -595,7 +595,7 @@ class AssetManager {
 	 * @return array
 	 */
 	public static function carousel_i18n(): array {
-		return array(
+		return [
 			'carousel'      => __( 'Carousel', 'ayecode-connect' ),
 			'carousel_role' => __( 'carousel', 'ayecode-connect' ),
 			'slide_role'    => __( 'slide', 'ayecode-connect' ),
@@ -613,7 +613,7 @@ class AssetManager {
 			'live'          => __( 'Showing slide %1$s of %2$s', 'ayecode-connect' ),
 			/* translators: 1: first slide number, 2: last slide number, 3: total slides. */
 			'lives'         => __( 'Showing slides %1$s to %2$s of %3$s', 'ayecode-connect' ),
-		);
+		];
 	}
 
 	/**
@@ -685,7 +685,9 @@ class AssetManager {
 		}
 
 		ob_start();
-		if ( 0 ) { ?><script><?php } ?>
+		if ( 0 ) {
+			?>
+		<script><?php } ?>
 		{
 			weekdays: {
 				shorthand: ['<?php echo implode( "','", $day_s3 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>'],
@@ -717,7 +719,10 @@ class AssetManager {
 			minuteAriaLabel: '<?php echo esc_js( $params['minute'] ); ?>',
 			time_24hr: <?php echo ( $params['time_24hr'] ? 'true' : 'false' ); ?>
 		}
-		<?php if ( 0 ) { ?></script><?php } ?>
+		<?php
+		if ( 0 ) {
+			?>
+			</script><?php } ?>
 		<?php
 		$locale = ob_get_clean();
 
@@ -754,18 +759,18 @@ class AssetManager {
 			'month_s_10'       => $wp_locale->month_abbrev[ $wp_locale->month['10'] ],
 			'month_s_11'       => $wp_locale->month_abbrev[ $wp_locale->month['11'] ],
 			'month_s_12'       => $wp_locale->month_abbrev[ $wp_locale->month['12'] ],
-			'month_long_1'     => $wp_locale->month[ '01' ],
-			'month_long_2'     => $wp_locale->month[ '02' ],
-			'month_long_3'     => $wp_locale->month[ '03' ],
-			'month_long_4'     => $wp_locale->month[ '04' ],
-			'month_long_5'     => $wp_locale->month[ '05' ],
-			'month_long_6'     => $wp_locale->month[ '06' ],
-			'month_long_7'     => $wp_locale->month[ '07' ],
-			'month_long_8'     => $wp_locale->month[ '08' ],
-			'month_long_9'     => $wp_locale->month[ '09' ],
-			'month_long_10'    => $wp_locale->month[ '10' ],
-			'month_long_11'    => $wp_locale->month[ '11' ],
-			'month_long_12'    => $wp_locale->month[ '12' ],
+			'month_long_1'     => $wp_locale->month['01'],
+			'month_long_2'     => $wp_locale->month['02'],
+			'month_long_3'     => $wp_locale->month['03'],
+			'month_long_4'     => $wp_locale->month['04'],
+			'month_long_5'     => $wp_locale->month['05'],
+			'month_long_6'     => $wp_locale->month['06'],
+			'month_long_7'     => $wp_locale->month['07'],
+			'month_long_8'     => $wp_locale->month['08'],
+			'month_long_9'     => $wp_locale->month['09'],
+			'month_long_10'    => $wp_locale->month['10'],
+			'month_long_11'    => $wp_locale->month['11'],
+			'month_long_12'    => $wp_locale->month['12'],
 			'firstDayOfWeek'   => $day_of_week,
 			'rangeSeparator'   => __( ' to ', 'ayecode-connect' ),
 			'weekAbbreviation' => __( 'Wk', 'ayecode-connect' ),

@@ -26,8 +26,8 @@ class Dropdown {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function get( array $args = array() ): string {
-		$defaults = array(
+	public static function get( array $args = [] ): string {
+		$defaults = [
 			'type'                => 'button',
 			'href'                => '#',
 			'class'               => 'btn btn-primary dropdown-toggle',
@@ -44,8 +44,8 @@ class Dropdown {
 			'aria-haspopup'       => 'true',
 			'aria-expanded'       => 'false',
 			'dropdown_menu'       => '',
-			'dropdown_items'      => array(),
-		);
+			'dropdown_items'      => [],
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';

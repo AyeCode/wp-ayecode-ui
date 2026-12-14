@@ -26,8 +26,8 @@ class Button {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function get( array $args = array() ): string {
-		$defaults = array(
+	public static function get( array $args = [] ): string {
+		$defaults = [
 			'type'                  => 'a',
 			'href'                  => '#',
 			'new_window'            => false,
@@ -43,13 +43,13 @@ class Button {
 			'no_wrap'               => true,
 			'onclick'               => '',
 			'style'                 => '',
-			'extra_attributes'      => array(),
-			'icon_extra_attributes' => array(),
+			'extra_attributes'      => [],
+			'icon_extra_attributes' => [],
 			'icon_position'         => 'start',
 			'icon_gap'              => '',
 			'icon_size'             => '',
 			'icon_color'            => '',
-		);
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -110,15 +110,15 @@ class Button {
 				// The icon and its text go through the one icon component. A button's gap is 2
 				// unless the caller sets one.
 				$output .= IconText::get(
-					array(
+					[
 						'icon'            => Helper::esc_classes( $args['icon'] ),
 						'content'         => $args['content'],
 						'position'        => $args['icon_position'],
 						'gap'             => '' === (string) $args['icon_gap'] ? '2' : $args['icon_gap'],
 						'size'            => $args['icon_size'],
 						'color'           => $args['icon_color'],
-						'icon_attributes' => is_array( $args['icon_extra_attributes'] ) ? $args['icon_extra_attributes'] : array(),
-					)
+						'icon_attributes' => is_array( $args['icon_extra_attributes'] ) ? $args['icon_extra_attributes'] : [],
+					]
 				);
 			}
 			if ( $hover_content ) {
@@ -138,7 +138,7 @@ class Button {
 			}
 
 			if ( ! $args['no_wrap'] ) {
-				$output = Input::wrap( array( 'content' => $output ) );
+				$output = Input::wrap( [ 'content' => $output ] );
 			}
 		}
 

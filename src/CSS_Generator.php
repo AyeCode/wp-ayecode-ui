@@ -100,18 +100,18 @@ class CSS_Generator {
 		ob_start();
 		?>
 		<style>
-        html[data-bs-theme="dark"] .aui-dark-mode-hide {
-            display: none
-        }
+		html[data-bs-theme="dark"] .aui-dark-mode-hide {
+			display: none
+		}
 
-        html[data-bs-theme="light"] .aui-light-mode-hide {
-            display: none
-        }
+		html[data-bs-theme="light"] .aui-light-mode-hide {
+			display: none
+		}
 
-        <?php
+		<?php
 
-		$custom_front = ! is_admin() ? true : apply_filters( 'ayecode_ui_custom_front', false );
-		$custom_admin = $is_fse || SettingsOrchestrator::is_preview() ? true : apply_filters( 'ayecode_ui_custom_admin', false );
+		$custom_front  = ! is_admin() ? true : apply_filters( 'ayecode_ui_custom_front', false );
+		$custom_admin  = $is_fse || SettingsOrchestrator::is_preview() ? true : apply_filters( 'ayecode_ui_custom_admin', false );
 		$bs_custom_css = apply_filters( 'ayecode_ui_bs_custom_css', $custom_admin || $custom_front );
 
 		$colors_css = '';
@@ -122,7 +122,7 @@ class CSS_Generator {
 				// Nothing is compiled for an added color, so it is written even when its
 				// value matches a default of the same name.
 				if ( $is_fse || isset( $custom_colors[ $key ] ) || empty( $d_colors[ $key ] ) || strtolower( $d_colors[ $key ] ) !== strtolower( $color ) ) {
-					$var   = $is_fse ? 'var(--wp--preset--color--' . sanitize_key( $key ) . ')' : $color;
+					$var    = $is_fse ? 'var(--wp--preset--color--' . sanitize_key( $key ) . ')' : $color;
 					$compat = $is_fse ? '.editor-styles-wrapper' : $compatibility;
 
 					$colors_css .= isset( $custom_colors[ $key ] )
@@ -145,7 +145,7 @@ class CSS_Generator {
 		$custom_css = '';
 
 		if ( defined( 'BLOCKSTRAP_VERSION' ) && $bs_custom_css ) {
-			$css           = '';
+			$css            = '';
 			$theme_settings = wp_get_global_styles();
 
 			if ( ! empty( $theme_settings['typography']['fontFamily'] ) ) {
@@ -154,7 +154,7 @@ class CSS_Generator {
 					[ '--wp--preset--', 'font-family--' ],
 					$theme_settings['typography']['fontFamily']
 				);
-				$css .= '--bs-body-font-family: ' . esc_attr( $t_fontface ) . ';';
+				$css       .= '--bs-body-font-family: ' . esc_attr( $t_fontface ) . ';';
 			}
 
 			if ( ! empty( $theme_settings['typography']['fontSize'] ) ) {
@@ -240,7 +240,9 @@ class CSS_Generator {
 			echo '.woocommerce-js.modal-open .select2-container .select2-dropdown, .woocommerce-js.modal-open .select2-container .select2-search__field, .woocommerce-page.modal-open .select2-container .select2-dropdown, .woocommerce-page.modal-open .select2-container .select2-search__field{z-index: 1056;}';
 		}
 
-		?></style><?php
+		?>
+		</style>
+		<?php
 		$custom_css = ob_get_clean();
 
 		return str_replace( [ '<style>', '</style>' ], '', self::minify_css( $custom_css ) );
@@ -314,18 +316,18 @@ class CSS_Generator {
 		}
 
 		$selectors = [
-			".btn-{$type}"                                              => [ 'b', 'o' ],
-			".btn-{$type}.disabled"                                     => [ 'b', 'o' ],
-			".btn-{$type}:disabled"                                     => [ 'b', 'o' ],
-			".btn-outline-{$type}"                                      => [ 'c', 'o' ],
-			".btn-outline-{$type}:hover"                                => [ 'b', 'o' ],
+			".btn-{$type}"                               => [ 'b', 'o' ],
+			".btn-{$type}.disabled"                      => [ 'b', 'o' ],
+			".btn-{$type}:disabled"                      => [ 'b', 'o' ],
+			".btn-outline-{$type}"                       => [ 'c', 'o' ],
+			".btn-outline-{$type}:hover"                 => [ 'b', 'o' ],
 			".btn-outline-{$type}:not(:disabled):not(.disabled).active" => [ 'b', 'o' ],
 			".btn-outline-{$type}:not(:disabled):not(.disabled):active" => [ 'b', 'o' ],
-			".show>.btn-outline-{$type}.dropdown-toggle"                => [ 'b', 'o' ],
-			".badge-{$type}"                                            => [ 'b' ],
-			".bg-{$type}"                                               => [ 'b', 'f' ],
-			".btn-link.btn-{$type}"                                     => [ 'c' ],
-			".text-{$type}"                                             => [ 'c' ],
+			".show>.btn-outline-{$type}.dropdown-toggle" => [ 'b', 'o' ],
+			".badge-{$type}"                             => [ 'b' ],
+			".bg-{$type}"                                => [ 'b', 'f' ],
+			".btn-link.btn-{$type}"                      => [ 'c' ],
+			".text-{$type}"                              => [ 'c' ],
 		];
 
 		$output .= $prefix . ' .link-' . esc_attr( $type ) . ' {color: var(--bs-' . esc_attr( $type ) . ') !important;}';
@@ -405,11 +407,11 @@ class CSS_Generator {
 			}
 		}
 
-		$transition  = $is_var ? 'transition: color 0.15s ease-in-out,background-color 0.15s ease-in-out,border-color 0.15s ease-in-out,box-shadow 0.15s ease-in-out,filter 0.15s ease-in-out;' : '';
-		$darker_075  = $is_var ? $color_code . ';filter:brightness(0.925)' : self::css_hex_lighten_darken( $color_code, '-0.075' );
-		$darker_10   = $is_var ? $color_code . ';filter:brightness(0.9)' : self::css_hex_lighten_darken( $color_code, '-0.10' );
-		$darker_125  = $is_var ? $color_code . ';filter:brightness(0.875)' : self::css_hex_lighten_darken( $color_code, '-0.125' );
-		$op_25       = $color_code . '40';
+		$transition = $is_var ? 'transition: color 0.15s ease-in-out,background-color 0.15s ease-in-out,border-color 0.15s ease-in-out,box-shadow 0.15s ease-in-out,filter 0.15s ease-in-out;' : '';
+		$darker_075 = $is_var ? $color_code . ';filter:brightness(0.925)' : self::css_hex_lighten_darken( $color_code, '-0.075' );
+		$darker_10  = $is_var ? $color_code . ';filter:brightness(0.9)' : self::css_hex_lighten_darken( $color_code, '-0.10' );
+		$darker_125 = $is_var ? $color_code . ';filter:brightness(0.875)' : self::css_hex_lighten_darken( $color_code, '-0.125' );
+		$op_25      = $color_code . '40';
 
 		$output .= $is_var ? $prefix . " .btn-{$type}{{$transition }} " : '';
 

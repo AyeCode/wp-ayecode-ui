@@ -26,8 +26,8 @@ class Alert {
 	 * @param array $args Component arguments.
 	 * @return string
 	 */
-	public static function get( array $args = array() ): string {
-		$defaults = array(
+	public static function get( array $args = [] ): string {
+		$defaults = [
 			'type'        => 'info',
 			'class'       => '',
 			'icon'        => '',
@@ -36,7 +36,7 @@ class Alert {
 			'footer'      => '',
 			'dismissible' => false,
 			'data'        => '',
-		);
+		];
 
 		$args   = wp_parse_args( $args, $defaults );
 		$output = '';
@@ -56,12 +56,12 @@ class Alert {
 
 			// Default icons per alert type.
 			if ( ! $icon && false !== $args['icon'] && $type ) {
-				$default_icons = array(
+				$default_icons = [
 					'danger'  => 'fas fa-exclamation-circle',
 					'warning' => 'fas fa-exclamation-triangle',
 					'success' => 'fas fa-check-circle',
 					'info'    => 'fas fa-info-circle',
-				);
+				];
 				if ( isset( $default_icons[ $type ] ) ) {
 					$icon_name = $default_icons[ $type ];
 					$icon      = function_exists( 'ayecode_get_icon' )

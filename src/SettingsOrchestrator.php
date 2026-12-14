@@ -165,8 +165,8 @@ class SettingsOrchestrator {
 		$this->define_color_constants();
 
 		// Add BS5 body classes.
-		add_filter( 'admin_body_class', array( $this, 'add_bs5_admin_body_class' ), 99, 1 );
-		add_filter( 'body_class', array( $this, 'add_bs5_body_class' ) );
+		add_filter( 'admin_body_class', [ $this, 'add_bs5_admin_body_class' ], 99, 1 );
+		add_filter( 'body_class', [ $this, 'add_bs5_body_class' ] );
 
 		// Load conversion utilities (contains helper functions, not classes).
 		include_once AYECODE_UI_PLUGIN_DIR . 'includes/inc/bs-conversion.php';
@@ -177,25 +177,25 @@ class SettingsOrchestrator {
 
 		if ( 'always' === $load_mode || 'manual' === $load_mode ) {
 			if ( $settings['css'] ) {
-				add_action( 'wp_enqueue_scripts', array( $this->asset_manager, 'enqueue_style' ), 10 );
+				add_action( 'wp_enqueue_scripts', [ $this->asset_manager, 'enqueue_style' ], 10 );
 			}
 			if ( $settings['js'] ) {
-				add_action( 'wp_enqueue_scripts', array( $this->asset_manager, 'enqueue_scripts' ), 10 );
+				add_action( 'wp_enqueue_scripts', [ $this->asset_manager, 'enqueue_scripts' ], 10 );
 			}
 		}
 		// 'auto' mode is handled by AssetManager's lazy-loading via Loader hooks.
 
 		// Backend loading is not lazy.
 		if ( $settings['css_backend'] ) {
-			add_action( 'admin_enqueue_scripts', array( $this->asset_manager, 'enqueue_style' ), 1 );
+			add_action( 'admin_enqueue_scripts', [ $this->asset_manager, 'enqueue_style' ], 1 );
 		}
 		if ( $settings['js_backend'] ) {
-			add_action( 'admin_enqueue_scripts', array( $this->asset_manager, 'enqueue_scripts' ), 1 );
+			add_action( 'admin_enqueue_scripts', [ $this->asset_manager, 'enqueue_scripts' ], 1 );
 		}
 
 		// HTML font size.
 		if ( $settings['html_font_size'] ) {
-			add_action( 'wp_footer', array( $this, 'html_font_size' ), 10 );
+			add_action( 'wp_footer', [ $this, 'html_font_size' ], 10 );
 		}
 	}
 
@@ -267,11 +267,11 @@ class SettingsOrchestrator {
 	 */
 	public static function get_colors( bool $original = false ): array {
 		if ( ! defined( 'AUI_PRIMARY_COLOR' ) ) {
-			return array();
+			return [];
 		}
 
 		if ( $original ) {
-			return array(
+			return [
 				'primary'   => AUI_PRIMARY_COLOR_ORIGINAL,
 				'secondary' => AUI_SECONDARY_COLOR_ORIGINAL,
 				'info'      => AUI_INFO_COLOR_ORIGINAL,
@@ -288,10 +288,10 @@ class SettingsOrchestrator {
 				'indigo'    => AUI_INDIGO_COLOR_ORIGINAL,
 				'orange'    => AUI_ORANGE_COLOR_ORIGINAL,
 				'black'     => AUI_BLACK_COLOR_ORIGINAL,
-			);
+			];
 		}
 
-		return array(
+		return [
 			'primary'   => AUI_PRIMARY_COLOR,
 			'secondary' => AUI_SECONDARY_COLOR,
 			'info'      => AUI_INFO_COLOR,
@@ -308,7 +308,7 @@ class SettingsOrchestrator {
 			'indigo'    => AUI_INDIGO_COLOR,
 			'orange'    => AUI_ORANGE_COLOR,
 			'black'     => AUI_BLACK_COLOR,
-		);
+		];
 	}
 
 	/**
