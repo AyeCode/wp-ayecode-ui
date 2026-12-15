@@ -220,9 +220,10 @@ class Settings {
 				'toast_position'          => 'bottom-end',
 				// How a color mode switcher animates the change, see aui_color_mode_transition().
 				'color_mode_transition'   => 'circle',
-				// Front end performance switches (BlockStrap setup only), see Performance.
-				'frontend_widgets'        => 'off',
-				'frontend_blocks'         => 'off',
+				// Front end performance switches and the editor block list (BlockStrap setup only), see Performance.
+				'frontend_widgets'        => 0,
+				'frontend_blocks'         => 0,
+				'editor_blocks'           => 0,
 				'frontend_blocks_enabled' => Performance::DEFAULT_BLOCKS,
 			],
 			$db_settings

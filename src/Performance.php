@@ -1,6 +1,6 @@
 <?php
 /**
- * Front end performance switches for the BlockStrap setup.
+ * Front end performance switches and the editor block list for the BlockStrap setup.
  *
  * @package AyeCode\UI
  */
@@ -27,6 +27,11 @@ defined( 'ABSPATH' ) || exit;
  * is not enabled still saves in the editor; on the page it renders its saved
  * HTML without its block styles, and a dynamic block renders nothing. Such
  * blocks are recorded so the settings page can list them with a one click fix.
+ *
+ * Editor: a third switch, independent of the two above, takes the core blocks
+ * that are not enabled out of the block inserter. It saves nothing; the editor
+ * still registers every block, so a block already in a post stays editable,
+ * though the editor will not insert, duplicate or paste another one.
  *
  * Available only when the BlockStrap theme and the BlockStrap Blocks plugin are
  * active: the default block list is drawn from the templates, parts, patterns
@@ -112,6 +117,11 @@ final class Performance {
 		'column',
 		'site-title',
 		'site-logo',
+		// Not in any shipped file, but what pasted content becomes: with the editor
+		// switch on, a pasted list or image is dropped unless these are enabled.
+		'list',
+		'list-item',
+		'image',
 	];
 
 	/**
@@ -147,7 +157,17 @@ final class Performance {
 	}
 
 	/**
-	 * The core block names registered on the front end: the enabled list plus ALWAYS.
+	 * Whether a switch is on. Switches are saved as 1 or 0.
+	 *
+	 * @param mixed $value Saved value.
+	 * @return bool
+	 */
+	public static function is_on( $value ): bool {
+		return is_scalar( $value ) && 1 === (int) $value;
+	}
+
+	/**
+	 * The core block names kept on this site: the enabled list plus ALWAYS.
 	 *
 	 * @param array $settings AyeCode UI settings.
 	 * @return string[] Names without the core/ prefix.
@@ -166,13 +186,20 @@ final class Performance {
 	 * @return void
 	 */
 	public function register_hooks(): void {
-		if ( ! self::is_available() || ! $this->is_front_end() ) {
+		if ( ! self::is_available() ) {
+			return;
+		}
+
+		// The setting is read in the callback, so the admin does not load settings this early.
+		add_action( 'enqueue_block_editor_assets', [ $this, 'hide_editor_blocks' ] );
+
+		if ( ! $this->is_front_end() ) {
 			return;
 		}
 
 		$settings = Settings::instance()->get_settings();
 
-		if ( 'on' === ( $settings['frontend_widgets'] ?? 'off' ) ) {
+		if ( self::is_on( $settings['frontend_widgets'] ?? 0 ) ) {
 			// Core registers its widgets at init 1 and the factory builds them at
 			// widgets_init 100. Fire the hook ourselves so everything hooked to it,
 			// Super Duper's block registry included, still runs; only the 18 core
@@ -182,7 +209,7 @@ final class Performance {
 			add_action( 'init', [ $this, 'fire_widgets_init' ], 1 );
 		}
 
-		if ( 'on' === ( $settings['frontend_blocks'] ?? 'off' ) ) {
+		if ( self::is_on( $settings['frontend_blocks'] ?? 0 ) ) {
 			add_action( 'init', [ $this, 'register_enabled_core_blocks' ], 9 );
 			add_action( 'init', [ $this, 'deregister_unused_block_styles' ], 10 );
 			add_filter( 'render_block_data', [ $this, 'record_unregistered_block' ], -PHP_INT_MAX );
@@ -211,6 +238,43 @@ final class Performance {
 		}
 
 		return function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
+	}
+
+	/**
+	 * Take the core blocks that are not enabled out of the editor's inserter.
+	 *
+	 * A deny list applied as each block type registers in the editor, not an allow
+	 * list on allowed_block_types_all: that filter can only allow what PHP knows
+	 * about, so it would also hide another plugin's blocks that register in
+	 * JavaScript alone. The block type stays registered, so a block already in a
+	 * post still edits and saves.
+	 *
+	 * @return void
+	 */
+	public function hide_editor_blocks(): void {
+		$settings = Settings::instance()->get_settings();
+
+		if ( ! self::is_on( $settings['editor_blocks'] ?? 0 ) ) {
+			return;
+		}
+
+		$enabled = self::enabled_blocks( $settings );
+		$hidden  = [];
+
+		foreach ( array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() ) as $name ) {
+			if ( 0 === strpos( $name, 'core/' ) && ! in_array( substr( $name, 5 ), $enabled, true ) ) {
+				$hidden[] = $name;
+			}
+		}
+
+		if ( empty( $hidden ) ) {
+			return;
+		}
+
+		wp_add_inline_script(
+			'wp-blocks',
+			'( function() { var hidden = ' . wp_json_encode( $hidden ) . '; wp.hooks.addFilter( "blocks.registerBlockType", "ayecode-ui/hide-editor-blocks", function( settings, name ) { if ( -1 !== hidden.indexOf( name ) ) { settings.supports = Object.assign( {}, settings.supports, { inserter: false } ); } return settings; } ); } )();'
+		);
 	}
 
 	/**
@@ -364,6 +428,27 @@ final class Performance {
 	}
 
 	/**
+	 * The names people know the blocks by, for a message: "Cover" for `cover`.
+	 *
+	 * Admin only: every type is registered there. A name without a title is kept as it is.
+	 *
+	 * @param string[] $names Block names without the `core/` prefix.
+	 * @return string[]
+	 */
+	public static function block_titles( array $names ): array {
+		$registry = \WP_Block_Type_Registry::get_instance();
+
+		return array_map(
+			static function ( $name ) use ( $registry ) {
+				$type = $registry->get_registered( 'core/' . $name );
+
+				return $type && ! empty( $type->title ) ? $type->title : $name;
+			},
+			$names
+		);
+	}
+
+	/**
 	 * Enable the recorded blocks and clear the record.
 	 *
 	 * @return int How many were added.
@@ -421,7 +506,7 @@ final class Performance {
 
 		$choices = [];
 		foreach ( $rows as $short => list( $category, $title ) ) {
-			$choices[ $short ] = $category . ': ' . $title . ' (' . $short . ')';
+			$choices[ $short ] = $category . ': ' . $title;
 		}
 
 		return $choices;

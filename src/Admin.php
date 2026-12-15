@@ -128,7 +128,7 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 									'id'               => 'bs_ver',
 									'type'             => 'select',
 									'label'            => __( 'Bootstrap Version', 'ayecode-connect' ),
-									'desc'             => __( 'Select the Bootstrap version to use.', 'ayecode-connect' ),
+									'description'      => __( 'Select the Bootstrap version to use.', 'ayecode-connect' ),
 									'options'          => apply_filters(
 										'ayecode_ui_versions',
 										[
@@ -149,16 +149,16 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 							'icon'   => 'fa-solid fa-bolt',
 							'fields' => [
 								[
-									'id'      => 'load_mode',
-									'type'    => 'select',
-									'label'   => __( 'Load Mode', 'ayecode-connect' ),
-									'desc'    => __( 'Auto mode only loads assets when AyeCode blocks are detected, improving performance.', 'ayecode-connect' ),
-									'options' => [
-										'auto'   => __( 'Auto (recommended) - Only when blocks detected', 'ayecode-connect' ),
-										'always' => __( 'Always - Load on all pages', 'ayecode-connect' ),
-										'manual' => __( 'Manual - Developer controlled', 'ayecode-connect' ),
+									'id'          => 'load_mode',
+									'type'        => 'select',
+									'label'       => __( 'Load Mode', 'ayecode-connect' ),
+									'description' => __( 'When the AyeCode UI styles and scripts load on the front end. Auto loads them only on pages that use AyeCode blocks.', 'ayecode-connect' ),
+									'options'     => [
+										'auto'   => __( 'Auto (recommended) - only on pages that need them', 'ayecode-connect' ),
+										'always' => __( 'Always - on every page', 'ayecode-connect' ),
+										'manual' => __( 'Manual - never, a developer loads them in code', 'ayecode-connect' ),
 									],
-									'default' => 'auto',
+									'default'     => 'auto',
 								],
 							],
 						],
@@ -199,7 +199,7 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 									'id'               => 'html_font_size',
 									'type'             => 'number',
 									'label'            => __( 'HTML Font Size (px)', 'ayecode-connect' ),
-									'desc'             => __( 'Our font sizing is rem (responsive based) here you can set the html font size in-case your theme is setting it too low.', 'ayecode-connect' ),
+									'description'      => __( 'Our font sizing is rem (responsive based) here you can set the html font size in-case your theme is setting it too low.', 'ayecode-connect' ),
 									'default'          => 16,
 									'min'              => 10,
 									'max'              => 24,
@@ -207,24 +207,24 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 									'extra_attributes' => ! empty( $overrides['html_font_size'] ) ? [ 'disabled' => true ] : [],
 								],
 								[
-									'id'      => 'toast_style',
-									'type'    => 'select',
-									'label'   => __( 'Notification Style', 'ayecode-connect' ),
-									'desc'    => __( 'How the small pop-up notifications (toasts) look on the front end.', 'ayecode-connect' ),
-									'options' => [
+									'id'          => 'toast_style',
+									'type'        => 'select',
+									'label'       => __( 'Notification Style', 'ayecode-connect' ),
+									'description' => __( 'How the small pop-up notifications (toasts) look on the front end.', 'ayecode-connect' ),
+									'options'     => [
 										'default'  => __( 'Default - neutral with a colored icon', 'ayecode-connect' ),
 										'inverted' => __( 'Inverted - dark on a light page, light on a dark page', 'ayecode-connect' ),
 										'solid'    => __( 'Solid - filled with the notification color', 'ayecode-connect' ),
 										'outline'  => __( 'Outline - neutral with a colored border', 'ayecode-connect' ),
 									],
-									'default' => 'default',
+									'default'     => 'default',
 								],
 								[
-									'id'      => 'toast_position',
-									'type'    => 'select',
-									'label'   => __( 'Notification Position', 'ayecode-connect' ),
-									'desc'    => __( 'Where notifications open on the front end. On phones they always span the top or bottom of the screen.', 'ayecode-connect' ),
-									'options' => [
+									'id'          => 'toast_position',
+									'type'        => 'select',
+									'label'       => __( 'Notification Position', 'ayecode-connect' ),
+									'description' => __( 'Where notifications open on the front end. On phones they always span the top or bottom of the screen.', 'ayecode-connect' ),
+									'options'     => [
 										'top-start'     => __( 'Top left', 'ayecode-connect' ),
 										'top-center'    => __( 'Top center', 'ayecode-connect' ),
 										'top-end'       => __( 'Top right', 'ayecode-connect' ),
@@ -235,20 +235,20 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 										'bottom-center' => __( 'Bottom center', 'ayecode-connect' ),
 										'bottom-end'    => __( 'Bottom right (default)', 'ayecode-connect' ),
 									],
-									'default' => 'bottom-end',
+									'default'     => 'bottom-end',
 								],
 								[
-									'id'      => 'color_mode_transition',
-									'type'    => 'select',
-									'label'   => __( 'Color Mode Transition', 'ayecode-connect' ),
-									'desc'    => __( 'How the page changes when a visitor uses a light/dark switcher. Visitors who ask their device for reduced motion always get an instant change.', 'ayecode-connect' ),
-									'options' => [
+									'id'          => 'color_mode_transition',
+									'type'        => 'select',
+									'label'       => __( 'Color Mode Transition', 'ayecode-connect' ),
+									'description' => __( 'How the page changes when a visitor uses a light/dark switcher. Visitors who ask their device for reduced motion always get an instant change.', 'ayecode-connect' ),
+									'options'     => [
 										'none'   => __( 'None - change instantly', 'ayecode-connect' ),
 										'fade'   => __( 'Fade', 'ayecode-connect' ),
 										'circle' => __( 'Circle - grows from the switcher (default)', 'ayecode-connect' ),
 										'wipe'   => __( 'Wipe - sweeps across from the top corner', 'ayecode-connect' ),
 									],
-									'default' => 'circle',
+									'default'     => 'circle',
 								],
 							],
 						],
@@ -287,7 +287,7 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 									'id'          => 'disable_admin',
 									'type'        => 'textarea',
 									'label'       => __( 'Disable load on URL', 'ayecode-connect' ),
-									'desc'        => __( 'If you have backend conflict you can enter a partial URL argument that will disable the loading of AUI on those pages. Add each argument on a new line.', 'ayecode-connect' ),
+									'description' => __( 'If you have backend conflict you can enter a partial URL argument that will disable the loading of AUI on those pages. Add each argument on a new line.', 'ayecode-connect' ),
 									'rows'        => 10,
 									'placeholder' => "myplugin.php\naction=go",
 									'class'       => 'large-text code',
@@ -370,7 +370,7 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 	}
 
 	/**
-	 * The Performance section: two front end switches for the BlockStrap setup.
+	 * The Performance section: two front end switches and the editor block list for the BlockStrap setup.
 	 *
 	 * Empty on any other setup, so the section does not appear there.
 	 *
@@ -382,37 +382,41 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 			return [];
 		}
 
-		$seen   = Performance::seen_blocks();
-		$fields = [
+		$seen    = Performance::seen_blocks();
+		$list_on = '[%frontend_blocks%] == 1 || [%editor_blocks%] == 1';
+		$fields  = [
 			[
-				'id'      => 'frontend_widgets',
-				'type'    => 'select',
-				'label'   => __( 'Front end widgets', 'ayecode-connect' ),
-				'desc'    => __( 'Skip loading WordPress\'s 18 built-in widgets on the front end. A block theme renders no widget area, so they are built on every page for nothing (about 120 KB). Leave off if this site uses a widget area or the Legacy Widget block. The admin, the Customizer and the REST API always load them.', 'ayecode-connect' ),
-				'options' => [
-					'off' => __( 'Off (WordPress default)', 'ayecode-connect' ),
-					'on'  => __( 'On - skip the built-in widgets', 'ayecode-connect' ),
-				],
-				'default' => 'off',
+				'id'          => 'frontend_widgets',
+				'type'        => 'toggle',
+				'label'       => __( 'Skip unused WordPress widgets', 'ayecode-connect' ),
+				'description' => __( 'BlockStrap has no widget areas, yet WordPress loads its 18 built-in widgets for every visitor. Turn this on to skip them and save server memory on every page view.', 'ayecode-connect' ),
+				'custom_desc' => __( 'Leave it off if a page uses the Legacy Widget block. The admin area is not affected.', 'ayecode-connect' ),
+				'default'     => 0,
 			],
 			[
-				'id'      => 'frontend_blocks',
-				'type'    => 'select',
-				'label'   => __( 'Front end core blocks', 'ayecode-connect' ),
-				'desc'    => __( 'Register only the core blocks ticked below on the front end. WordPress registers all 116 on every page, with a stylesheet handle and theme.json data each, while a BlockStrap page uses a few dozen (about 560 KB a page). A block that is not ticked still saves in the editor; on the page it renders its saved HTML without its block styles, and a dynamic block such as Latest Posts renders nothing. Blocks met on the front end that are not ticked are listed below. The editor and the REST API always register every block.', 'ayecode-connect' ),
-				'options' => [
-					'off' => __( 'Off (WordPress default)', 'ayecode-connect' ),
-					'on'  => __( 'On - only the ticked blocks', 'ayecode-connect' ),
-				],
-				'default' => 'off',
+				'id'          => 'frontend_blocks',
+				'type'        => 'toggle',
+				'label'       => __( 'Load only the blocks this site uses', 'ayecode-connect' ),
+				'description' => __( 'WordPress loads all of its own blocks, over 100 of them, for every visitor. Turn this on to load only the ones ticked under "Blocks to keep" and save server memory on every page view.', 'ayecode-connect' ),
+				'custom_desc' => __( 'A block that is not ticked can show without its styling, or not at all. If one of your pages uses such a block, a warning appears here with a button to turn it on. The editor is not affected.', 'ayecode-connect' ),
+				'default'     => 0,
 			],
 			[
-				'id'      => 'frontend_blocks_enabled',
-				'type'    => 'checkbox_group',
-				'label'   => __( 'Core blocks to register', 'ayecode-connect' ),
-				'desc'    => __( 'The ticked blocks are the ones the BlockStrap theme, the BlockStrap Blocks plugin, the design kits and GeoDirectory use. The skip link is always registered: it is a core feature, not content.', 'ayecode-connect' ),
-				'options' => Performance::core_block_choices(),
-				'default' => Performance::DEFAULT_BLOCKS,
+				'id'          => 'editor_blocks',
+				'type'        => 'toggle',
+				'label'       => __( 'Hide unused blocks in the editor', 'ayecode-connect' ),
+				'description' => __( 'Turn this on to remove the WordPress blocks that are not ticked under "Blocks to keep" from the list you pick blocks from when editing. It makes that list shorter, not the site faster.', 'ayecode-connect' ),
+				'custom_desc' => __( 'This applies to every user. Blocks from BlockStrap and other plugins are never hidden. A hidden block that is already in a page can still be edited, but it cannot be added again, duplicated or pasted in. A ready-made pattern built on a hidden block is hidden too.', 'ayecode-connect' ),
+				'default'     => 0,
+			],
+			[
+				'id'          => 'frontend_blocks_enabled',
+				'type'        => 'checkbox_group',
+				'label'       => __( 'Blocks to keep', 'ayecode-connect' ),
+				'description' => __( 'Ticked blocks stay available. The blocks ticked to begin with are the ones BlockStrap, its design kits and GeoDirectory use, plus List and Image for pasted content. Tick any other block you want to use.', 'ayecode-connect' ),
+				'options'     => Performance::core_block_choices(),
+				'default'     => Performance::DEFAULT_BLOCKS,
+				'show_if'     => $list_on,
 			],
 		];
 
@@ -420,22 +424,24 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 			$enable_url = wp_nonce_url( admin_url( 'options-general.php?page=' . $this->page_slug . '&aui-enable-seen-blocks=1' ), 'aui-enable-seen-blocks', 'nonce' );
 			$fields[]   = [
 				'type'        => 'alert',
-				'label'       => __( 'Blocks seen on the front end that are not registered', 'ayecode-connect' ),
+				'label'       => __( 'Your pages use blocks that are turned off', 'ayecode-connect' ),
 				'description' => sprintf(
-					/* translators: 1: comma separated block names, 2: URL that enables them. */
-					__( '%1$s. <a href="%2$s">Enable these blocks</a>.', 'ayecode-connect' ),
-					esc_html( implode( ', ', $seen ) ),
+					/* translators: 1: comma separated block names, 2: URL that turns them on. */
+					__( 'These blocks are on your pages but are not ticked, so they may show without their styling, or not at all: %1$s. <a href="%2$s">Turn these blocks on</a>.', 'ayecode-connect' ),
+					esc_html( implode( ', ', Performance::block_titles( $seen ) ) ),
 					esc_url( $enable_url )
 				),
 				'alert_type'  => 'warning',
+				'show_if'     => '[%frontend_blocks%] == 1',
 			];
 		}
 
 		return [
-			'id'     => 'performance',
-			'name'   => __( 'Performance', 'ayecode-connect' ),
-			'icon'   => 'fa-solid fa-gauge-high',
-			'fields' => $fields,
+			'id'          => 'performance',
+			'name'        => __( 'Performance', 'ayecode-connect' ),
+			'icon'        => 'fa-solid fa-gauge-high',
+			'description' => __( 'Optional settings for BlockStrap sites that stop WordPress loading things the site does not use. All of them are off to begin with and are safe to leave off.', 'ayecode-connect' ),
+			'fields'      => $fields,
 		];
 	}
 
@@ -460,12 +466,17 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 	}
 
 	/**
-	 * Tell the admin when the front end met core blocks that are not registered.
+	 * Tell the admin when the front end met core blocks that are turned off.
 	 *
 	 * @return void
 	 */
 	public function show_seen_blocks_notice(): void {
 		if ( ! Performance::is_available() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		// The record outlives the switch, and with the switch off every block loads again.
+		if ( ! Performance::is_on( $this->get_settings()['frontend_blocks'] ?? 0 ) ) {
 			return;
 		}
 
@@ -481,11 +492,11 @@ class Admin extends \AyeCode\SettingsFramework\Settings_Framework {
 			'<div class="notice notice-warning"><p>%s <a href="%s">%s</a> | <a href="%s">%s</a></p></div>',
 			sprintf(
 				/* translators: %s: comma separated block names. */
-				esc_html__( 'AyeCode UI: these core blocks rendered on the front end without being registered, so they show without their block styles: %s.', 'ayecode-connect' ),
-				esc_html( implode( ', ', $seen ) )
+				esc_html__( 'AyeCode UI: your pages use blocks that are turned off, so they may show without their styling, or not at all: %s.', 'ayecode-connect' ),
+				esc_html( implode( ', ', Performance::block_titles( $seen ) ) )
 			),
 			esc_url( $enable_url ),
-			esc_html__( 'Enable them', 'ayecode-connect' ),
+			esc_html__( 'Turn them on', 'ayecode-connect' ),
 			esc_url( $settings_url ),
 			esc_html__( 'Settings', 'ayecode-connect' )
 		);
