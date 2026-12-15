@@ -22,7 +22,7 @@
 // offcanvas backdrop takes the same values, as it does in light mode, but sets them
 // as properties where the modal backdrop reads variables.
 
-[data-bs-theme="dark"] {
+@include color-mode(dark) {
   .modal-backdrop {
     --#{$prefix}backdrop-bg: #{$black};
     --#{$prefix}backdrop-opacity: .6;

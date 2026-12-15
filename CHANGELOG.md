@@ -3,6 +3,7 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.3-beta] - 2026-TBD
+- Block editor and compatibility mode: dark mode rules for components (menu text, forms, buttons, tables, tabs, accordion, breadcrumb, popover, map) did not apply when the color mode was set on the page, because they only matched a mode set inside the wrapper; they now match both - FIXED
 - Plugin guard: a version 2 addon of GeoDirectory, UsersWP, GetPaid or BlockStrap is deactivated when its core is on version 3, with a notice listing what was stopped and why, its activation is refused until its version 3 build is installed, and it is activated again once that build arrives. Runs from `plugin-guard.php` with its own version negotiation; `ayecode_plugin_guard_*` filters and the `AYECODE_PLUGIN_GUARD_DISABLED` constant exempt a plugin or switch it off - ADDED
 - A button in a custom color kept that color's fixed dark shade when hovered or focused, so a dark button that turns light in dark mode showed dark text on a dark ground after a tap; the hover and active shades are now the button's own variables and follow the recolor - FIXED
 - Color mode circle transition reaches the far corner on phones; its radius was measured from the visible page, which is shorter than the area the transition covers while the address bar shows, so the last strip changed at once - FIXED

@@ -68,6 +68,7 @@ Ours, edit freely:
     1-frameworks/_index.scss
     1-frameworks/_bootstrap-stack.scss    stands in for Finder's _bootstrap.scss
     1-frameworks/_utilities-api.scss      our copy of Bootstrap's utilities API
+    1-frameworks/_color-mode-scope.scss   our version of Bootstrap's color-mode mixin
 
 
 Re-importing Finder
@@ -87,8 +88,10 @@ Re-importing Bootstrap
 ----------------------
 1. Replace 1-frameworks/bootstrap/ with the scss/ folder of the new Bootstrap release.
 2. Compare its bootstrap.scss with 1-frameworks/_bootstrap-stack.scss, and its
-   utilities/_api.scss with 1-frameworks/_utilities-api.scss, and carry over anything
-   new. Those two are our copies, the only difference is described at the top of each.
+   utilities/_api.scss with 1-frameworks/_utilities-api.scss, and its
+   mixins/_color-mode.scss with 1-frameworks/_color-mode-scope.scss, and carry over
+   anything new. Those three are our copies, the only difference is described at the
+   top of each.
 3. Rebuild and compare the CSS.
 
 

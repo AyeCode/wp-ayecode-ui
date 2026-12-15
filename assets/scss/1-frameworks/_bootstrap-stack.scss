@@ -1,6 +1,9 @@
-// Bootstrap's own import stack (bootstrap/bootstrap.scss), unchanged except for the
-// last line: the utilities API is our copy, which can limit a utility to some
-// breakpoints (see _utilities-api.scss). The bootstrap/ folder itself stays stock.
+// Bootstrap's own import stack (bootstrap/bootstrap.scss), unchanged except for two
+// lines. The utilities API on the last line is our copy, which can limit a utility
+// to some breakpoints (see _utilities-api.scss). The color-mode-scope import after
+// the mixins replaces Bootstrap's color-mode mixin so dark rules still apply when the
+// stack is nested in a wrapper class (see _color-mode-scope.scss). The bootstrap/
+// folder itself stays stock.
 
 @import "bootstrap/mixins/banner";
 @include bsBanner("");
@@ -11,6 +14,7 @@
 @import "bootstrap/variables-dark";
 @import "bootstrap/maps";
 @import "bootstrap/mixins";
+@import "color-mode-scope";
 @import "bootstrap/utilities";
 
 // Layout & components

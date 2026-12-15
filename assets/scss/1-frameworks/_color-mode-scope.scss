@@ -1,0 +1,45 @@
+// Bootstrap's color-mode mixin, with one addition for the builds that nest the whole
+// stack inside a wrapper class (.editor-styles-wrapper in ayecode-ui-fse.scss, .bsui
+// in ayecode-ui-compatibility.scss).
+//
+// Stock, a dark rule nested in a wrapper compiles to
+//   .wrapper [data-bs-theme="dark"] .navbar
+// which only matches a color mode set on an element inside the wrapper. The mode is
+// normally set on <html>, above the wrapper (in the block editor the wrapper is the
+// canvas body itself), so those rules never applied there. Inside a wrapper each rule
+// now also gets the ancestor form:
+//   [data-bs-theme="dark"] .wrapper .navbar
+//
+// Left as stock in two cases:
+// - Outside a wrapper (ayecode-ui.scss), where there is no parent selector.
+// - $root blocks. They hold the theme's root variables, and the ancestor form would
+//   set them on the wrapper element, where they would beat the values the page sets
+//   on <html> (the skin, the runtime color shades, the generated brand colors).
+//
+// Imported straight after bootstrap/mixins in _bootstrap-stack.scss so every file
+// below it uses this version.
+
+@mixin color-mode($mode: light, $root: false) {
+  @if $color-mode-type == "media-query" {
+    @if $root == true {
+      @media (prefers-color-scheme: $mode) {
+        :root {
+          @content;
+        }
+      }
+    } @else {
+      @media (prefers-color-scheme: $mode) {
+        @content;
+      }
+    }
+  } @else if & and $root != true {
+    [data-bs-theme="#{$mode}"] &,
+    [data-bs-theme="#{$mode}"] {
+      @content;
+    }
+  } @else {
+    [data-bs-theme="#{$mode}"] {
+      @content;
+    }
+  }
+}
