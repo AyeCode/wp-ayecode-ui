@@ -1,17 +1,17 @@
-# AyeCode UI — JavaScript Helpers
+# AyeCode UI: JavaScript Helpers
 
 A small set of global JavaScript helper functions ship with AyeCode UI (see `includes/inc/bs5-js.php`). They are available on any page where the AyeCode UI assets are loaded, with no imports or build step required.
 
-This document covers only the helpers intended for use in your own code. The file contains many other functions, but those are internal initializers and editor/FSE utilities — do not call them directly.
+This document covers only the helpers intended for use in your own code. The file contains many other functions, but those are internal initializers and editor/FSE utilities. Do not call them directly.
 
 ## Contents
 
-- [`aui_modal()`](#aui_modal) — build and show a modal
-- [`aui_modal_iframe()`](#aui_modal_iframe) — show a modal containing an iframe
-- [`aui_confirm()`](#aui_confirm) — promise-based confirm dialog
-- [`aui_toast()`](#aui_toast) — show a toast notification
-- [`aui_time_ago()`](#aui_time_ago) — render relative "time ago" text
-- [`aui_init()`](#aui_init) — (re)initialize AyeCode UI components
+- [`aui_modal()`](#aui_modal) - build and show a modal
+- [`aui_modal_iframe()`](#aui_modal_iframe) - show a modal containing an iframe
+- [`aui_confirm()`](#aui_confirm) - promise-based confirm dialog
+- [`aui_toast()`](#aui_toast) - show a toast notification
+- [`aui_time_ago()`](#aui_time_ago) - render relative "time ago" text
+- [`aui_init()`](#aui_init) - (re)initialize AyeCode UI components
 
 ---
 
@@ -58,7 +58,7 @@ aui_modal_iframe(title, url, footer, dismissible, class, dialog_class, body_clas
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `title` | string | `''` | Header title (HTML allowed). |
-| `url` | string | — | The URL to load in the iframe. |
+| `url` | string | - | The URL to load in the iframe. |
 | `footer` | string | `''` | Footer HTML. |
 | `dismissible` | bool | `false` | Show a close (×) button when a title is set. |
 | `class` | string | `''` | Extra classes for the `.modal` element. |
@@ -124,10 +124,10 @@ aui_toast(id, type, title, title_small, body, time, can_close)
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `id` | string | timestamp | Unique id. If a toast with this id already exists, it is replaced. Pass an empty string for an auto-generated id. |
-| `type` | string | — | One of `success`, `error`, `danger`, `info`, `warning`. Controls color and icon. |
-| `title` | string | — | Bold header title (HTML allowed). |
-| `title_small` | string | — | Smaller muted text in the header. |
-| `body` | string | — | Toast body content (HTML allowed). |
+| `type` | string | - | One of `success`, `error`, `danger`, `info`, `warning`. Controls color and icon. |
+| `title` | string | - | Bold header title (HTML allowed). |
+| `title_small` | string | - | Smaller muted text in the header. |
+| `body` | string | - | Toast body content (HTML allowed). |
 | `time` | int | `3000` | Auto-hide delay in milliseconds. Pass `0` to disable auto-hide (stays until closed). |
 | `can_close` | bool | `false` | When `true`, shows a close button in the header. |
 
@@ -149,7 +149,7 @@ aui_toast(
 
 Converts timestamps into human-readable relative text (e.g. "5 minutes ago"), prefixed with a clock icon and refreshed automatically every 60 seconds.
 
-You normally **do not call this function yourself** — it is fired inside [`aui_init()`](#aui_init) for the `timeago` class. To use it, just give your element the `timeago` class and provide the timestamp; `aui_init()` handles the rest.
+You normally **do not call this function yourself**: it is fired inside [`aui_init()`](#aui_init) for the `timeago` class. To use it, just give your element the `timeago` class and provide the timestamp; `aui_init()` handles the rest.
 
 ```html
 <!-- Preferred: use a datetime attribute in ISO 8601 format -->
@@ -180,7 +180,7 @@ aui_init()
 
 This runs automatically on window `load`. Call it again after injecting new markup into the page (for example, content loaded via AJAX) so that any AyeCode UI components inside it are initialized.
 
-The individual initializers are internal — always call `aui_init()` rather than them directly. Initializers are guarded against double-initialization, so re-running `aui_init()` is safe.
+The individual initializers are internal: always call `aui_init()` rather than them directly. Initializers are guarded against double-initialization, so re-running `aui_init()` is safe.
 
 ```js
 // After inserting AJAX-loaded HTML that contains AUI components:

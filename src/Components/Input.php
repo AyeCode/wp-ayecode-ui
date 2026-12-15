@@ -496,9 +496,8 @@ class Input {
 			$args['placeholder'] = ' ';
 		}
 
-		if ( ! empty( $args['label'] ) && is_array( $args['label'] ) ) {
-			// No-op: complex label handled elsewhere.
-		} elseif ( ! empty( $args['label'] ) && ! $label_after ) {
+		// An array label is a complex label, handled elsewhere.
+		if ( ! empty( $args['label'] ) && ! is_array( $args['label'] ) && ! $label_after ) {
 			$label_args = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
@@ -773,7 +772,7 @@ class Input {
 							$extra_attributes = ! empty( $name['extra_attributes'] ) ? Helper::extra_attributes( $name['extra_attributes'] ) : '';
 
 							if ( ! empty( $args['multiple'] ) && ! empty( $args['value'] ) && is_array( $args['value'] ) ) {
-								$selected = in_array( $option_value, stripslashes_deep( $args['value'] ) ) ? 'selected' : '';
+								$selected = in_array( $option_value, stripslashes_deep( $args['value'] ) ) ? 'selected' : ''; // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- Loose on purpose: option keys can be integers while the saved value is a string.
 							} elseif ( ! empty( $args['value'] ) ) {
 								$selected = selected( $option_value, stripslashes_deep( $args['value'] ), false );
 							} elseif ( empty( $args['value'] ) && $args['value'] === $option_value ) {
@@ -785,7 +784,7 @@ class Input {
 					} else {
 						if ( ! empty( $args['value'] ) ) {
 							if ( is_array( $args['value'] ) ) {
-								$selected = in_array( $val, $args['value'] ) ? 'selected="selected"' : '';
+								$selected = in_array( $val, $args['value'] ) ? 'selected="selected"' : ''; // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- Loose on purpose: option keys can be integers while the saved value is a string.
 							} else {
 								$selected = selected( $args['value'], $val, false );
 							}
@@ -803,9 +802,8 @@ class Input {
 		$label     = '';
 		$help_text = '';
 
-		if ( ! empty( $args['label'] ) && is_array( $args['label'] ) ) {
-			// No-op.
-		} elseif ( ! empty( $args['label'] ) && ! $label_after ) {
+		// An array label is a complex label, handled elsewhere.
+		if ( ! empty( $args['label'] ) && ! is_array( $args['label'] ) && ! $label_after ) {
 			$label_args = [
 				'title'      => $args['label'],
 				'for'        => $args['id'],
@@ -926,7 +924,7 @@ class Input {
 				$option_args            = $args;
 				$option_args['value']   = $value;
 				$option_args['label']   = $label;
-				$option_args['checked'] = $value == $args['value'];
+				$option_args['checked'] = $value == $args['value']; // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Loose on purpose: option keys can be integers while the saved value is a string.
 				$output                .= self::radio_option( $option_args, $count );
 				++$count;
 			}
@@ -1011,9 +1009,8 @@ class Input {
 
 		$output .= ' >';
 
-		if ( ! empty( $args['label'] ) && is_array( $args['label'] ) ) {
-			// No-op.
-		} elseif ( ! empty( $args['label'] ) ) {
+		// An array label is a complex label, handled elsewhere.
+		if ( ! empty( $args['label'] ) && ! is_array( $args['label'] ) ) {
 			$output .= self::label(
 				[
 					'title' => $args['label'],

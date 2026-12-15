@@ -490,6 +490,10 @@ class SettingsOrchestrator {
 		return ! empty( $screen ) && method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor();
 	}
 
+	// The checks below only read the request to tell which editor or page builder is asking
+	// for the page. Nothing is processed, so there is no nonce to verify.
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 	/**
 	 * Check whether the current AJAX call is a block-content render request.
 	 *
@@ -585,6 +589,8 @@ class SettingsOrchestrator {
 	public static function is_kallyas_zion_preview(): bool {
 		return function_exists( 'znhg_kallyas_theme_config' ) && ! empty( $_REQUEST['zn_pb_edit'] );
 	}
+
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 	/**
 	 * Check whether output is inside a Bricks theme builder preview.

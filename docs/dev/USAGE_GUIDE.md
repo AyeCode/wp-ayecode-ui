@@ -1,22 +1,22 @@
-# AyeCode UI — PHP Component API
+# AyeCode UI: PHP Component API
 
 The AyeCode UI PHP API renders Bootstrap 5.3 components from server-side PHP. All components are accessible through the `aui()` singleton helper, which is available on any page after the plugin is loaded. Assets (CSS/JS) are enqueued automatically the first time a component renders.
 
 ## Contents
 
-- [`render()`](#render) — batch-render multiple components
-- [`alert()`](#alert) — dismissible alert banners
-- [`input()`](#input) — text, checkbox, datepicker, and other inputs
-- [`textarea()`](#textarea) — multi-line text and WYSIWYG fields
-- [`select()`](#select) — dropdowns with optional Select2
-- [`radio()`](#radio) — radio button groups
-- [`button()`](#button) — buttons and anchor links
-- [`badge()`](#badge) — inline badge labels
-- [`dropdown()`](#dropdown) — button with a dropdown menu
-- [`pagination()`](#pagination) — Bootstrap pagination from WP_Query
-- [`wrap()`](#wrap) — generic wrapper element
+- [`render()`](#render) - batch-render multiple components
+- [`alert()`](#alert) - dismissible alert banners
+- [`input()`](#input) - text, checkbox, datepicker, and other inputs
+- [`textarea()`](#textarea) - multi-line text and WYSIWYG fields
+- [`select()`](#select) - dropdowns with optional Select2
+- [`radio()`](#radio) - radio button groups
+- [`button()`](#button) - buttons and anchor links
+- [`badge()`](#badge) - inline badge labels
+- [`dropdown()`](#dropdown) - button with a dropdown menu
+- [`pagination()`](#pagination) - Bootstrap pagination from WP_Query
+- [`wrap()`](#wrap) - generic wrapper element
 - [`carousel()`](CAROUSEL.md) - Embla slider, documented separately
-- [Helper utilities](#helper-utilities) — attribute builders and sanitizers
+- [Helper utilities](#helper-utilities) - attribute builders and sanitizers
 - [Test page](TEST_PAGE.md) - every component on one page, for regression checks
 
 ---
@@ -75,7 +75,7 @@ echo aui()->alert( array(
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `type` | string | `'info'` | Alert colour: `'info'`, `'success'`, `'warning'`, `'danger'` / `'error'`. |
-| `content` | string | `''` | Alert body (required — nothing renders without it). HTML is passed through `wp_kses_post`. |
+| `content` | string | `''` | Alert body (required, nothing renders without it). HTML is passed through `wp_kses_post`. |
 | `heading` | string | `''` | Optional `<h4>` heading above the content. |
 | `footer` | string | `''` | Optional footer paragraph below a `<hr>`. |
 | `icon` | string\|false | auto | Icon class (e.g. `'fas fa-star'`). Each type has a default icon. Pass `false` to suppress it entirely. |
@@ -153,13 +153,13 @@ echo aui()->input( array(
 | `checked` | bool | `false` | Initial checked state for `checkbox` / `radio` inputs. |
 | `with_hidden` | bool | `false` | Prepends a hidden input with value `0` for checkboxes (ensures the field submits when unchecked). |
 | `switch` | bool\|string | `false` | Renders a checkbox as a toggle switch. Pass a string (`'sm'`, `'md'`, `'lg'`) to control size. |
-| `size` | string | `''` | `'lg'` / `'large'` or `'sm'` / `'small'` — applies `form-control-lg` / `form-control-sm`. |
+| `size` | string | `''` | `'lg'` / `'large'` or `'sm'` / `'small'`: applies `form-control-lg` / `form-control-sm`. |
 | `step` | string | `''` | `step` attribute for `number` inputs. |
 | `clear_icon` | bool | `''` | Show a clear (×) button inside the input. Auto-enabled for `datepicker` / `timepicker`. |
 | `password_toggle` | bool | `true` | Show eye icon to toggle password visibility on `type="password"` inputs. |
 | `label` | string | `''` | Label text. |
-| `label_type` | string | `''` | `'horizontal'` — label and input side by side; `'floating'` — Bootstrap floating label; `'hidden'` — visually hidden. |
-| `label_col` | string | `'2'` | Column width for the label in horizontal layouts (1–11). |
+| `label_type` | string | `''` | `'horizontal'`: label and input side by side; `'floating'`: Bootstrap floating label; `'hidden'`: visually hidden. |
+| `label_col` | string | `'2'` | Column width for the label in horizontal layouts (1-11). |
 | `label_class` | string | `''` | Extra classes on the `<label>`. |
 | `label_after` | bool | `false` | Place the label after the input (auto-set for `checkbox`, `file`, `floating`). |
 | `label_force_left` | bool | `false` | For checkboxes: moves the label to the left side rather than the right. |
@@ -233,7 +233,7 @@ echo aui()->textarea( array(
 | `allow_tags` | bool | `false` | When `true`, the value is sanitized with `kses` (preserving HTML) instead of stripping all tags. |
 | `label` | string | `''` | Label text. |
 | `label_type` | string | `''` | `'horizontal'`, `'floating'`, or `'hidden'`. `'floating'` is disabled when `wysiwyg` is set. |
-| `label_col` | string | `''` | Column width for horizontal labels (1–11). |
+| `label_col` | string | `''` | Column width for horizontal labels (1-11). |
 | `label_class` | string | `''` | Extra classes on the `<label>`. |
 | `label_after` | bool | `false` | Place the label after the textarea. |
 | `help_text` | string | `''` | Small muted text below the field. |
@@ -332,7 +332,7 @@ echo aui()->select( array(
 | `required` | bool | `false` | Adds the `required` attribute. |
 | `label` | string | `''` | Label text. |
 | `label_type` | string | `''` | `'horizontal'` or `'hidden'`. (`'floating'` is treated as `'hidden'` for selects.) |
-| `label_col` | string | `''` | Column width for horizontal labels (1–11). |
+| `label_col` | string | `''` | Column width for horizontal labels (1-11). |
 | `label_class` | string | `''` | Extra classes on the `<label>`. |
 | `label_after` | bool | `false` | Place the label after the select. |
 | `help_text` | string | `''` | Small muted text below the field. |
@@ -400,7 +400,7 @@ echo aui()->radio( array(
 | `required` | bool | `false` | Adds `required` to each radio input. |
 | `label` | string | `''` | Group label shown above the options. |
 | `label_type` | string | `''` | `'horizontal'`, `'top'`, or `'hidden'`. (`'floating'` is treated as `'horizontal'`.) |
-| `label_col` | string | `''` | Column width for horizontal labels (1–11). |
+| `label_col` | string | `''` | Column width for horizontal labels (1-11). |
 | `label_class` | string | `''` | Extra classes on the group `<label>`. |
 | `help_text` | string | `''` | Small muted text below the group. |
 | `class` | string | `''` | Extra classes on each `<input>`. |
@@ -658,7 +658,7 @@ $icon = Helper::icon( 'fas fa-user', true );
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `$class` | string | — | Icon identifier/class string (e.g. `'fas fa-star'`). |
+| `$class` | string | - | Icon identifier/class string (e.g. `'fas fa-star'`). |
 | `$space_after` | bool | `false` | When `true`, adds `me-2` (right margin) to the icon. |
 | `$extra_attributes` | array | `[]` | Additional HTML attributes keyed by attribute name. |
 
@@ -669,7 +669,7 @@ $icon = Helper::icon( 'fas fa-user', true );
 Renders a small muted `<small>` element for inline form help.
 
 ```php
-echo Helper::help_text( __( 'Used for login only — never shown publicly.', 'ayecode-connect' ) );
+echo Helper::help_text( __( 'Used for login only, never shown publicly.', 'ayecode-connect' ) );
 ```
 
 | Parameter | Type | Description |
@@ -724,7 +724,7 @@ Helper::get_column_class( 3, 'input' );  // 'col-sm-9'
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `$label_number` | int | `2` | Label column width (1–11). |
+| `$label_number` | int | `2` | Label column width (1-11). |
 | `$type` | string | `'label'` | `'label'` returns `col-sm-{n}`; `'input'` returns the complementary `col-sm-{12-n}`. |
 
 ---
@@ -769,9 +769,9 @@ Small helpers that generate individual HTML attribute strings with proper escapi
 
 | Method | Returns |
 |---|---|
-| `Helper::name( $text, $multiple )` | `name="…"` — appends `[]` when `$multiple` is `true` and brackets are absent. |
-| `Helper::id( $text )` | `id="…"` — sanitized with `sanitize_html_class`. |
-| `Helper::title( $text )` | `title="…"` — escaped with `esc_attr`. |
-| `Helper::value( $text )` | `value="…"` — unslashed then `esc_attr`. |
-| `Helper::class_attr( $text )` | `class="…"` — each token sanitized via `sanitize_html_class`. |
+| `Helper::name( $text, $multiple )` | `name="…"`: appends `[]` when `$multiple` is `true` and brackets are absent. |
+| `Helper::id( $text )` | `id="…"`: sanitized with `sanitize_html_class`. |
+| `Helper::title( $text )` | `title="…"`: escaped with `esc_attr`. |
+| `Helper::value( $text )` | `value="…"`: unslashed then `esc_attr`. |
+| `Helper::class_attr( $text )` | `class="…"`: each token sanitized via `sanitize_html_class`. |
 | `Helper::esc_classes( $text )` | Sanitizes a space-separated class string; returns the string only (no `class=`). |

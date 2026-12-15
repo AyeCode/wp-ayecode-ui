@@ -2,7 +2,7 @@
 
 All notable changes to the AyeCode UI will be documented in this file.
 
-## [3.0.3-beta] - 2026-TBD
+## [3.0.3-beta] - 2026-12-15
 - Block editor and compatibility mode: dark mode rules for components (menu text, forms, buttons, tables, tabs, accordion, breadcrumb, popover, map) did not apply when the color mode was set on the page, because they only matched a mode set inside the wrapper; they now match both - FIXED
 - Settings page: the help text under each setting was never shown, because the fields set it under a key the settings framework does not read; it now shows, and the Load Mode choices say what each one does - FIXED
 - Plugin guard: a version 2 addon of GeoDirectory, UsersWP, GetPaid or BlockStrap is deactivated when its core is on version 3, with a notice listing what was stopped and why, its activation is refused until its version 3 build is installed, and it is activated again once that build arrives. Runs from `plugin-guard.php` with its own version negotiation; `ayecode_plugin_guard_*` filters and the `AYECODE_PLUGIN_GUARD_DISABLED` constant exempt a plugin or switch it off - ADDED
@@ -124,7 +124,7 @@ All notable changes to the AyeCode UI will be documented in this file.
 - Carousel slides past the first view hand their image sources to the script, which loads them one slide ahead as they come into view (lazy arg, on by default), and thumbnails use the browser's lazy loading - ADDED
 - Lightbox gallery now runs on the Embla carousel (swipe, arrow keys) with Bootstrap's own arrows and indicators, lives in the carousel script and loads on demand on the first click, so pages no longer carry the gallery builder inline - CHANGED
 - WP 7.0 breaks backend switches styles - FIXED
-- Updatged the toasts to be light/dark - CHANGED
+- Updated the toasts to be light/dark - CHANGED
 - Updated the toast icons to use new AUI functions - CHANGED
 - Escaped component output (button href/onclick/style, textarea and pagination classes, select option labels) - FIXED
 - Added a capability check to the fix-admin settings handler - FIXED

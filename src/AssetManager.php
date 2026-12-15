@@ -178,7 +178,7 @@ class AssetManager {
 
 		wp_register_script( 'bootstrap-js-bundle', $this->url . 'assets/js/bootstrap.bundle.min.js', $dependency, $this->version, true );
 		wp_register_script( 'bootstrap-js-popper', $this->url . 'assets/js/popper.min.js', $dependency, $this->version, true );
-		wp_register_script( 'bootstrap-dummy', '', $dependency );
+		wp_register_script( 'bootstrap-dummy', '', $dependency, $this->version, false );
 	}
 
 	/**
@@ -293,6 +293,7 @@ class AssetManager {
 			wp_enqueue_style( 'choices' );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads whether this is a site editor request, nothing is processed.
 		if ( is_admin() && ( ! empty( $_REQUEST['postType'] ) || SettingsOrchestrator::is_block_editor() ) && ( defined( 'BLOCKSTRAP_VERSION' ) || defined( 'AUI_FSE' ) ) ) {
 			wp_enqueue_style( 'ayecode-ui-fse' );
 			$load_fse = true;
@@ -366,6 +367,7 @@ class AssetManager {
 		$load_inline = false;
 
 		if ( 'core-popper' === $settings[ $js_setting ] ) {
+			// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The handle is registered with its version above, this call only enqueues it.
 			is_admin() ? wp_enqueue_script( 'bootstrap-js-bundle', '', null, null, true ) : wp_enqueue_script( 'bootstrap-js-bundle' );
 
 			// Defer the bundle on the front end so it leaves the critical path. WordPress only
@@ -502,6 +504,7 @@ class AssetManager {
 			return true;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads whether this is a widget preview, nothing is processed.
 		if ( ! empty( $_REQUEST['legacy-widget-preview'] ) ) {
 			return true;
 		}

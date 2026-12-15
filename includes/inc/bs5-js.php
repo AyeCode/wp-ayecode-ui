@@ -61,7 +61,7 @@
 				class="nav-link greedy-nav-link dropdown-toggle"
 				role="button"
 				aria-expanded="false">
-		<?php echo ayecode_get_icon( 'fas fa-ellipsis-h' ); // Through the helper so it renders in SVG mode. ?>
+		<?php echo ayecode_get_icon( 'fas fa-ellipsis-h' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed icon name, and the helper returns its own markup so it renders in SVG mode. ?>
 		<span class="greedy-count badge bg-dark rounded-pill"></span>
 		</button>
 		<ul class="greedy-links dropdown-menu dropdown-menu-end${extraDD}"></ul>
@@ -1771,6 +1771,7 @@
 
 	<?php
 	// FSE tweaks.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads whether this is a site editor request, nothing is processed.
 	if ( ! empty( $_REQUEST['postType'] ) || ! empty( $_REQUEST['canvas'] ) ) {
 		?>
 	function aui_fse_set_data_scroll() {
