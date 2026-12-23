@@ -3,6 +3,7 @@
 All notable changes to the AyeCode UI will be documented in this file.
 
 ## [3.0.4-beta] - TBD
+- `aui_choices_remote()` turns a Choices select into a search as you type picker; it is a separate script, registered as `aui-choices-remote` and loaded only by a screen that enqueues it - ADDED
 - Conditional fields no longer need jQuery: `element_require` conditions are printed as written and read by a parser in `aui_conditional_fields()`, where they were turned into a jQuery script and run; a page without jQuery showed every conditional field at once - FIXED
 - `aui_conditional_fields()` also applies field builder rules (`data-rule-*` attributes), which version 2 did and version 3 had dropped; a field hidden by a rule is marked `data-rule-hidden` and is not required - ADDED
 - The clear button inside an input and a date picker used jQuery and did nothing on a page without it - FIXED

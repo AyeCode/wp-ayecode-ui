@@ -140,6 +140,9 @@ class AssetManager {
 		wp_register_style( 'choices', $this->url . 'assets/css/choices.css', [], $this->version );
 		wp_register_script( 'choices', $this->url . 'assets/js/choices.min.js', [], $this->choices_version, true );
 
+		// Search as you type for a Choices select. Not enqueued here: a screen with a picker asks for it.
+		wp_register_script( 'aui-choices-remote', $this->url . 'assets/js/aui-choices-remote.min.js', [ 'choices' ], $this->version, true );
+
 		wp_register_style( 'flatpickr', $this->url . 'assets/css/flatpickr.css', [], $this->version );
 		wp_register_script( 'flatpickr', $this->url . 'assets/js/flatpickr.min.js', [], $this->version, true );
 
