@@ -629,45 +629,329 @@
 
 	/**
 	 * Show / hide fields depending on conditions.
+	 *
+	 * Two kinds of condition can sit on a field, and both are applied:
+	 * - `element_require`, set where the field is built and printed in data-element-require,
+	 *   such as `[%type%]=="custom" && [%recurring%:checked]`
+	 * - the rules a field builder saves, printed as data-rule-* attributes
+	 *
+	 * @param {string|Element|NodeList|Element[]} form The form, or a selector for one or more.
 	 */
 	function aui_conditional_fields(form) {
-		// allow `form` to be either a selector string or a DOM node
-		const root = (typeof form === 'string')
-			? document.querySelector(form)
-			: form;
-		if (!root) return;
+		let roots = [];
 
-		// find all conditional fields
-		root.querySelectorAll('.aui-conditional-field').forEach((el) => {
-			// read the data-element-require attribute
-			let $element_require = el.getAttribute('data-element-require');
+		if (typeof form === 'string') {
+			roots = Array.from(document.querySelectorAll(form));
+		} else if (form instanceof Element) {
+			roots = [form];
+		} else if (form && typeof form.length === 'number') {
+			roots = Array.from(form);
+		}
 
-			if ($element_require) {
-				// replace HTML-encoded quotes
-				$element_require = $element_require
-					.replace("&#039;", "'")
-					.replace("&quot;", '"');
+		roots.forEach((root) => {
+			aui_cf_apply_rules(root);
 
-				// test the condition
-				if (aui_check_form_condition($element_require, form)) {
-					el.classList.remove('d-none');
-				} else {
-					el.classList.add('d-none');
+			root.querySelectorAll('.aui-conditional-field[data-element-require]').forEach((el) => {
+				const logic = aui_cf_parse_require(el.getAttribute('data-element-require'));
+
+				// A condition that cannot be read leaves the field as it is.
+				if (logic) {
+					el.classList.toggle('d-none', !aui_cf_check_require(logic, root));
 				}
-			}
+			});
 		});
 	}
 
+	const aui_cf_parsed = new Map();
 
 	/**
-	 * Check form condition
+	 * Read an element_require condition into groups of terms.
+	 *
+	 * The grammar is the one Super Duper reads for block settings: nested brackets, && binding
+	 * tighter than ||, and ! before a term or a group. A term is `[%name%]`, `[%name%:checked]`
+	 * or `[%name%] <operator> <value>`.
+	 *
+	 * @param {string} str The condition.
+	 * @returns {object|null} Null when there is nothing to test.
 	 */
-	function aui_check_form_condition(condition,form) {
-		if (form) {
-			condition = condition.replace(/\(form\)/g, "('"+form+"')");
+	function aui_cf_parse_require(str) {
+		if (!str || typeof str !== 'string' || !str.trim()) return null;
+		if (aui_cf_parsed.has(str)) return aui_cf_parsed.get(str);
+
+		// Conditions printed by code that still writes them the old way, as a script to run.
+		// Quotes are written as \x22 and \x27 in these patterns: the inline script minifier reads a bare one as the start of a string.
+		const source = str
+			.replace(/jQuery\(form\)\.find\(\x27\[data-argument=\x22([\w-]+)\\?\x22\]\x27\)\.find\(\x27input:checked\x27\)\.val\(\)/g, '[%$1%:checked]')
+			.replace(/jQuery\(form\)\.find\(\x27\[data-argument=\x22([\w-]+)\\?\x22\]\x27\)\.find\(\x27input,select,textarea\x27\)\.val\(\)/g, '[%$1%]');
+
+		const tokenRe = /\s*(\[%([\w-]+)%(:checked)?\]|&&|\|\||===|!==|==|!=|<=|>=|<|>|!|\(|\)|\x22((?:[^\x22\\]|\\.)*)\x22|\x27((?:[^\x27\\]|\\.)*)\x27|-?\d+(?:\.\d+)?|[^\s()!&|=<>\x22\x27]+)/gy;
+		const operators = /^(&&|\|\||===|!==|==|!=|<=|>=|<|>|!|\(|\))$/;
+		const words = { 'true': true, 'false': false, 'null': null, 'undefined': undefined };
+		const tokens = [];
+		let m;
+
+		while ((m = tokenRe.exec(source)) !== null) {
+			if (m[2] !== undefined) {
+				tokens.push({ type: 'field', name: m[2], checked: !!m[3] });
+			} else if (m[4] !== undefined || m[5] !== undefined) {
+				tokens.push({ type: 'value', value: m[4] !== undefined ? m[4] : m[5] });
+			} else if (operators.test(m[1])) {
+				tokens.push({ type: 'op', value: m[1] });
+			} else if (/^-?\d/.test(m[1])) {
+				tokens.push({ type: 'value', value: parseFloat(m[1]) });
+			} else {
+				tokens.push({ type: 'value', value: m[1] in words ? words[m[1]] : m[1] });
+			}
+			if (tokenRe.lastIndex >= source.length) break;
 		}
-		return new Function("return " + condition+";")();
+
+		let pos = 0;
+		const peek = () => tokens[pos];
+		const isOp = (v) => peek() && peek().type === 'op' && peek().value === v;
+
+		const parseTerm = () => {
+			if (isOp('!')) {
+				pos++;
+				const inner = parseTerm();
+				if (inner) inner.negate = !inner.negate;
+				return inner;
+			}
+			if (isOp('(')) {
+				pos++;
+				const inner = parseOr();
+				if (isOp(')')) pos++;
+				// A group of one term is that term, so wrap it to keep a ! in front of the bracket apart from one inside it.
+				return inner ? { operator: 'AND', conditions: [inner] } : null;
+			}
+			const tok = tokens[pos++];
+			// A stray value or operator: skip it rather than hide the field over a typo.
+			if (!tok || tok.type !== 'field') return null;
+
+			const condition = { field: tok.name, checked: tok.checked, compare: '' };
+			const next = peek();
+			if (next && next.type === 'op' && /^(===|!==|==|!=|<=|>=|<|>)$/.test(next.value)) {
+				pos++;
+				const val = peek();
+				condition.compare = next.value;
+				condition.value = val && val.type === 'value' ? tokens[pos++].value : '';
+			}
+			return condition;
+		};
+
+		const parseList = (next, op, operator) => {
+			const conditions = [];
+			let term = next();
+			if (term) conditions.push(term);
+			while (isOp(op)) {
+				pos++;
+				term = next();
+				if (term) conditions.push(term);
+			}
+			if (!conditions.length) return null;
+			return conditions.length === 1 ? conditions[0] : { operator, conditions };
+		};
+		const parseAnd = () => parseList(parseTerm, '&&', 'AND');
+		const parseOr = () => parseList(parseAnd, '||', 'OR');
+
+		const logic = tokens.length ? parseOr() : null;
+		aui_cf_parsed.set(str, logic);
+		return logic;
 	}
+
+	/**
+	 * What the field built with this argument_id holds: the value of its first input, or of its
+	 * first ticked one for `:checked`. Undefined when there is none.
+	 */
+	function aui_cf_argument_value(root, name, checked) {
+		const selector = checked ? 'input:checked' : 'input,select,textarea';
+
+		for (const wrap of root.querySelectorAll('[data-argument="' + CSS.escape(name) + '"]')) {
+			const input = wrap.matches(selector) ? wrap : wrap.querySelector(selector);
+
+			if (input) {
+				return input.tagName === 'SELECT' && input.multiple ? Array.from(input.selectedOptions, (option) => option.value) : input.value;
+			}
+		}
+
+		return undefined;
+	}
+
+	/**
+	 * Whether a parsed element_require condition is met inside a form.
+	 */
+	function aui_cf_check_require(logic, root) {
+		let result;
+
+		if (logic.conditions) {
+			const results = logic.conditions.map((condition) => aui_cf_check_require(condition, root));
+			result = logic.operator === 'OR' ? results.includes(true) : !results.includes(false);
+		} else {
+			const actual = aui_cf_argument_value(root, logic.field, logic.checked);
+			const wanted = logic.value;
+
+			// Loose on purpose: a number input holds "5", and a missing field equals null.
+			/* eslint-disable eqeqeq */
+			switch (logic.compare) {
+				case '==': result = actual == wanted; break;
+				case '!=': result = actual != wanted; break;
+				case '===': result = actual === wanted; break;
+				case '!==': result = actual !== wanted; break;
+				case '>': result = actual > wanted; break;
+				case '<': result = actual < wanted; break;
+				case '>=': result = actual >= wanted; break;
+				case '<=': result = actual <= wanted; break;
+				default: result = Array.isArray(actual) ? actual.length > 0 : !!actual;
+			}
+			/* eslint-enable eqeqeq */
+		}
+
+		return logic.negate ? !result : result;
+	}
+
+	/**
+	 * What a field holds, for the field builder rules. A field hidden by a rule counts as empty.
+	 *
+	 * @param {Element} wrap The field's wrapper, or its input.
+	 * @returns {string[]}
+	 */
+	function aui_cf_rule_values(wrap) {
+		const values = (input) => {
+			if (input.type === 'checkbox' || input.type === 'radio') {
+				return input.checked ? [input.value] : [];
+			}
+			return input.tagName === 'SELECT' ? Array.from(input.selectedOptions, (option) => option.value) : [input.value];
+		};
+
+		if (wrap.closest('[data-rule-hidden]')) {
+			return [];
+		}
+
+		if (wrap.matches('input, select, textarea')) {
+			return values(wrap).filter((value) => value.trim() !== '');
+		}
+
+		const choices = wrap.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+		let inputs = choices.length ? choices : wrap.querySelectorAll('input[name]:not([type="hidden"], [type="search"]), select[name], textarea[name]');
+
+		// Uploads keep their files in a hidden input. Beside a control you can see, one only holds a default.
+		if (!inputs.length) {
+			inputs = wrap.querySelectorAll('input[type="hidden"][name]');
+		}
+
+		// A lone checkbox is a yes or no, and its "0" is a no.
+		return Array.from(inputs).flatMap(values).map((value) => value.trim()).filter((value) => value !== '' && !(choices.length === 1 && value === '0'));
+	}
+
+	/**
+	 * Whether one field builder rule is met.
+	 */
+	function aui_cf_rule_matches(condition, wanted, values) {
+		wanted = wanted.trim();
+
+		switch (condition) {
+			case 'empty':
+				return !values.length;
+			case 'not empty':
+				return values.length > 0;
+			case 'equals to':
+				return values.length ? values.includes(wanted) : wanted === '' || wanted === '0';
+			case 'not equals':
+				return !aui_cf_rule_matches('equals to', wanted, values);
+			case 'greater than':
+				return parseFloat(values[0]) > parseFloat(wanted);
+			case 'less than':
+				return parseFloat(values[0]) < parseFloat(wanted);
+			case 'contains':
+				return wanted.split(',').map((item) => item.trim()).filter(Boolean).some((item) => values.some((value) => value.includes(item)));
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether a field's rules leave it visible: no hide rule is met, and a show rule is when there are any.
+	 */
+	function aui_cf_rule_visible(root, wrap) {
+		const show = [];
+
+		for (let i = 0; i < parseInt(wrap.getAttribute('data-has-rule'), 10); i++) {
+			const key = wrap.getAttribute('data-rule-fie-' + i);
+			// A field printed without a wrapper of ours, such as the title on the WordPress edit screen, is found by name.
+			const other = key ? root.querySelector('[data-rule-key="' + CSS.escape(key) + '"]') || root.querySelector('[name="' + CSS.escape(key) + '"]') : null;
+
+			// A rule about a field that is not in this form can be neither met nor broken.
+			if (!other) {
+				continue;
+			}
+
+			const met = aui_cf_rule_matches(wrap.getAttribute('data-rule-con-' + i), wrap.getAttribute('data-rule-val-' + i) || '', aui_cf_rule_values(other));
+
+			if (wrap.getAttribute('data-rule-act-' + i) === 'hide') {
+				if (met) {
+					return false;
+				}
+			} else {
+				show.push(met);
+			}
+		}
+
+		return !show.length || show.includes(true);
+	}
+
+	/**
+	 * Apply the field builder rules inside a form. A field they hide is marked data-rule-hidden
+	 * and is no longer required, or the browser would refuse the form over an input nobody can see.
+	 */
+	function aui_cf_apply_rules(root) {
+		const wraps = root.querySelectorAll('[data-has-rule]');
+
+		// Hiding a field empties it for the rules that look at it, so go round until nothing moves.
+		// Rules that contradict each other never settle, hence the limit.
+		for (let pass = 0; pass <= wraps.length; pass++) {
+			let changed = false;
+
+			wraps.forEach((wrap) => {
+				const visible = aui_cf_rule_visible(root, wrap);
+
+				if (visible !== wrap.hasAttribute('data-rule-hidden')) {
+					return;
+				}
+
+				wrap.toggleAttribute('data-rule-hidden', !visible);
+				wrap.style.display = visible ? '' : 'none';
+				wrap.querySelectorAll(visible ? '[data-rule-required]' : '[required]').forEach((input) => {
+					input.required = visible;
+					input.toggleAttribute('data-rule-required', !visible);
+				});
+				changed = true;
+			});
+
+			if (!changed) {
+				break;
+			}
+		}
+	}
+
+	/**
+	 * The clear button inside an input from aui()->input(): one listener on the document, so
+	 * fields added later work too.
+	 */
+	document.addEventListener('click', (e) => {
+		const button = e.target.closest ? e.target.closest('.aui-clear-input') : null;
+		const group = button && button.parentElement ? button.parentElement.parentElement : null;
+
+		if (!group) return;
+
+		group.querySelectorAll('input').forEach((input) => {
+			if (input._flatpickr) {
+				// The date picker empties its own inputs and sends the change itself.
+				input._flatpickr.clear();
+			} else if (!input.classList.contains('flatpickr-input') && input.value !== '') {
+				input.value = '';
+				input.dispatchEvent(new Event('change', { bubbles: true }));
+			}
+		});
+	});
 
 	/**
 	 * A function to determine if a element is on screen.

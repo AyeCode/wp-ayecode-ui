@@ -116,8 +116,6 @@ class Input {
 				$args['class'] .= ' rounded-end';
 			}
 
-			$clear_function = 'jQuery(this).parent().parent().find(\'input\').val(\'\');';
-
 			if ( 'file' === $type ) {
 				$label_after    = true;
 				$args['class'] .= ' custom-file-input ';
@@ -127,8 +125,6 @@ class Input {
 			} elseif ( 'datepicker' === $type || 'timepicker' === $type ) {
 				$type            = 'text';
 				$args['class']  .= ' bg-initial ';
-				$clear_function .= "jQuery(this).parent().parent().find('input[name=\'" . esc_js( $args['name'] ) . "\']').trigger('change');";
-
 				$args['extra_attributes']['data-aui-init'] = 'flatpickr';
 
 				$disable_mobile_attr                             = $args['extra_attributes']['data-disable-mobile'] ?? 'true';
@@ -158,7 +154,7 @@ class Input {
 			if ( '' === $args['input_group_right'] && $args['clear_icon'] ) {
 				$font_size                        = 'sm' === $size ? '1.3' : ( 'lg' === $size ? '1.65' : '1.5' );
 				$args['input_group_right_inside'] = true;
-				$args['input_group_right']        = '<span class="input-group-text aui-clear-input c-pointer bg-initial border-0 px-2 d-none h-100 py-0" onclick="' . $clear_function . '"><span style="font-size: ' . $font_size . 'rem" aria-hidden="true" class="btn-close"></span></span>';
+				$args['input_group_right']        = '<span class="input-group-text aui-clear-input c-pointer bg-initial border-0 px-2 d-none h-100 py-0"><span style="font-size: ' . $font_size . 'rem" aria-hidden="true" class="btn-close"></span></span>';
 			}
 
 			$output .= '<input type="' . $type . '" ';

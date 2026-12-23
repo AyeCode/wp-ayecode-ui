@@ -282,31 +282,18 @@ class Helper {
 	}
 
 	/**
-	 * Replace element require context with a JavaScript data attribute.
+	 * The data attribute that carries a field's `element_require` condition.
+	 *
+	 * The condition is printed as written, such as `[%type%]=="custom"`, and read by
+	 * aui_conditional_fields() in the browser. It is never turned into script.
 	 *
 	 * @param string $input Element require expression.
 	 * @return string
 	 */
 	public static function element_require( $input ): string {
-		$input = str_replace( "'", '"', $input );
+		$input = trim( (string) $input );
 
-		$output = esc_attr(
-			str_replace(
-				[ '[%', '%]', '%:checked]' ],
-				[
-					'jQuery(form).find(\'[data-argument="',
-					'\"]\').find(\'input,select,textarea\').val()',
-					'\"]\').find(\'input:checked\').val()',
-				],
-				$input
-			)
-		);
-
-		if ( $output ) {
-			$output = ' data-element-require="' . $output . '" ';
-		}
-
-		return $output;
+		return '' !== $input ? ' data-element-require="' . esc_attr( $input ) . '" ' : '';
 	}
 
 	/**
