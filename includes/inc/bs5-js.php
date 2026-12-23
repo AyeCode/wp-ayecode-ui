@@ -1455,6 +1455,79 @@
 	}
 
 	/**
+	 * Resolve what a caller passed to aui_block() to one element.
+	 *
+	 * @param {string|Element|Object} el A selector, an element or a jQuery object.
+	 * @return {Element|null}
+	 */
+	function aui_block_target(el) {
+		if (typeof el === 'string') { return document.querySelector(el); }
+		if (el && el.nodeType === 1) { return el; }
+		return el && el[0] && el[0].nodeType === 1 ? el[0] : null;
+	}
+
+	var aui_block_counts = new WeakMap();
+
+	/**
+	 * Cover an element with a spinner while something is in flight.
+	 *
+	 * Calls stack: an element blocked twice stays covered until it has been unblocked twice, so two
+	 * requests on one element cannot free it for each other.
+	 *
+	 * @param {string|Element|Object} el      A selector, an element or a jQuery object.
+	 * @param {string}                message Optional text for screen readers.
+	 */
+	function aui_block(el, message) {
+		el = aui_block_target(el);
+		if (!el) { return; }
+
+		var count = aui_block_counts.get(el) || 0;
+		aui_block_counts.set(el, count + 1);
+		if (count) { return; }
+
+		var overlay = document.createElement('div');
+		var label = document.createElement('span');
+
+		// Only a static element is moved, and only until it is unblocked.
+		if (getComputedStyle(el).position === 'static') {
+			overlay.aui_block_positioned = true;
+			el.style.position = 'relative';
+		}
+		el.setAttribute('aria-busy', 'true');
+
+		// Styled inline: admin screens scope Bootstrap to .bsui, and the element may sit outside it.
+		// The overlay carries .bsui itself so the spinner inside it is styled either way.
+		overlay.className = 'aui-block-ui bsui';
+		overlay.style.cssText = 'position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--bs-body-bg,Canvas);opacity:.75;cursor:progress';
+		overlay.innerHTML = '<div class="spinner-border" role="status"></div>';
+		label.className = 'visually-hidden';
+		label.textContent = message || '<?php echo esc_js( __( 'Loading...', 'ayecode-connect' ) ); ?>';
+		overlay.firstChild.appendChild(label);
+		el.appendChild(overlay);
+	}
+
+	/**
+	 * Remove the cover aui_block() added, once every call to it has been answered.
+	 *
+	 * @param {string|Element|Object} el A selector, an element or a jQuery object.
+	 */
+	function aui_unblock(el) {
+		el = aui_block_target(el);
+		if (!el) { return; }
+
+		var count = aui_block_counts.get(el) || 0;
+		if (count > 1) { aui_block_counts.set(el, count - 1); return; }
+		aui_block_counts.delete(el);
+
+		Array.prototype.slice.call(el.children).forEach(function (child) {
+			if (!child.classList.contains('aui-block-ui')) { return; }
+			if (child.aui_block_positioned) { el.style.position = ''; }
+			child.remove();
+		});
+		el.removeAttribute('aria-busy');
+	}
+
+	/**
 	 * Reduce toast text to the markup Bootstrap allows in tooltips and popovers.
 	 *
 	 * The tags and attributes come from bootstrap.Tooltip.Default.allowList, so one list rules all three

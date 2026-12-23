@@ -10,6 +10,7 @@ This document covers only the helpers intended for use in your own code. The fil
 - [`aui_modal_iframe()`](#aui_modal_iframe) - show a modal containing an iframe
 - [`aui_confirm()`](#aui_confirm) - promise-based confirm dialog
 - [`aui_toast()`](#aui_toast) - show a toast notification
+- [`aui_block()` and `aui_unblock()`](#aui_block-and-aui_unblock) - cover an element while it is busy
 - [`aui_time_ago()`](#aui_time_ago) - render relative "time ago" text
 - [`aui_init()`](#aui_init) - (re)initialize AyeCode UI components
 
@@ -142,6 +143,36 @@ aui_toast(
     true
 );
 ```
+
+---
+
+## `aui_block()` and `aui_unblock()`
+
+Covers one element with a half-transparent layer and a spinner while a request is in flight, so it reads as busy and cannot be clicked twice. `aui_unblock()` takes the cover off.
+
+```js
+aui_block(el, message)
+aui_unblock(el)
+```
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `el` | string, Element or jQuery object | | The element to cover. A selector takes the first match. |
+| `message` | string | `Loading...` | Text for screen readers. Written as text, never as HTML. |
+
+```js
+var box = document.querySelector('#my-box');
+
+aui_block(box);
+fetch(url).finally(function () {
+    aui_unblock(box);
+});
+```
+
+- Calls stack. An element blocked twice stays covered until it has been unblocked twice, so two requests on one element cannot free it for each other.
+- The cover takes its background from `--bs-body-bg`, so it follows light and dark mode.
+- It is styled inline and carries `.bsui` itself, so it works on an admin screen whether or not the element sits inside a `.bsui` wrapper.
+- The element gets `aria-busy="true"` while covered. A static element is given `position: relative` for that time only.
 
 ---
 
