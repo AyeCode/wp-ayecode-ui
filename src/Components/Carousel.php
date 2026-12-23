@@ -425,7 +425,7 @@ class Carousel {
 
 		for ( $i = 0; $i < $count; $i++ ) {
 			$dot_class = 0 === $i ? 'bg-primary' : 'bg-secondary bg-opacity-25';
-			$output   .= '<button type="button" class="btn p-1 border-0 lh-1" aria-label="' . esc_attr( sprintf( /* translators: %d: slide number. */ __( 'Go to slide %d', 'ayecode-connect' ), $i + 1 ) ) . '">'
+			$output   .= '<button type="button" class="btn p-2 border-0 lh-1" aria-label="' . esc_attr( sprintf( /* translators: %d: slide number. */ __( 'Go to slide %d', 'ayecode-connect' ), $i + 1 ) ) . '">'
 				. '<span class="d-block p-1 rounded-circle ' . $dot_class . '"></span></button>';
 		}
 

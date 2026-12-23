@@ -2,6 +2,9 @@
 
 All notable changes to the AyeCode UI will be documented in this file.
 
+## [3.0.4-beta] - TBD
+- Carousel dots: each dot button is 24px square, up from 16px, the smallest tap target accessibility checks accept; the dots look the same - FIXED
+
 ## [3.0.3-beta] - 2026-12-15
 - Block editor and compatibility mode: dark mode rules for components (menu text, forms, buttons, tables, tabs, accordion, breadcrumb, popover, map) did not apply when the color mode was set on the page, because they only matched a mode set inside the wrapper; they now match both - FIXED
 - Settings page: the help text under each setting was never shown, because the fields set it under a key the settings framework does not read; it now shows, and the Load Mode choices say what each one does - FIXED

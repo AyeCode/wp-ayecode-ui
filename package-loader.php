@@ -35,7 +35,7 @@ require_once __DIR__ . '/plugin-guard.php';
 	// -------------------------------------------------------------------------
 
 	$registry_key = 'ayecode_ui_registry';
-	$this_version = '3.0.3-beta';
+	$this_version = '3.0.4-beta';
 	$this_path    = dirname( __FILE__ );
 	$prefix       = 'AyeCode\\UI\\';
 	$loader_class = 'AyeCode\\UI\\Loader';
